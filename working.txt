@@ -2,4 +2,3 @@
 *2. single & double quote split issue 
 3. pipe 연결 필요
 4. 빌트 인 함수 구현 필요
-5. export 정렬 필요 (03.01 밥먹고나서)

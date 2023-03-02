@@ -20,6 +20,7 @@ void	lstadd_back(t_data **lst, t_data *new);
 t_data  *ft_parsing_data(char *line);
 char    *ft_make_path(char *argv);
 char    *get_line();
-void ft_excute(char *path, t_data *parsing_data);
+void    ft_excute(char *path, t_data *parsing_data);
+void    export();
 
 #endif
