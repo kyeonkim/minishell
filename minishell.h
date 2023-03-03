@@ -9,6 +9,9 @@
 # include <errno.h>
 # include "libft.h"
 
+# define SINGLE 0
+# define DOUBLE 1
+
 typedef struct s_data
 {
     char **argv;
@@ -22,5 +25,6 @@ char    *ft_make_path(char *argv);
 char    *get_line();
 void    ft_excute(char *path, t_data *parsing_data);
 void    export();
+void    env();
 
 #endif

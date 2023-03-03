@@ -6,11 +6,39 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/02 20:31:03 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/03 18:30:35 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+t_data *check_single_quote(t_data *parsing_data)
+{
+    t_data *temp;
+    int i;
+
+    temp = parsing_data;
+    while (temp)
+    {
+        i = 0;
+        while (temp->argv[i])
+        {
+            if (temp->argv[i][0] == '\'' && temp->argv[i][ft_strlen(temp->argv[i]) - 1] == '\'')
+                temp->argv[i] = ft_substr(temp->argv[i], 1, ft_strlen(temp->argv[i]) - 2);
+            i++;
+        }
+        temp = temp->next;
+    }
+    return (parsing_data);
+}
+
+void check_builtin(char *line)
+{
+    if (!ft_strcmp(line, "export"))
+        export();
+    else if (!ft_strcmp(line, "env"))
+        env();
+}
 
 int main()
 {
@@ -21,12 +49,13 @@ int main()
     while (1)
     {
         line = get_line();
-        if (!ft_strcmp(line, "export"))
-            export();
+        check_builtin(line);
         parsing_data = ft_parsing_data(line);
+        parsing_data = check_single_quote(parsing_data);
         if (parsing_data)
             path = ft_make_path(parsing_data->argv[0]);
         ft_excute(path, parsing_data);
     }
+
     return (0);
 }

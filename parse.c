@@ -23,8 +23,6 @@ void	lstadd_back(t_data **lst, t_data *new)
 	}
 }
 
-// cat data.txt | awk '{print $1 $2}'
-// cat data.txt | awk "{print $1 $2}"
 t_data *ft_parsing_data(char *line)
 {
     t_data *temp;
@@ -42,9 +40,6 @@ t_data *ft_parsing_data(char *line)
     }
     return (head);
 }
-
-// echo "'a'b"c" " -e
-// -> cat abc -e | echo ab   c
 
 char    *ft_make_path(char *argv)
 {
@@ -84,3 +79,4 @@ char    *get_line()
         add_history(line);
     return (line);
 }
+

@@ -1,0 +1,31 @@
+NAME = minishell
+LIBFT = ./libft/libft.a
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror
+LIBFT_DIR = libft
+SRCS = minishell.c parse.c ft_split.c excute.c ./built_in/export.c ./built_in/env.c
+OBJS = $(SRCS:.c=.o)
+
+$(NAME) : $(LIBFT) $(OBJS)
+	cp $(LIBFT) ./$(NAME)
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(LIBFT) -lreadlineex
+
+$(LIBFT) :
+	make -C $(LIBFT_DIR) all
+
+%.o : %.c
+	$(CC) $(CFLAGS) -c $< -o $@ -I.
+
+all: $(NAME)
+
+clean:
+	make -C $(LIBFT_DIR) clean
+	rm -f $(OBJS)
+
+fclean: clean
+	make -C $(LIBFT_DIR) fclean
+	rm -f $(NAME)
+
+re:	fclean all
+
+.PHONY: all clean fclean re
