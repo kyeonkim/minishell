@@ -6,12 +6,13 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/03 18:30:35 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/06 16:56:03 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+// 사용하려면 명령어(awk) 쪽으로 넘어갈 때 없애도록 사용해야함. (echo 로는 그대로 넘겨줘야 함.)
 t_data *check_single_quote(t_data *parsing_data)
 {
     t_data *temp;
@@ -40,22 +41,45 @@ void check_builtin(char *line)
         env();
 }
 
+int	lstsize(t_data *lst)
+{
+	int	count;
+
+	count = 0;
+	while (lst)
+	{
+		count++;
+		lst = lst->next;
+	}
+	return (count);
+}
+
 int main()
 {
     char *line;
-    char *path;
+    // char *path;
     t_data *parsing_data;
 
     while (1)
     {
         line = get_line();
-        check_builtin(line);
+        // check_builtin(line);
         parsing_data = ft_parsing_data(line);
-        parsing_data = check_single_quote(parsing_data);
-        if (parsing_data)
-            path = ft_make_path(parsing_data->argv[0]);
-        ft_excute(path, parsing_data);
+        int i =0;
+        while (parsing_data)
+        {
+            while (parsing_data->argv[i])
+            {
+                printf("%s\n", parsing_data->argv[i]);
+                i++;
+            }
+            parsing_data = parsing_data->next;
+        }
+        //parsing_data = check_single_quote(parsing_data);
+        // if (parsing_data)
+        //     path = ft_make_path(parsing_data->argv[0]);
+        
+        //ft_excute(path, parsing_data, lstsize(parsing_data));
     }
-
     return (0);
 }

@@ -12,10 +12,26 @@
 # define SINGLE 0
 # define DOUBLE 1
 
+# define IN 1
+# define OUT 2
+# define HEREDOC 3
+# define APPEND 4
+
+# define NON_VALID 0
+# define VALID 1
+
+typedef struct s_rd
+{
+    int type;
+    char    *file_name;
+    struct s_rd *next;
+} t_rd;
+
 typedef struct s_data
 {
-    char **argv;
-    struct s_data *next;
+    char            **argv;
+    struct s_data   *next;
+    t_rd            *rd;
 } t_data;
 
 t_data  *add_node();
@@ -23,7 +39,9 @@ void	lstadd_back(t_data **lst, t_data *new);
 t_data  *ft_parsing_data(char *line);
 char    *ft_make_path(char *argv);
 char    *get_line();
-void    ft_excute(char *path, t_data *parsing_data);
+
+int not_charset(char c, char charset);
+// void    ft_excute(char *path, t_data *parsing_data);
 void    export();
 void    env();
 
