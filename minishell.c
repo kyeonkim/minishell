@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/06 16:56:03 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/07 20:59:31 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,17 +41,17 @@ void check_builtin(char *line)
         env();
 }
 
-int	lstsize(t_data *lst)
+int lstsize(t_data *lst)
 {
-	int	count;
+    int count;
 
-	count = 0;
-	while (lst)
-	{
-		count++;
-		lst = lst->next;
-	}
-	return (count);
+    count = 0;
+    while (lst)
+    {
+        count++;
+        lst = lst->next;
+    }
+    return (count);
 }
 
 int main()
@@ -63,23 +63,20 @@ int main()
     while (1)
     {
         line = get_line();
-        // check_builtin(line);
         parsing_data = ft_parsing_data(line);
-        int i =0;
         while (parsing_data)
         {
-            while (parsing_data->argv[i])
+            while (parsing_data->rd)
             {
-                printf("%s\n", parsing_data->argv[i]);
-                i++;
+                printf("%d\n", parsing_data->rd->type);
+                parsing_data->rd = parsing_data->rd->next;
             }
             parsing_data = parsing_data->next;
         }
-        //parsing_data = check_single_quote(parsing_data);
+        // parsing_data = check_single_quote(parsing_data);
         // if (parsing_data)
         //     path = ft_make_path(parsing_data->argv[0]);
-        
-        //ft_excute(path, parsing_data, lstsize(parsing_data));
+        // ft_excute(path, parsing_data, lstsize(parsing_data));
     }
     return (0);
 }

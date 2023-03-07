@@ -36,12 +36,13 @@ typedef struct s_data
 
 t_data  *add_node();
 void	lstadd_back(t_data **lst, t_data *new);
+void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_data  *ft_parsing_data(char *line);
 char    *ft_make_path(char *argv);
 char    *get_line();
 
 int not_charset(char c, char charset);
-// void    ft_excute(char *path, t_data *parsing_data);
+void    ft_excute(char *path, t_data *parsing_data, int size);
 void    export();
 void    env();
 

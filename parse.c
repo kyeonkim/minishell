@@ -8,6 +8,21 @@ t_data *add_node()
     return (node);
 }
 
+void t_rd_lstadd_back(t_rd **lst, t_rd *new)
+{
+    t_rd *head;
+
+    if (!(*lst))
+        *lst = new;
+    else
+    {
+        head = *lst;
+        while (head->next)
+            head = head->next;
+        head->next = new;
+    }
+}
+
 void lstadd_back(t_data **lst, t_data *new)
 {
     t_data *head;
@@ -23,43 +38,32 @@ void lstadd_back(t_data **lst, t_data *new)
     }
 }
 
-/*
 void find_redirections(t_data *node)
 {
     t_rd *temp;
+    int i;
 
-    temp = NULL;
-    while (*(node->argv))
+    i = 0;
+    while (node->argv[i])
     {
-        if (ft_strchr(node->argv, '<') || ft_strchr(node->argv, '>'))
+        if (ft_strchr(node->argv[i], '<') || ft_strchr(node->argv[i], '>'))
         {
-            node->rd = (t_rd *)malloc(sizeof(t_rd));
-            if (temp)
-                temp->next = node->rd;
-            if (!ft_strcmp(*(node->argv), "<"))
-                node->rd->type = IN;
-            else if (!ft_strcmp(*(node->argv), ">"))
-                node->rd->type = OUT;
-            else if (!ft_strcmp(*(node->argv), "<<"))
-                node->rd->type = HEREDOC;
-            else if (!ft_strcmp(*(node->argv), ">>"))
-                node->rd->type = APPEND;
-            temp = node->rd;
+            temp = (t_rd *)malloc(sizeof(t_rd));
+            ft_bzero(temp, sizeof(t_rd));
+            if (!ft_strcmp(node->argv[i], "<"))
+                temp->type = IN;
+            else if (!ft_strcmp(node->argv[i], ">"))
+                temp->type = OUT;
+            else if (!ft_strcmp(node->argv[i], "<<"))
+                temp->type = HEREDOC;
+            else if (!ft_strcmp(node->argv[i], ">>"))
+                temp->type = APPEND;
+            t_rd_lstadd_back(&(node->rd), temp);
+            temp = temp->next;
         }
-        (node->argv)++;
+        i++;
     }
 }
-*/
-// int not_charset(char c, char charset)
-// {
-// 	if (c == charset)
-// 		return (0);
-// 	if (c == '\0')
-// 		return (0);
-// 	return (1);
-// }
-
-//ls < out >> sdfsd << sdlfkjsdjk
 
 int     ft_redirection_count(char *str)
 {
@@ -69,32 +73,39 @@ int     ft_redirection_count(char *str)
     while (*str)
     {
         if ((!not_charset(*str, '<') && not_charset(*(str + 1), '<') && not_charset(*(str + 1), ' ')) \
-        || !(not_charset(*str, '>') && not_charset(*(str + 1), '>') && not_charset(*(str + 1), ' ')))
+        || (!not_charset(*str, '>') && not_charset(*(str + 1), '>') && not_charset(*(str + 1), ' ')))
             count++;
         str++;
     }
     return (count);
 }
 
+// >        >out 에러 처리 해야함.
 char	*put_space(char *src)
 {
 	int		src_len;
 	char	*cp_src;
+    int     i;
+    int     j;
 
     src_len = ft_strlen(src);
 	cp_src = malloc(sizeof(char) * (src_len + ft_redirection_count(src) + 1));
 	if (!cp_src)
 		return (0);
-	while (*src)
+    i = 0;
+    j = 0;
+	while (src[j])
     {
-        if ((!not_charset(*src, '<') && not_charset(*(src + 1), '<') && not_charset(*(src + 1), ' ')) \
-        || !(not_charset(*src, '>') && not_charset(*(src + 1), '>') && not_charset(*(src + 1), ' ')))
-            *cp_src++ = ' ';
+        if ((!not_charset(src[j], '<') && not_charset(src[j + 1], '<') && not_charset(src[j + 1], ' ')) \
+        || (!not_charset(src[j], '>') && not_charset(src[j + 1], '>') && not_charset(src[j + 1], ' ')))
+        {
+		    cp_src[i++] = src[j++];
+            cp_src[i++] = ' ';
+        }
         else
-		    *cp_src++ = *src++;
+		    cp_src[i++] = src[j++];
     }
-	*cp_src = '\0';
-	cp_src = cp_src - src_len;
+	cp_src[i] = '\0';
 	return (cp_src);
 }
 
@@ -109,6 +120,7 @@ t_data *ft_parsing_data(char *line)
     head = NULL;
     while (*pipe)
     {
+        
         node = add_node();
         if (ft_redirection_count(*pipe))
         {
@@ -118,7 +130,8 @@ t_data *ft_parsing_data(char *line)
         }
         node->argv = ft_split(*pipe, ' ');
         node->rd = NULL;
-        // find_redirections(node);
+        find_redirections(node);
+        
         lstadd_back(&head, node);
         pipe++;
     }
