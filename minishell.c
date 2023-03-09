@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/09 16:39:26 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/09 16:41:40 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,6 @@ t_data *check_single_quote(t_data *parsing_data)
         temp = temp->next;
     }
     return (parsing_data);
-}
-
-void check_builtin(char *line)
-{
-    if (!ft_strcmp(line, "export"))
-        export();
-    else if (!ft_strcmp(line, "env"))
-        env();
 }
 
 int lstsize(t_data *lst)
