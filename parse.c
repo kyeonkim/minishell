@@ -5,6 +5,9 @@ t_data *add_node()
     t_data *node;
 
     node = (t_data *)malloc(sizeof(t_data));
+    if (!node)
+        return (NULL);
+    ft_bzero(node, sizeof(t_data));
     return (node);
 }
 
@@ -52,7 +55,7 @@ int get_redirection_type(char *str)
         return (0);
 }
 
-void find_redirections(t_data *node, char **redirection_data)
+int find_redirections(t_data *node, char **redirection_data)
 {
     t_rd *temp;
     int i;
@@ -64,14 +67,20 @@ void find_redirections(t_data *node, char **redirection_data)
         if (ft_strchr(redirection_data[i], '<') || ft_strchr(redirection_data[i], '>'))
         {
             temp = (t_rd *)malloc(sizeof(t_rd));
+            if (!temp)
+                return (ERROR);
             ft_bzero(temp, sizeof(t_rd));
-            temp->type = get_redirection_type(redirection_data[i++]);
-            if (redirection_data[i])
+            temp->type = get_redirection_type(redirection_data[i]);
+            if (redirection_data[i + 1])
+            {
+                i++;
                 temp->file_name = ft_strdup(redirection_data[i]);
+            }
             t_rd_lstadd_back(&(node->rd), temp);
         }
         i++;
     }
+    return (SUCCESS);
 }
 
 int ft_redirection_count(char *str)
@@ -89,7 +98,6 @@ int ft_redirection_count(char *str)
     return (count);
 }
 
-// >        >out 에러 처리 해야함.
 char *put_space(char *src)
 {
     int src_len;
@@ -100,7 +108,7 @@ char *put_space(char *src)
     src_len = ft_strlen(src);
     cp_src = malloc(sizeof(char) * (src_len + ft_redirection_count(src) + 1));
     if (!cp_src)
-        return (0);
+        return (NULL);
     i = 0;
     j = 0;
     while (src[j])
@@ -142,20 +150,22 @@ size_t ft_nodelen(char **str)
         i++;
     return (i);
 }
-// memo : argv_divide
+
 t_data *ft_argv_optimize(t_data *node)
 {
-    char **cmd_data = NULL;
-    char **redirection_data = NULL;
-    int i = 0, j = 0, k = 0;
-
-    int argc = ft_nodelen(node->argv);
-    if (argc <= 0)
-        return (node);
-    cmd_data = (char **)calloc(argc + 1, sizeof(char *));
-    redirection_data = (char **)calloc(argc + 1, sizeof(char *));
+    char **cmd_data;
+    char **redirection_data;
+    int i;
+    int j;
+    int k;
+    
+    cmd_data = (char **)ft_calloc(ft_nodelen(node->argv) + 1, sizeof(char *));
+    redirection_data = (char **)ft_calloc(ft_nodelen(node->argv) + 1, sizeof(char *));
     if (cmd_data == NULL || redirection_data == NULL)
-        return (node);
+        return (NULL);
+    i = 0;
+    j = 0;
+    k = 0;
     while (node->argv[i])
     {
         if (get_redirection_type(node->argv[i]))
@@ -170,10 +180,19 @@ t_data *ft_argv_optimize(t_data *node)
     }
     redirection_data[j] = NULL;
     cmd_data[k] = NULL;
-    find_redirections(node, redirection_data);
+    if (find_redirections(node, redirection_data))
+        return (NULL);
     double_free(node->argv);
     double_free(redirection_data);
-    node->argv = cmd_data;
+    node->argv = NULL;
+    redirection_data = NULL;
+    if (!(*cmd_data))
+    {
+        free(cmd_data);
+        node->argv = NULL;
+    }
+    else
+        node->argv = cmd_data;
     return (node);
 }
 
@@ -183,23 +202,38 @@ t_data *ft_parsing_data(char *line)
     t_data *head;
     char **pipe;
     char *temp;
+    int i;
 
     pipe = ft_split(line, '|');
     head = NULL;
-    while (*pipe)
+    i = 0;
+    while (pipe[i])
     {
         node = add_node();
-        if (ft_redirection_count(*pipe))
+        if (!node)
+            return (NULL);
+        if (ft_redirection_count(pipe[i]))
         {
-            temp = *pipe;
-            *pipe = put_space(*pipe);
+            temp = pipe[i];
+            pipe[i] = put_space(pipe[i]);
             free(temp);
+            if (!pipe[i])
+            {
+                free(node);
+                return (NULL);
+            }
         }
-        node->argv = ft_split(*pipe, ' ');
+        node->argv = ft_split(pipe[i], ' ');
+        if (!(*node->argv))
+            return (NULL);
         node = ft_argv_optimize(node);
+        if (!node)
+            return (NULL);
         lstadd_back(&head, node);
-        pipe++;
+        i++;
     }
+    double_free(pipe);
+    pipe = NULL;
     return (head);
 }
 
@@ -207,8 +241,8 @@ char *ft_make_path(char *argv)
 {
     char *get_path;
     char **path;
-    int i;
     char *node;
+    int i;
 
     get_path = getenv("PATH");
     path = ft_split(get_path, ':');
@@ -228,15 +262,9 @@ char *get_line()
 {
     char *line;
 
-    line = NULL;
-    if (line)
-    {
-        free(line);
-        line = NULL;
-    }
     line = readline("> ");
     if (!line)
-        exit(EXIT_SUCCESS);
+        exit(EXIT_FAILURE);
     if (line)
         add_history(line);
     return (line);

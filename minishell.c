@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/09 16:41:40 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/09 20:33:38 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,23 +56,13 @@ int main()
     {
         line = get_line();
         parsing_data = ft_parsing_data(line);
-        // while (parsing_data)
-        // {
-        //     while (parsing_data->rd)
-        //     {
-        //         printf("%d\n", parsing_data->rd->type);
-        //         printf("%s\n", parsing_data->rd->file_name);
-        //         parsing_data->rd = parsing_data->rd->next;
-        //     }
-        //     parsing_data = parsing_data->next;
-        // }
-        parsing_data = check_single_quote(parsing_data);
-        // printf("parsing: %s\n", parsing_data->argv[0]);
-        // printf("parsing: %s\n", parsing_data->argv[1]);
-        printf("OUT\n");
-        if (parsing_data)
-            path = ft_make_path(parsing_data->argv[0]);
-        ft_excute(path, parsing_data, lstsize(parsing_data));
+        free(line);
+        if (!parsing_data)
+            continue ;
+        // parsing_data = check_single_quote(parsing_data);
+        if (parsing_data && parsing_data->argv)
+            path = ft_make_path(*(parsing_data->argv));
+        // ft_excute(path, parsing_data, lstsize(parsing_data));
     }
     return (0);
 }

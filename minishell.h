@@ -20,6 +20,9 @@
 # define NON_VALID 0
 # define VALID 1
 
+# define SUCCESS 0
+# define ERROR 1
+
 typedef struct s_rd
 {
     int type;

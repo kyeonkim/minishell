@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/22 21:25:02 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/03 17:35:58 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/09 20:33:47 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void ft_memfree(char **result, int word)
 	while (word >= 0)
 	{
 		free(result[word]);
-		result[word] = 0;
+		result[word] = NULL;
 		word--;
 	}
 }
@@ -102,11 +102,13 @@ char **ft_split(char const *s, char c)
 	char **result;
 	int word;
 
+
 	word = word_count(s, c);
 	result = (char **)malloc(sizeof(char *) * (word + 1));
 	if (!result)
-		return (0);
-	result[word] = 0;
+		return (NULL);
+	result[word] = NULL;
+	
 	excute_ft_split(result, s, c, 0);
 	return (result);
 }
