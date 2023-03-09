@@ -81,7 +81,8 @@ int ft_redirection_count(char *str)
     count = 0;
     while (*str)
     {
-        if ((!not_charset(*str, '<') && not_charset(*(str + 1), '<') && not_charset(*(str + 1), ' ')) || (!not_charset(*str, '>') && not_charset(*(str + 1), '>') && not_charset(*(str + 1), ' ')))
+        if ((!not_charset(*str, '<') && not_charset(*(str + 1), '<') && not_charset(*(str + 1), ' ')) \
+        || (!not_charset(*str, '>') && not_charset(*(str + 1), '>') && not_charset(*(str + 1), ' ')))
             count++;
         str++;
     }
@@ -104,7 +105,8 @@ char *put_space(char *src)
     j = 0;
     while (src[j])
     {
-        if ((!not_charset(src[j], '<') && not_charset(src[j + 1], '<') && not_charset(src[j + 1], ' ')) || (!not_charset(src[j], '>') && not_charset(src[j + 1], '>') && not_charset(src[j + 1], ' ')))
+        if ((!not_charset(src[j], '<') && not_charset(src[j + 1], '<') && not_charset(src[j + 1], ' ')) \
+        || (!not_charset(src[j], '>') && not_charset(src[j + 1], '>') && not_charset(src[j + 1], ' ')))
         {
             cp_src[i++] = src[j++];
             cp_src[i++] = ' ';
@@ -140,7 +142,7 @@ size_t ft_nodelen(char **str)
         i++;
     return (i);
 }
-
+// memo : argv_divide
 t_data *ft_argv_optimize(t_data *node)
 {
     char **cmd_data = NULL;

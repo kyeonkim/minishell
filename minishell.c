@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/08 18:11:17 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/09 16:39:26 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ t_data *check_single_quote(t_data *parsing_data)
     while (temp)
     {
         i = 0;
-        while (temp->argv[i])
+        while (&(temp->argv[i]) && temp->argv[i])
         {
             if (temp->argv[i][0] == '\'' && temp->argv[i][ft_strlen(temp->argv[i]) - 1] == '\'')
                 temp->argv[i] = ft_substr(temp->argv[i], 1, ft_strlen(temp->argv[i]) - 2);
@@ -57,7 +57,7 @@ int lstsize(t_data *lst)
 int main()
 {
     char *line;
-    // char *path;
+    char *path;
     t_data *parsing_data;
 
     while (1)
@@ -74,10 +74,13 @@ int main()
         //     }
         //     parsing_data = parsing_data->next;
         // }
-        // parsing_data = check_single_quote(parsing_data);
-        // if (parsing_data)
-        //     path = ft_make_path(parsing_data->argv[0]);
-        // ft_excute(path, parsing_data, lstsize(parsing_data));
+        parsing_data = check_single_quote(parsing_data);
+        // printf("parsing: %s\n", parsing_data->argv[0]);
+        // printf("parsing: %s\n", parsing_data->argv[1]);
+        printf("OUT\n");
+        if (parsing_data)
+            path = ft_make_path(parsing_data->argv[0]);
+        ft_excute(path, parsing_data, lstsize(parsing_data));
     }
     return (0);
 }
