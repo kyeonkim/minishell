@@ -1,0 +1,46 @@
+#include "minishell.h"
+
+void test_cmd_print(t_data *parsing_data)
+{
+    int i;
+
+    printf("\n===============test_cmd_print================\n");
+    while (parsing_data)
+    {
+        i = 0;
+        if (parsing_data->argv)
+        {
+            while (parsing_data->argv[i])
+            {
+                printf("parsing_data->argv[%d] : %s\n", i, parsing_data->argv[i]);
+                i++;
+            }
+        }
+        parsing_data = parsing_data->next;
+        printf("\n");
+    }
+    printf("\n");
+}
+
+void test_redirection_print(t_data *parsing_data)
+{
+    t_rd *head;
+
+    printf("\n===============test_redirection_print================\n");
+    while (parsing_data)
+    {
+        head = parsing_data->rd;
+        while (head)
+        {
+            if (head->file_name)
+            {
+                printf("parsing_data->rd->type : %d\n", head->type);
+                printf("parsing_data->rd->filename : %s\n", head->file_name);
+            }
+            head = head->next;
+        }
+        parsing_data = parsing_data->next;
+        printf("\n");
+    }
+    printf("\n");
+}

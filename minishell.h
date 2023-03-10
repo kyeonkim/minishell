@@ -48,5 +48,10 @@ int not_charset(char c, char charset);
 void    ft_excute(char *path, t_data *parsing_data, int size);
 void    export();
 void    env();
+void double_free(char **argv);
+
+// test_print
+void    test_cmd_print(t_data *parsing_data);
+void test_redirection_print(t_data *parsing_data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/22 21:25:02 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/09 20:33:47 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/10 17:18:05 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,8 @@ int word_count(char const *s, char c)
 			wordcount++;
 		i++;
 	}
+	if (flag[0] || flag[1])
+		wordcount++;
 	return (wordcount);
 }
 
@@ -78,7 +80,7 @@ void excute_ft_split(char **result, char const *s, char c, int i)
 		else
 		{
 			j = i;
-			while (flag[0] || flag[1] || not_charset(s[j], c))
+			while (s[j] && (flag[0] || flag[1] || not_charset(s[j], c)))
 			{
 				if (s[j] == '\'' || s[j] == '\"')
 					quote_flag(s[j], flag);
@@ -102,13 +104,11 @@ char **ft_split(char const *s, char c)
 	char **result;
 	int word;
 
-
 	word = word_count(s, c);
 	result = (char **)malloc(sizeof(char *) * (word + 1));
 	if (!result)
 		return (NULL);
 	result[word] = NULL;
-	
 	excute_ft_split(result, s, c, 0);
 	return (result);
 }
