@@ -16,6 +16,7 @@ void test_cmd_print(t_data *parsing_data)
                 i++;
             }
         }
+        printf("parsing_data->path : %s\n", parsing_data->path);
         parsing_data = parsing_data->next;
         printf("\n");
     }

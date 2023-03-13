@@ -32,6 +32,7 @@ typedef struct s_rd
 
 typedef struct s_data
 {
+    char            *path;
     char            **argv;
     struct s_data   *next;
     t_rd            *rd;
@@ -41,11 +42,11 @@ t_data  *add_node();
 void	lstadd_back(t_data **lst, t_data *new);
 void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_data  *ft_parsing_data(char *line);
-char    *ft_make_path(char *argv);
+void    ft_make_path(t_data *parsing_data);
 char    *get_line();
 
 int not_charset(char c, char charset);
-void    ft_excute(char *path, t_data *parsing_data, int size);
+void    ft_excute(t_data *parsing_data, int size);
 void    export();
 void    env();
 void double_free(char **argv);

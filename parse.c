@@ -237,25 +237,32 @@ t_data *ft_parsing_data(char *line)
     return (head);
 }
 
-char *ft_make_path(char *argv)
+void ft_make_path(t_data *parsing_data)
 {
-    char *get_path;
-    char **path;
-    char *node;
+    char *get_env_path;
+    char **env_path;
+    char *path;
     int i;
 
-    get_path = getenv("PATH");
-    path = ft_split(get_path, ':');
+    get_env_path = getenv("PATH");
+    env_path = ft_split(get_env_path, ':');
     i = 0;
-    while (path[i])
+    while (env_path[i])
     {
-        node = ft_strjoin(path[i], "/");
-        node = ft_strjoin(node, argv);
-        if (!access(node, X_OK))
-            return (node);
-        i++;
+        // free 해줘야함
+        path = ft_strjoin(env_path[i], "/");
+        path = ft_strjoin(path, *(parsing_data->argv));
+        if (!access(path, X_OK))
+        {
+            parsing_data->path = path;
+            parsing_data = parsing_data->next;
+            if (!parsing_data)
+                return ;
+            i = 0;
+        }
+        else
+            i++;
     }
-    return (NULL);
 }
 
 char *get_line()

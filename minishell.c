@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/10 18:18:19 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/13 18:42:23 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,20 @@ int lstsize(t_data *lst)
     return (count);
 }
 
+void    ft_wait(int size)
+{
+    int     state;
+    
+    while (size--)
+    {
+        wait(&state);
+        printf("state : %d\n", state);
+    }
+}
+
 int main()
 {
     char *line;
-    char *path;
     t_data *parsing_data;
 
     while (1)
@@ -59,12 +69,11 @@ int main()
         free(line);
         if (!parsing_data)
             continue ;
-        // parsing_data = check_single_quote(parsing_data);
+        parsing_data = check_single_quote(parsing_data);
         if (parsing_data && parsing_data->argv)
-            path = ft_make_path(*(parsing_data->argv));
-        // test_cmd_print(parsing_data);
-        // test_redirection_print(parsing_data);
-        // ft_excute(path, parsing_data, lstsize(parsing_data));
+            ft_make_path(parsing_data);
+        ft_excute(parsing_data, lstsize(parsing_data));
+        ft_wait(lstsize(parsing_data));
     }
     return (0);
 }
