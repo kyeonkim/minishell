@@ -74,7 +74,7 @@ int find_redirections(t_data *node, char **redirection_data)
             if (redirection_data[i + 1])
             {
                 i++;
-                temp->file_name = ft_strdup(redirection_data[i]);
+                temp->argument = ft_strdup(redirection_data[i]);
             }
             t_rd_lstadd_back(&(node->rd), temp);
         }

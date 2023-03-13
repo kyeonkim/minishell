@@ -26,7 +26,7 @@
 typedef struct s_rd
 {
     int type;
-    char    *file_name;
+    char    *argument;
     struct s_rd *next;
 } t_rd;
 

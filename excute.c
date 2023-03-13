@@ -14,27 +14,92 @@ void ft_execve(char *path, t_data *parsing_data)
 
 void ft_cmd2(t_data *parsing_data, int prev_pipe_fd)
 {
+    int fd;
+
     if (prev_pipe_fd != -1)
     {
         dup2(prev_pipe_fd, STDIN_FILENO);
         close(prev_pipe_fd);
+    }
+    while (parsing_data->rd)
+    {
+        if (parsing_data->rd->type == IN)
+        {
+            fd = open(parsing_data->rd->argument, O_RDONLY, 0644);
+            dup2(fd, STDIN_FILENO);
+            close(fd);
+        }
+        else if (parsing_data->rd->type == OUT)
+        {
+            fd = open(parsing_data->rd->argument, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+            dup2(fd, STDOUT_FILENO);
+            close(fd);
+        }
+        else if (parsing_data->rd->type == HEREDOC)
+        {
+            // code...
+        }
+        else if (parsing_data->rd->type == APPEND)
+        {
+            fd = open(parsing_data->rd->argument, O_WRONLY | O_APPEND | O_CREAT, 0644);
+            dup2(fd, STDOUT_FILENO);
+            close(fd);
+        }
+        parsing_data->rd = parsing_data->rd->next;
     }
     ft_execve(parsing_data->path, parsing_data);
 }
 
 void ft_cmd(t_data *parsing_data, int *filedes, int prev_pipe_fd)
 {
+    int fd;
+
     if (prev_pipe_fd != -1)
     {
         dup2(prev_pipe_fd, STDIN_FILENO);
         close(prev_pipe_fd);
     }
     dup2(filedes[1], STDOUT_FILENO);
+
+    while (parsing_data->rd)
+    {
+        if (parsing_data->rd->type == IN)
+        {
+            fd = open(parsing_data->rd->argument, O_RDONLY, 0644);
+            dup2(fd, STDIN_FILENO);
+            close(fd);
+        }
+        else if (parsing_data->rd->type == OUT)
+        {
+            fd = open(parsing_data->rd->argument, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+            dup2(fd, STDOUT_FILENO);
+            close(fd);
+        }
+        else if (parsing_data->rd->type == APPEND)
+        {
+            fd = open(parsing_data->rd->argument, O_WRONLY | O_APPEND | O_CREAT, 0644);
+            dup2(fd, STDOUT_FILENO);
+            close(fd);
+        }
+        parsing_data->rd = parsing_data->rd->next;
+    }
     close(filedes[0]);
     close(filedes[1]);
     ft_execve(parsing_data->path, parsing_data);
 }
 
+// HERE_DOC(3)
+/*
+    반복적으로 돌며 readline 으로 한줄씩 받아와 길이를 세서
+    해당 길이로 메모리 공간(malloc)을 만들고 추가한다.
+    이전에 값이 있을 경우, 해당 값과 같이 추가한다.
+    HERE_DOC 이후,
+    잘 모르겠음. 테스트 더 필요.
+    <<lmt grep a1 <infile 이럴 경우,
+    HERE_DOC으로 받은 a1 들을 디스플레이에 출력하며 <infile은 무시됨.
+    <<lmt grep a1 >infile 이럴 경우,
+    명령어를 수행하고 infile에 출력함.
+*/
 void ft_excute(t_data *parsing_data, int size)
 {
     pid_t pid;

@@ -33,10 +33,10 @@ void test_redirection_print(t_data *parsing_data)
         head = parsing_data->rd;
         while (head)
         {
-            if (head->file_name)
+            if (head->argument)
             {
                 printf("parsing_data->rd->type : %d\n", head->type);
-                printf("parsing_data->rd->filename : %s\n", head->file_name);
+                printf("parsing_data->rd->argument : %s\n", head->argument);
             }
             head = head->next;
         }
