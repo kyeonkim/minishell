@@ -1,4 +1,4 @@
-#include "minishell.h"
+#include "include/minishell.h"
 
 void test_cmd_print(t_data *parsing_data)
 {

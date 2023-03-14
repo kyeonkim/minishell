@@ -8,6 +8,7 @@
 # include <unistd.h>
 # include <errno.h>
 # include "libft.h"
+# include "get_next_line.h"
 
 # define SINGLE 0
 # define DOUBLE 1

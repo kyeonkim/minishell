@@ -1,4 +1,4 @@
-#include "minishell.h"
+#include "include/minishell.h"
 #include <fcntl.h>
 
 void ft_execve(char *path, t_data *parsing_data)
@@ -24,7 +24,7 @@ void ft_cmd2(t_data *parsing_data, int prev_pipe_fd)
     while (parsing_data->rd)
     {
         if (parsing_data->rd->type == IN)
-        {
+        {   
             fd = open(parsing_data->rd->argument, O_RDONLY, 0644);
             dup2(fd, STDIN_FILENO);
             close(fd);
@@ -37,7 +37,39 @@ void ft_cmd2(t_data *parsing_data, int prev_pipe_fd)
         }
         else if (parsing_data->rd->type == HEREDOC)
         {
-            // code...
+            char    *line;
+            char    *buf;
+            char    *temp;
+            int     filedes[2];
+            char    *limit;
+
+            buf = NULL;
+            if (!parsing_data->rd->argument)
+                exit(1);
+            limit = ft_strjoin(parsing_data->rd->argument, "\n");
+            free(parsing_data->rd->argument);
+            while(1)
+            {
+                write(STDOUT_FILENO, "here_doc> ", ft_strlen("here_doc> "));
+                line = get_next_line(STDIN_FILENO);
+                if (!line || !ft_strcmp(line, (char *)limit))
+                    break;
+                if (!buf)
+                    buf = ft_strdup(line);
+                else
+                {
+                    temp = buf;
+                    buf = ft_strjoin(buf, line);
+                    free(temp);
+                }
+                free(line);
+            }
+            free(line);
+            pipe(filedes);
+            write(filedes[1], buf, ft_strlen(buf));
+            dup2(filedes[0], STDIN_FILENO);
+            close(filedes[0]);
+            close(filedes[1]);
         }
         else if (parsing_data->rd->type == APPEND)
         {

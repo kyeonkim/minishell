@@ -6,11 +6,11 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/13 18:42:23 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/14 20:03:22 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "include/minishell.h"
 
 // 사용하려면 명령어(awk) 쪽으로 넘어갈 때 없애도록 사용해야함. (echo 로는 그대로 넘겨줘야 함.)
 t_data *check_single_quote(t_data *parsing_data)
@@ -53,6 +53,8 @@ void    ft_wait(int size)
     while (size--)
     {
         wait(&state);
+        perror(NULL);
+        printf("errno : %d\n", errno);
         printf("state : %d\n", state);
     }
 }

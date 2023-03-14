@@ -3,7 +3,7 @@ LIBFT = ./libft/libft.a
 CC = gcc
 CFLAGS = -g -Wall -Wextra -Werror 
 LIBFT_DIR = libft
-SRCS = minishell.c parse.c ft_split.c excute.c ./built_in/export.c ./built_in/env.c test_utils.c
+SRCS = minishell.c parse.c ft_split.c excute.c ./built_in/export.c ./built_in/env.c test_utils.c gnl/get_next_line.c gnl/get_next_line_utils.c 
 OBJS = $(SRCS:.c=.o)
 
 $(NAME) : $(LIBFT) $(OBJS)
