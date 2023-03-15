@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/14 20:03:22 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/15 17:29:48 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,11 +59,22 @@ void    ft_wait(int size)
     }
 }
 
-int main()
+void    built_in(t_data *parsing_data)
 {
-    char *line;
-    t_data *parsing_data;
+    if (!ft_strcmp(parsing_data->argv[0], "export"))
+        export(parsing_data);
+    else if (!ft_strcmp(parsing_data->argv[0], "env"))
+        env();
+}
 
+int main(int argc, char *argv[], char **env)
+{
+    char    *line;
+    t_data  *parsing_data;
+
+    (void)argc;
+    (void)argv;
+    g_global.environ = env;
     while (1)
     {
         line = get_line();
@@ -71,11 +82,13 @@ int main()
         free(line);
         if (!parsing_data)
             continue ;
-        parsing_data = check_single_quote(parsing_data);
-        if (parsing_data && parsing_data->argv)
-            ft_make_path(parsing_data);
-        ft_excute(parsing_data, lstsize(parsing_data));
-        ft_wait(lstsize(parsing_data));
+        // test_cmd_print(parsing_data);
+        built_in(parsing_data);
+        // parsing_data = check_single_quote(parsing_data);
+        // if (parsing_data && parsing_data->argv)
+        //     ft_make_path(parsing_data);
+        // ft_excute(parsing_data, size);
+        // ft_wait(size);
     }
     return (0);
 }

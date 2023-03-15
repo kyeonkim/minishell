@@ -39,21 +39,40 @@ typedef struct s_data
     t_rd            *rd;
 } t_data;
 
+typedef struct s_env
+{
+    char            *content;
+    struct s_env    *next;
+}   t_env;
+
+typedef struct s_global
+{
+    char    **environ;
+    t_env   *custom_env;
+} t_global;
+
+t_global g_global;
+
+// parse 
 t_data  *add_node();
 void	lstadd_back(t_data **lst, t_data *new);
 void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_data  *ft_parsing_data(char *line);
 void    ft_make_path(t_data *parsing_data);
 char    *get_line();
-
 int not_charset(char c, char charset);
+size_t double_ptr_size(char **str);
+void double_free(char **argv);
+
+// execute
 void    ft_excute(t_data *parsing_data, int size);
+
+// builtin
 void    export();
 void    env();
-void double_free(char **argv);
 
 // test_print
 void    test_cmd_print(t_data *parsing_data);
-void test_redirection_print(t_data *parsing_data);
+void    test_redirection_print(t_data *parsing_data);
 
 #endif

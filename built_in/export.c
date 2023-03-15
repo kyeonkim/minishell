@@ -1,6 +1,6 @@
 #include "../include/minishell.h"
 
-void swap(char **s1, char **s2)
+static void swap(char **s1, char **s2)
 {
     char *temp;
 
@@ -9,37 +9,152 @@ void swap(char **s1, char **s2)
     *s2 = temp;
 }
 
-char    **sort_export(char **environ)
+static char **double_ptr_dup(char **src)
+{
+    int src_len;
+    char **cp_src;
+
+    src_len = 0;
+    while (*(src + src_len))
+        src_len++;
+    cp_src = (char **)malloc(sizeof(char *) * (src_len + 1));
+    if (!cp_src)
+        return (0);
+    while (*src)
+        *cp_src++ = ft_strdup(*src++);
+    *cp_src = NULL;
+    cp_src = cp_src - src_len;
+    return (cp_src);
+}
+
+static void sort_export(char **env)
 {
     int i;
     int j;
 
     i = 0;
-    while (environ[i])
+    while (env[i])
     {
         j = i + 1;
-        while (environ[j])
+        while (env[j])
         {
-            if (ft_strcmp(environ[i], environ[j]) > 0)
-                swap(&(environ[i]), &(environ[j]));
+            if (ft_strcmp(env[i], env[j]) > 0)
+                swap(&(env[i]), &(env[j]));
             j++;
-        }                    
+        }
         i++;
     }
-    i = 0;
-    return (environ);
 }
 
-void    export()
+void print_env(char **env)
 {
-    extern char **environ;
-    int         i;
-    
-    environ = sort_export(environ);
+    char    **temp_env;
+    int     i;
+
+    temp_env = double_ptr_dup(env);
+    sort_export(temp_env);
     i = 0;
-    while (environ[i])
+    while (temp_env[i])
     {
-        printf("%s\n", environ[i]);
+        printf("%s\n", temp_env[i]);
         i++;
+    }
+    double_free(temp_env);
+}
+
+static int valid_data(char *str)
+{
+    while (*str && *str != '=')
+    {
+        if (!ft_isalnum(*str) && *str != '_')
+            return (1);
+        str++;
+    }
+    return (0);
+}
+
+static void	env_lstadd_back(t_env **lst, t_env *new)
+{
+	t_env	*temp;
+
+	temp = *lst;
+	if (!(*lst) && new)
+	{
+		*lst = new;
+		return ;
+	}
+	else if (!new)
+		return ;
+	while ((*lst)->next)
+		*lst = (*lst)->next;
+	(*lst)->next = new;
+	*lst = temp;
+}
+
+static t_env	*env_lstnew(char *content)
+{
+	t_env	*new_node;
+
+	new_node = (t_env *)malloc(sizeof(t_env) * 1);
+	if (!new_node)
+		return (0);
+	new_node->content = content;
+	new_node->next = 0;
+	return (new_node);
+}
+
+static int	env_lstsize(t_env *lst)
+{
+	int	count;
+
+	count = 0;
+	while (lst)
+	{
+		count++;
+		lst = lst->next;
+	}
+	return (count);
+}
+
+char    **ft_list_to_arr(t_env *custom_env)
+{
+    char    **temp_arr;
+    int     i;
+
+    temp_arr = (char **)malloc(sizeof(char *) * (env_lstsize(custom_env) + 1));
+    if (!temp_arr)
+        return (NULL);
+    i = 0;
+    while (custom_env)
+    {
+        temp_arr[i] = ft_strdup(custom_env->content);
+        custom_env = custom_env->next;
+        i++;
+    }
+    temp_arr[i] = NULL;
+    return (temp_arr);
+}
+
+void export(t_data *parsing_data)
+{
+    int i;
+    t_env   *new_node;
+    char**  temp_env;
+
+    i = 1;
+    while (parsing_data->argv[i])
+    {
+        if (valid_data(parsing_data->argv[i]))
+            return ;
+        new_node = env_lstnew(parsing_data->argv[i]);
+        env_lstadd_back(&g_global.custom_env, new_node);
+        i++;
+    }
+    if (i == 1)
+    {
+        print_env(g_global.environ);
+        temp_env = ft_list_to_arr(g_global.custom_env);
+        print_env(temp_env);
+        double_free(temp_env);
     }
 }

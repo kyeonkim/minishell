@@ -134,14 +134,12 @@ void double_free(char **argv)
     while (argv[i])
     {
         free(argv[i]);
-        argv[i] = NULL;
         i++;
     }
     free(argv);
-    argv = NULL;
 }
 
-size_t ft_nodelen(char **str)
+size_t double_ptr_size(char **str)
 {
     size_t i;
 
@@ -159,8 +157,8 @@ t_data *ft_argv_optimize(t_data *node)
     int j;
     int k;
     
-    cmd_data = (char **)ft_calloc(ft_nodelen(node->argv) + 1, sizeof(char *));
-    redirection_data = (char **)ft_calloc(ft_nodelen(node->argv) + 1, sizeof(char *));
+    cmd_data = (char **)ft_calloc(double_ptr_size(node->argv) + 1, sizeof(char *));
+    redirection_data = (char **)ft_calloc(double_ptr_size(node->argv) + 1, sizeof(char *));
     if (cmd_data == NULL || redirection_data == NULL)
         return (NULL);
     i = 0;
