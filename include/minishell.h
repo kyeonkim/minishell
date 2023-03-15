@@ -49,6 +49,7 @@ typedef struct s_global
 {
     char    **environ;
     t_env   *custom_env;
+    int     status;
 } t_global;
 
 t_global g_global;
@@ -70,6 +71,7 @@ void    ft_excute(t_data *parsing_data, int size);
 // builtin
 void    export();
 void    env();
+void    echo(t_data *parsing_data);
 
 // test_print
 void    test_cmd_print(t_data *parsing_data);

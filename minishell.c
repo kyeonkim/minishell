@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/15 17:29:48 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/15 19:47:54 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,37 @@ void    ft_wait(int size)
     while (size--)
     {
         wait(&state);
+        g_global.status = state;
         perror(NULL);
         printf("errno : %d\n", errno);
         printf("state : %d\n", state);
     }
 }
 
+void    tolower_env(char *str)
+{
+    while (*str)
+    {
+        if (*str >= 'A' && *str <= 'Z')
+		    *str += 32;
+        str++;
+    }
+}
+
 void    built_in(t_data *parsing_data)
 {
+    char    *str;
+    
+    // 대소문자 구분 X : echo, pwd, env
+    str = ft_strdup(parsing_data->argv[0]);
+    tolower_env(str);
     if (!ft_strcmp(parsing_data->argv[0], "export"))
         export(parsing_data);
-    else if (!ft_strcmp(parsing_data->argv[0], "env"))
+    else if (!ft_strcmp(str, "env"))
         env();
+    else if (!ft_strcmp(str, "echo"))
+        echo(parsing_data);
+    free(str);
 }
 
 int main(int argc, char *argv[], char **env)
