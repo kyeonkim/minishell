@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/15 19:47:54 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/16 17:40:38 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,8 @@ void    built_in(t_data *parsing_data)
         env();
     else if (!ft_strcmp(str, "echo"))
         echo(parsing_data);
+    else if (!ft_strcmp(parsing_data->argv[0], "cd"))
+        cd(parsing_data);
     free(str);
 }
 
@@ -93,7 +95,8 @@ int main(int argc, char *argv[], char **env)
 
     (void)argc;
     (void)argv;
-    g_global.environ = env;
+    while (*env)
+        env_lstadd_back(&g_global.custom_env, env_lstnew(*env++));
     while (1)
     {
         line = get_line();

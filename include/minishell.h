@@ -42,12 +42,13 @@ typedef struct s_data
 typedef struct s_env
 {
     char            *content;
+    char            *key;
+    char            *value;
     struct s_env    *next;
 }   t_env;
 
 typedef struct s_global
 {
-    char    **environ;
     t_env   *custom_env;
     int     status;
 } t_global;
@@ -70,8 +71,19 @@ void    ft_excute(t_data *parsing_data, int size);
 
 // builtin
 void    export();
+t_env *env_lstnew(char *content);
+void env_lstadd_back(t_env **lst, t_env *new);
 void    env();
 void    echo(t_data *parsing_data);
+void    cd(t_data* parsing_data);
+
+// piscine_split
+char	**piscine_split(char *str, char *charset);
+char	*p_ft_strjoin(int size, char **strs, char *sep);
+
+
+// ft_split
+void quote_flag(char quote, int *flag);
 
 // test_print
 void    test_cmd_print(t_data *parsing_data);
