@@ -2,9 +2,63 @@
 #include <sys/wait.h>
 
 // $ 랑 쿼터 처리해야함.
+// echo "skljfslkdjflkjsdfkj"
+// echo $?
+// echo $PATH
+// echo
+// echo jklkjksjfsldkj lksj fldjsa jlsd lklfsdlj
+// echo sdjaflkdsj$PATH sdlfjsdlj
+// echo skldjfsldk$PATHldksflsdjk
+int echo_not_charset(char c, char charset)
+{
+	if (c == charset)
+		return (0);
+	if (c == '\0')
+		return (0);
+	return (1);
+}
+
+void echo_quote_flag(char quote, int *flag)
+{	
+	if (!flag[SINGLE] && quote == '\"' && !flag[DOUBLE])
+		flag[DOUBLE] = 1;
+	else if (!flag[SINGLE] && quote == '\"' && flag[DOUBLE])
+		flag[DOUBLE] = 0;
+	else if (!flag[DOUBLE] && quote == '\'' && !flag[SINGLE])
+		flag[SINGLE] = 1;
+	else if (!flag[DOUBLE] && quote == '\'' && flag[SINGLE])
+		flag[SINGLE] = 0;
+}
+
+int echo_word_count(char const *s, char c)
+{
+	int i;
+	int wordcount;
+	int flag[2];
+
+	i = 0;
+	wordcount = 0;
+	ft_bzero(flag, sizeof(int) * 2);
+	// "'sdfsdf"
+	while (s[i] != '\0')
+	{
+		if (s[i] == '\'' || s[i] == '\"')
+			echo_quote_flag(s[i], flag);
+		// if (!flag[0] && !flag[1] && (echo_not_charset(s[i], c) && !echo_not_charset(s[i + 1], c)))
+		if (!flag[0] && !flag[1])
+			wordcount++;
+		i++;
+	}
+	if (flag[0] || flag[1])
+		wordcount++;
+	return (wordcount);
+}
+
+// 만든 환경변수도 조회해야함 - kyeonkim
 void    echo(t_data *parsing_data)
 {
     int     i;
+    int     count;
 
     i = 1;
     // printf("parsing_data : %s\n", parsing_data->argv[i]);
@@ -12,10 +66,29 @@ void    echo(t_data *parsing_data)
         printf("\n");
     while (parsing_data->argv[i])
     {
-        printf("%s ", parsing_data->argv[i]);
+        count = echo_word_count(parsing_data->argv[i], "");
+        // printf("%s ", parsing_data->argv[i]);
+        printf("echo_word_count : %d\n", count);
         i++;
     }
-    char *get_env = getenv("PATH");
+    // echo 'abc "$PATH" gh j'abc"sf$PATH'sfsd"c
+    // [1차]
+    // 'abc "$PATH" gh j' (1)
+    // "sf$PATH'sfsd" (2)
+    // c (3)
+    // [2차]
+    // '' 안에 있는 건 ''를 제외하고 그대로 넣음
+    // "" 안에
+    // 환경 변수가 없을 경우, ""를 제외하고 그대로 넣음
+    // 환경 변수가 있을 경우, ""를 제외하고 (2)를 나눔
+    // (환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.)
+    // sf
+    // $PATH -> $를 제외하고 해당 키 값이 있는지 cumstom.env 에서 찾아 value 값으로 바꾼다.
+    // 'sfsd
+    // [3차]
+    // (1), (2), (3) 을 합쳐서 하나의 문자열로 반환.
+    
+    char *get_env = getenv("$PATHldksflsdjk");
 
     printf("get_env : %s\n", get_env);
 	printf("status : %d\n", g_global.status);

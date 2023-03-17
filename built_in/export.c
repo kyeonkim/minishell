@@ -48,8 +48,8 @@ static void sort_export(char **env)
 
 void print_env(char **env)
 {
-    char    **temp_env;
-    int     i;
+    char **temp_env;
+    int i;
 
     temp_env = double_ptr_dup(env);
     sort_export(temp_env);
@@ -66,94 +66,148 @@ static int valid_data(char *str)
 {
     while (*str && *str != '=')
     {
-        if (!ft_isalnum(*str) && *str != '_')
+        if (!ft_isalnum(*str) && *str != '_' && *str != '\"' && *str != '\'')
             return (1);
         str++;
     }
     return (0);
 }
 
-static void	env_lstadd_back(t_env **lst, t_env *new)
+void env_lstadd_back(t_env **lst, t_env *new)
 {
-	t_env	*temp;
+    t_env *temp;
 
-	temp = *lst;
-	if (!(*lst) && new)
-	{
-		*lst = new;
-		return ;
-	}
-	else if (!new)
-		return ;
-	while ((*lst)->next)
-		*lst = (*lst)->next;
-	(*lst)->next = new;
-	*lst = temp;
+    temp = *lst;
+    if (!(*lst) && new)
+    {
+        *lst = new;
+        return;
+    }
+    else if (!new)
+        return;
+    while ((*lst)->next)
+        *lst = (*lst)->next;
+    (*lst)->next = new;
+    *lst = temp;
 }
 
-static t_env	*env_lstnew(char *content)
+t_env *env_lstnew(char *content)
 {
-	t_env	*new_node;
+    t_env *new_node;
+    char *temp;
 
-	new_node = (t_env *)malloc(sizeof(t_env) * 1);
-	if (!new_node)
-		return (0);
-	new_node->content = content;
-	new_node->next = 0;
-	return (new_node);
+    new_node = (t_env *)malloc(sizeof(t_env));
+    if (!new_node)
+        return (NULL);
+    temp = ft_strchr(content, '=');
+    new_node->content = ft_strdup(content);
+    new_node->key = ft_substr(content, 0, temp - content);
+    new_node->value = ft_substr(content, temp - content + 1, ft_strlen(content) - (temp - content));
+    new_node->next = NULL;
+    return (new_node);
 }
 
-static int	env_lstsize(t_env *lst)
+static int env_lstsize(t_env *lst)
 {
-	int	count;
+    int count;
 
-	count = 0;
-	while (lst)
-	{
-		count++;
-		lst = lst->next;
-	}
-	return (count);
+    count = 0;
+    while (lst)
+    {
+        count++;
+        lst = lst->next;
+    }
+    return (count);
 }
 
-char    **ft_list_to_arr(t_env *custom_env)
+char **ft_list_to_arr()
 {
-    char    **temp_arr;
-    int     i;
+    char **temp_arr;
+    int i;
 
-    temp_arr = (char **)malloc(sizeof(char *) * (env_lstsize(custom_env) + 1));
+    temp_arr = (char **)malloc(sizeof(char *) * (env_lstsize(g_global.custom_env) + 1));
     if (!temp_arr)
         return (NULL);
     i = 0;
-    while (custom_env)
+    while (g_global.custom_env)
     {
-        temp_arr[i] = ft_strdup(custom_env->content);
-        custom_env = custom_env->next;
+        temp_arr[i] = ft_strdup(g_global.custom_env->content);
+        g_global.custom_env = g_global.custom_env->next;
         i++;
     }
     temp_arr[i] = NULL;
     return (temp_arr);
 }
 
+// 맨 앞 글자는 숫자면 안됨 - kyeonkim
+
+// 중복 검사 구현 필요 - kyeonkim
+// 예를 들어,
+// export test=123 이후
+// export test=456 을 치고 export로 조회하면
+// test=456 만 남아있어야함.
+
+// export test123="""'12""3"""
+// result >>> test123="'123"
+// char *ignore_quote(char *str)
+// {
+//     char **temp;
+//     char *origin_addr;
+
+//     origin_addr = str;
+//     // temp = piscine_split(str, "\'\"");
+//     str = p_ft_strjoin(double_ptr_size(temp), temp, "");
+//     free(temp);
+//     free(origin_addr);
+//     return (str);
+// }
+
+char    *handling_quote(char *str)
+{
+    char **temp;
+
+    // temp = piscine_split(str, "\"");
+    // p_ft_strjoin(double_ptr_size(temp), temp, "");
+}
+
+char    *handling_quote(char *str)
+{
+	int flag[2];
+    int i;
+
+	ft_bzero(flag, sizeof(int) * 2);
+    i = 0;
+    while (*str)
+    {
+        if (*str == '\'' || *str == '\"')
+			quote_flag(*str, flag);
+        if (flag[0] || flag[1])
+            i++;
+        str++;
+    }
+}
+
 void export(t_data *parsing_data)
 {
     int i;
-    t_env   *new_node;
-    char**  temp_env;
+    t_env *new_node;
+    char **temp_env;
 
     i = 1;
     while (parsing_data->argv[i])
     {
-        if (valid_data(parsing_data->argv[i]))
-            return ;
-        new_node = env_lstnew(parsing_data->argv[i]);
-        env_lstadd_back(&g_global.custom_env, new_node);
+        // parsing_data->argv[i] = ignore_quote(parsing_data->argv[i]);
+        parsing_data->argv[i] = handling_quote(parsing_data->argv[i]);
+        printf("%s\n", parsing_data->argv[i]);
+        // if (valid_data(parsing_data->argv[i]))
+        //     return;
+        // new_node = env_lstnew(parsing_data->argv[i]);
+        // env_lstadd_back(&g_global.custom_env, new_node);
         i++;
     }
     if (i == 1)
     {
-        print_env(g_global.environ);
-        temp_env = ft_list_to_arr(g_global.custom_env);
+        temp_env = ft_list_to_arr();
         print_env(temp_env);
         double_free(temp_env);
     }
