@@ -1,7 +1,7 @@
 NAME = minishell
 LIBFT = ./libft/libft.a
 CC = gcc
-CFLAGS = -g -Wall -Wextra
+CFLAGS = -g -Wall -Wextra -Werror -fcommon
 LIBFT_DIR = libft
 SRCS = minishell.c parse.c ft_split.c excute.c ./built_in/echo.c ./built_in/export.c ./built_in/env.c ./built_in/cd.c test_utils.c gnl/get_next_line.c gnl/get_next_line_utils.c piscine_join.c piscine_split.c 
 OBJS = $(SRCS:.c=.o)

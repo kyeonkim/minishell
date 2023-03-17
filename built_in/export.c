@@ -208,6 +208,8 @@ char **ft_list_to_arr(t_env *custom_env)
 
 void export(t_data *parsing_data)
 {
+	(void)valid_data(NULL);
+	(void)parsing_data;
 	return ;
 	// int i;
 	// t_env *new_node;

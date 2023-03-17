@@ -322,31 +322,93 @@ void test_print_t_temp_node(t_temp_node *head)
     }
 }
 
-// is_quote : 1, str : $path :$PATH asd 
-// size_t ptr_str_count_total_size(char *str)
-// {
-// 	size_t total_len;
+char *ft_env_convert(char *env)
+{
+    t_env   *head;
+    char    *value;
 
-// 	total_len = 0;
-// 	while (*str)
-// 	{
-//         if (*str == '$')
-// 		if ()
-// 		{
-// 			str += count_size(str, flag);
-// 			total_len++;
-// 		}
-// 		if ()
-// 		{
-// 			quote_flag(*str, flag);
-// 			str++;
-// 			str += count_size(str, flag) + 1;
-// 			total_len++;
-// 		}
-//         str++;
-// 	}
-// 	return (total_len);
-// }
+    head = g_global.custom_env;
+    while (head)
+    {
+        if (!ft_strcmp(head->key, env))
+        {
+            value = ft_strdup(head->value);
+            free(env);
+            return (value);
+        }
+        head = head->next;
+    }
+    value = (char *)malloc(sizeof(char) * 1);
+    value[0] = '\0';
+    free(env);
+    return (value);
+}
+
+int ft_check_env(char c)
+{
+    if (ft_isalnum(c) || c == '_')
+        return (1);
+    else
+        return (0);
+}
+
+int ft_total_size(char *str)
+{
+    int size = 0;
+    int end = 0;
+    char *env;
+
+    env = NULL;
+    while (str[size] != '$')
+        size++;
+    end = 1;
+    while (str[size + end] && ft_check_env(str[size + end]))
+        end++;
+    env = ft_substr(str, size + 1, end - 1);
+    // printf("env : %s\n", env);
+    size += end;
+    while (str[size])
+        size++;
+    env = ft_env_convert(env);
+    size += ft_strlen(env) - end;
+    free(env);
+    // printf("size : %d, end : %d\n", size, end);
+    return (size);
+}
+
+char *ft_env_convert_process(char *bf_s, char *af_s)
+{
+    int size = 0;
+    int end = 0;
+    int i = 0;
+    char *env;
+
+    env = NULL;
+    while (bf_s[size] != '$')
+    {
+        af_s[size] = bf_s[size];
+        size++;
+    }
+    end = 1;
+    while (bf_s[size + end] && ft_check_env(bf_s[size + end]))
+        end++;
+    env = ft_substr(bf_s, size + 1, end - 1);
+    env = ft_env_convert(env);
+    i = 0;
+    while (env[i])
+    {
+        af_s[size + i] = env[i];
+        i++;
+    }
+    while (bf_s[size + end])
+    {
+        af_s[size + i] = bf_s[size + end];
+        size++;
+    }
+    free(bf_s);
+    free(env);
+    return (af_s);
+}
 
 /*
 is_quote : 2, str : export
@@ -355,36 +417,28 @@ is_quote : 0, str : no path : $PATH ,
 is_quote : 1, str : path :$PATH asd 
 is_quote : 2, str : GG
 */
+// is_quote : 1, str : path :$PATH asd 
+t_temp_node *ft_env_process(t_temp_node *head)
+{
+    t_temp_node *p;
 
-// t_temp_node *ft_env_convert(t_temp_node *head)
-// {
-//     t_temp_node *p;
-
-//     p = head;
-//     while (p)
-//     {
-//         if (!p->is_quote)
-//         {
-//             int i = 0;
-//             // 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
-//             while(p->str[i])
-//             {
-//                 if (p->str[i] == '$')
-//                 {
-//                     i++;
-//                     int j = 0;
-//                     while (p->str[j] != 숫자, 문자, '_')
-//                     {
-
-//                     }
-//                 }
-//                 i++;
-//             }
-//         }
-//         p = p->next;
-//     }
-//     return (head);
-// }
+    p = head;
+    while (p)
+    {
+        if (p->is_quote)
+        {
+            if (ft_strchr(p->str, '$'))
+            {
+                int total_size = ft_total_size(p->str);
+                // (void)total_size;
+                char *str = (char *)malloc(sizeof(char) * (total_size + 1));
+                p->str = ft_env_convert_process(p->str, str);
+            }
+        }
+        p = p->next;
+    }
+    return (head);
+}
 
 //3. 하나의 문자열을 (‘,”, 없는 것으로 나눔)
 // export test123="""'12""3"""abc
@@ -398,7 +452,7 @@ void    ft_quote_divide(char **argv)
     while (argv[i])
     {
         head = parsing_env(argv[i], NULL);
-        // head = ft_env_convert(head);
+        head = ft_env_process(head);
         test_print_t_temp_node(head);
         i++;
     }
@@ -413,7 +467,6 @@ void    ft_quote_divide(char **argv)
     6. 리다이액션이 '," 안에 있다면 그대로 넣고 아니라면 t_rd 에 타입과 문자열을 넣고 해당 인덱스를 지움.
     7. 3,4 에서 나눈 것을 join 하여 공백으로 나눈 상태로 돌아감.
 */
-
 t_data *ft_parsing_data(char *line)
 {
     t_data *node;

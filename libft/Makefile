@@ -32,7 +32,7 @@ $(NAME) : $(OBJS)
 	$(AR) $@ $^
 
 %.o: %.c
-	$(CC) $(CFLAGS) $< -o $@ -I $(INC)
+	$(CC) $(CFLAGS) $< -o $@
 
 all : $(NAME)
 

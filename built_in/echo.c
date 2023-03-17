@@ -30,7 +30,7 @@ void echo_quote_flag(char quote, int *flag)
 		flag[SINGLE] = 0;
 }
 
-int echo_word_count(char const *s, char c)
+int echo_word_count(char const *s)
 {
 	int i;
 	int wordcount;
@@ -57,20 +57,22 @@ int echo_word_count(char const *s, char c)
 // 만든 환경변수도 조회해야함 - kyeonkim
 void    echo(t_data *parsing_data)
 {
-    int     i;
-    int     count;
+	(void)parsing_data;
+	return ;
+    // int     i;
+    // int     count;
 
-    i = 1;
-    // printf("parsing_data : %s\n", parsing_data->argv[i]);
-    if (!parsing_data->argv[i])
-        printf("\n");
-    while (parsing_data->argv[i])
-    {
-        count = echo_word_count(parsing_data->argv[i], "");
-        // printf("%s ", parsing_data->argv[i]);
-        printf("echo_word_count : %d\n", count);
-        i++;
-    }
+    // i = 1;
+    // // printf("parsing_data : %s\n", parsing_data->argv[i]);
+    // if (!parsing_data->argv[i])
+    //     printf("\n");
+    // while (parsing_data->argv[i])
+    // {
+    //     count = echo_word_count(parsing_data->argv[i], "");
+    //     // printf("%s ", parsing_data->argv[i]);
+    //     printf("echo_word_count : %d\n", count);
+    //     i++;
+    // }
     // echo 'abc "$PATH" gh j'abc"sf$PATH'sfsd"c
     // [1차]
     // 'abc "$PATH" gh j' (1)
