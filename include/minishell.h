@@ -79,7 +79,8 @@ void    cd(t_data* parsing_data);
 
 // piscine_split
 char	**piscine_split(char *str, char *charset);
-char	*p_ft_strjoin(int size, char **strs, char *sep);
+char	*p_ft_strjoin(int size, char **strs);
+// char	*p_ft_strjoin(int size, char **strs, char *sep);
 
 
 // ft_split
