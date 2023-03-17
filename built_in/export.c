@@ -139,127 +139,94 @@ char **ft_list_to_arr(t_env *custom_env)
 	return (temp_arr);
 }
 
-size_t count_size(char *str, int *flag)
-{
-	size_t size;
+// size_t count_total_size(char *str)
+// {
+// 	size_t total_len;
+// 	int flag[2];
 
-	size = 0;
-	while (*str)
-	{
-		if ((flag[SINGLE] && *str == '\'') || (flag[DOUBLE] && *str == '\"'))
-		{
-			quote_flag(*str, flag);
-			break;
-		}
-		if (!flag[SINGLE] && !flag[DOUBLE] && (*str == '\'' || *str == '\"'))
-			break;
-		str++;
-		size++;
-	}
-	return (size);
-}
+// 	total_len = 0;
+// 	ft_bzero((void *)flag, sizeof(int) * 2);
+// 	while (*str)
+// 	{
+// 		if (!flag[0] && !flag[1] && *str != '\'' && *str != '\"')
+// 		{
+// 			str += count_size(str, flag);
+// 			total_len++;
+// 		}
+// 		if (*str == '\'' || *str == '\"')
+// 		{
+// 			quote_flag(*str, flag);
+// 			str++;
+// 			str += count_size(str, flag) + 1;
+// 			total_len++;
+// 		}
+// 	}
+// 	return (total_len);
+// }
 
-size_t count_total_size(char *str)
-{
-	size_t total_len;
-	int flag[2];
 
-	total_len = 0;
-	ft_bzero((void *)flag, sizeof(int) * 2);
-	while (*str)
-	{
-		if (*str == '\'' || *str == '\"')
-		{
-			quote_flag(*str, flag);
-			str++;
-			str += count_size(str, flag);
-			total_len++;
-		}
-		str++;
-		if (!flag[0] && !flag[1] && *str != '\'' && *str != '\"')
-		{
-			str += count_size(str, flag);
-			total_len++;
-		}
-	}
-	return (total_len);
-}
 
-char *trim_env(char const *s, unsigned int start, size_t len)
-{
-	char	*str;
-	size_t	i;
+// char *parsing_env(char *str)
+// {
+// 	int		flag[2];
+// 	char	**result;
+// 	size_t	size;
+// 	int		i;
+// 	size_t	total_size;
 
-	if (!s)
-		return (NULL);
-	if (!len || ft_strlen((char *)s) <= start)
-		str = (char *)malloc(sizeof(char));
-	else
-		str = (char *)malloc(sizeof(char) * (ft_strlen((char *)s) - start + 1));
-	if (!str)
-		return (NULL);
-	i = 0;
-	while (i < len && s[start])
-		str[i++] = s[start++];
-	str[i] = '\0';
-	return (str);
-}
+// 	total_size = count_total_size(str);
+// 	ft_bzero((void *)flag, sizeof(int) * 2);
+// 	result = (char **)malloc(sizeof(char *) * (total_size + 1));
+// 	i = 0;
+// 	while (*str)
+// 	{
+// 		if (!flag[SINGLE] && !flag[DOUBLE] && *str != '\'' && *str != '\"')
+// 		{
+// 			size = count_size(str, flag);
+// 			result[i++] = trim_env(str, 0, size);
+// 			str += size;
+// 		}
+// 		if (*str == '\'' || *str == '\"')
+// 		{
+// 			quote_flag(*str, flag);
+// 			str++;
+// 			size = count_size(str, flag);
+// 			result[i++] = trim_env(str, 0, size);
+// 			str += size + 1;
+// 		}
+// 	}
+// 	result[i] = NULL;
+//     test_print_loop_str(result);
+// 	return (p_ft_strjoin(total_size, result));
+// }
 
-char *parsing_env(char *str)
-{
-	int		flag[2];
-	char	**result;
-	size_t	size;
-	int		i;
-	size_t	total_size;
+// 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
+// export test='no path : $PATH , '"path : $PATH"GG
 
-	total_size = count_total_size(str);
-	ft_bzero((void *)flag, sizeof(int) * 2);
-	result = (char **)malloc(sizeof(char *) * (total_size + 1));
-	i = 0;
-	while (*str)
-	{
-		if (!flag[SINGLE] && !flag[DOUBLE] && *str != '\'' && *str != '\"')
-		{
-			size = count_size(str, flag);
-			result[i++] = trim_env(str, 0, size);
-			str += size;
-		}
-		if (*str == '\'' || *str == '\"')
-		{
-			quote_flag(*str, flag);
-			str++;
-			size = count_size(str, flag);
-			result[i++] = trim_env(str, 0, size);
-			str += size + 1;
-		}
-	}
-	result[i] = NULL;
-	return (p_ft_strjoin(total_size, result));
-}
-
-// export test123="""'12""3"""
+// export test123="""'12""3"""abc
+// export test='no path : $PATH , '"path : $PATH"GG | ls $PATH
 
 void export(t_data *parsing_data)
 {
-	int i;
-	t_env *new_node;
-	char **temp_env;
+	return ;
+	// int i;
+	// t_env *new_node;
+	// char **temp_env;
 
-	i = 1;
-	while (parsing_data->argv[i])
-	{
-		if (valid_data(parsing_data->argv[i]))
-			return;
-		parsing_data->argv[i] = parsing_env(parsing_data->argv[i]);
-		new_node = env_lstnew(parsing_data->argv[i]);
-		env_lstadd_back(&g_global.custom_env, new_node);
-		i++;
-	}
-	if (i == 1)
-	{
-		temp_env = ft_list_to_arr(g_global.custom_env);
-		print_env(temp_env);
-		double_free(temp_env);
-	}
+	// i = 1;
+	// while (parsing_data->argv[i])
+	// {
+	// 	if (valid_data(parsing_data->argv[i]))
+	// 		return;
+	// 	parsing_data->argv[i] = parsing_env(parsing_data->argv[i]);
+	// 	new_node = env_lstnew(parsing_data->argv[i]);
+	// 	env_lstadd_back(&g_global.custom_env, new_node);
+	// 	i++;
+	// }
+	// if (i == 1)
+	// {
+	// 	temp_env = ft_list_to_arr(g_global.custom_env);
+	// 	print_env(temp_env);
+	// 	double_free(temp_env);
+	// }
 }

@@ -1,6 +1,6 @@
 #include "include/minishell.h"
 
-void test_cmd_print(t_data *parsing_data)
+void test_print_cmd(t_data *parsing_data)
 {
     int i;
 
@@ -23,7 +23,7 @@ void test_cmd_print(t_data *parsing_data)
     printf("\n");
 }
 
-void test_redirection_print(t_data *parsing_data)
+void test_print_redirection(t_data *parsing_data)
 {
     t_rd *head;
 
@@ -44,4 +44,16 @@ void test_redirection_print(t_data *parsing_data)
         printf("\n");
     }
     printf("\n");
+}
+
+void test_print_loop_str(char **str)
+{
+    int i;
+
+    i = 0;
+    while (str[i])
+    {
+        printf("i : %d, str : %s\n", i, str[i]);
+        i++;
+    }
 }

@@ -194,6 +194,226 @@ t_data *ft_argv_optimize(t_data *node)
     return (node);
 }
 
+typedef struct s_temp_node
+{
+    char                *str;
+    int                 is_quote;
+    struct  s_temp_node *next;
+}   t_temp_node;
+
+t_temp_node *ft_quote_add_node(char *str, int is_quote)
+{
+    t_temp_node *node;
+
+    node = (t_temp_node *)malloc(sizeof(t_temp_node));
+    if (!node)
+        return (NULL);
+    node->str = str;
+    node->is_quote = is_quote;
+    node->next = NULL;
+    return (node);
+}
+
+void quote_lstadd_back(t_temp_node **lst, t_temp_node *new)
+{
+	t_temp_node *temp;
+
+	temp = *lst;
+	if (!(*lst) && new)
+	{
+		*lst = new;
+		return;
+	}
+	else if (!new)
+		return;
+	while ((*lst)->next)
+		*lst = (*lst)->next;
+	(*lst)->next = new;
+	*lst = temp;
+}
+
+int     ft_is_quote(char c)
+{
+    int is_quote;
+
+    if (c == '\'')
+        is_quote = SINGLE;
+    else
+        is_quote = DOUBLE;
+    return (is_quote);
+}
+
+size_t count_size(char *str, int *flag)
+{
+	size_t size;
+
+	size = 0;
+	while (*str)
+	{
+		if ((flag[SINGLE] && *str == '\'') || (flag[DOUBLE] && *str == '\"'))
+		{
+			quote_flag(*str, flag);
+			break;
+		}
+		if (!flag[SINGLE] && !flag[DOUBLE] && (*str == '\'' || *str == '\"'))
+			break;
+		str++;
+		size++;
+	}
+	return (size);
+}
+
+char *trim_env(char const *s, unsigned int start, size_t len)
+{
+	char	*str;
+	size_t	i;
+
+	if (!s)
+		return (NULL);
+	if (!len || ft_strlen((char *)s) <= start)
+		str = (char *)malloc(sizeof(char));
+	else
+		str = (char *)malloc(sizeof(char) * (ft_strlen((char *)s) - start + 1));
+	if (!str)
+		return (NULL);
+	i = 0;
+	while (i < len && s[start])
+		str[i++] = s[start++];
+	str[i] = '\0';
+	return (str);
+}
+
+t_temp_node *parsing_env(char *str, t_temp_node *head)
+{
+	int		        flag[2];
+	size_t	        size;
+    int             is_quote;
+
+	ft_bzero((void *)flag, sizeof(int) * 2);
+	while (*str)
+	{
+		if (!flag[SINGLE] && !flag[DOUBLE] && *str != '\'' && *str != '\"')
+		{
+			size = count_size(str, flag);
+            quote_lstadd_back(&head, ft_quote_add_node(trim_env(str, 0, size), NONE));
+			str += size;
+		}
+		if (*str == '\'' || *str == '\"')
+		{
+			quote_flag(*str, flag);
+            is_quote = ft_is_quote(*str++);
+			size = count_size(str, flag);
+            quote_lstadd_back(&head, ft_quote_add_node(trim_env(str, 0, size), is_quote));
+			str += size + 1;
+		}
+	}
+    return (head);
+}
+
+void test_print_t_temp_node(t_temp_node *head)
+{
+    t_temp_node *p;
+
+    p = head;
+    while (p)
+    {
+        printf("is_quote : %d, str : %s\n", p->is_quote, p->str);
+        p = p->next;
+    }
+}
+
+// is_quote : 1, str : $path :$PATH asd 
+// size_t ptr_str_count_total_size(char *str)
+// {
+// 	size_t total_len;
+
+// 	total_len = 0;
+// 	while (*str)
+// 	{
+//         if (*str == '$')
+// 		if ()
+// 		{
+// 			str += count_size(str, flag);
+// 			total_len++;
+// 		}
+// 		if ()
+// 		{
+// 			quote_flag(*str, flag);
+// 			str++;
+// 			str += count_size(str, flag) + 1;
+// 			total_len++;
+// 		}
+//         str++;
+// 	}
+// 	return (total_len);
+// }
+
+/*
+is_quote : 2, str : export
+is_quote : 2, str : test=
+is_quote : 0, str : no path : $PATH , 
+is_quote : 1, str : path :$PATH asd 
+is_quote : 2, str : GG
+*/
+
+// t_temp_node *ft_env_convert(t_temp_node *head)
+// {
+//     t_temp_node *p;
+
+//     p = head;
+//     while (p)
+//     {
+//         if (!p->is_quote)
+//         {
+//             int i = 0;
+//             // 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
+//             while(p->str[i])
+//             {
+//                 if (p->str[i] == '$')
+//                 {
+//                     i++;
+//                     int j = 0;
+//                     while (p->str[j] != 숫자, 문자, '_')
+//                     {
+
+//                     }
+//                 }
+//                 i++;
+//             }
+//         }
+//         p = p->next;
+//     }
+//     return (head);
+// }
+
+//3. 하나의 문자열을 (‘,”, 없는 것으로 나눔)
+// export test123="""'12""3"""abc
+// export test='no path : $PATH , '"path : $PATH"GG
+void    ft_quote_divide(char **argv)
+{
+    int         i;
+    t_temp_node *head;
+
+    i = 0;
+    while (argv[i])
+    {
+        head = parsing_env(argv[i], NULL);
+        // head = ft_env_convert(head);
+        test_print_t_temp_node(head);
+        i++;
+    }
+}
+
+/*
+    1. Pipe 로 나눔
+    2. 공백으로 나눔(“,’ 무시) - 여기까지 split 으로 되어 있음.
+    3. 하나의 문자열을 (‘,”, 없는 것으로 나눔)
+    4. ‘ 이면 $[환경변수] 그대로 출력. “, 또는 없는 부분이면 $[환경변수] 을 기준으로 문자열을 나눔.
+    5. 나눈 문자열에서 환경변수 부분을 변환.
+    6. 리다이액션이 '," 안에 있다면 그대로 넣고 아니라면 t_rd 에 타입과 문자열을 넣고 해당 인덱스를 지움.
+    7. 3,4 에서 나눈 것을 join 하여 공백으로 나눈 상태로 돌아감.
+*/
+
 t_data *ft_parsing_data(char *line)
 {
     t_data *node;
@@ -222,12 +442,14 @@ t_data *ft_parsing_data(char *line)
             }
         }
         node->argv = ft_split(pipe[i], ' ');
+        ft_quote_divide(node->argv);
+        // split each argv here
         if (!(*node->argv))
             return (NULL);
-        node = ft_argv_optimize(node);
+        // node = ft_argv_optimize(node);
         if (!node)
             return (NULL);
-        lstadd_back(&head, node);
+        // lstadd_back(&head, node);
         i++;
     }
     double_free(pipe);

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/11 21:19:06 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/16 17:36:37 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/17 17:21:26 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	*p_ft_malloc(int size, char **strs)
 
 	i = 0;
 	strs_len = 0;
-	while (i < size - 1)
+	while (i < size)
 	{
 		j = 0;
 		while (strs[i][j++] != '\0')
@@ -46,7 +46,7 @@ char	*p_ft_strjoin(int size, char **strs)
 	str_cat = p_ft_malloc(size, strs);
 	i = 0;
 	k = 0;
-	while (i < size - 1)
+	while (i < size)
 	{
 		j = 0;
 		while (strs[i][j])

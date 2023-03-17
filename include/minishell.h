@@ -12,6 +12,7 @@
 
 # define SINGLE 0
 # define DOUBLE 1
+# define NONE 2 
 
 # define IN 1
 # define OUT 2
@@ -71,6 +72,12 @@ void    ft_excute(t_data *parsing_data, int size);
 
 // builtin
 void    export();
+size_t count_size(char *str, int *flag);
+size_t count_total_size(char *str);
+char *trim_env(char const *s, unsigned int start, size_t len);
+
+
+
 t_env *env_lstnew(char *content);
 void env_lstadd_back(t_env **lst, t_env *new);
 void    env();
@@ -87,7 +94,8 @@ char	*p_ft_strjoin(int size, char **strs);
 void quote_flag(char quote, int *flag);
 
 // test_print
-void    test_cmd_print(t_data *parsing_data);
-void    test_redirection_print(t_data *parsing_data);
+void    test_print_cmd(t_data *parsing_data);
+void    test_print_redirection(t_data *parsing_data);
+void    test_print_loop_str(char **str);
 
 #endif
