@@ -58,10 +58,10 @@ typedef struct s_global
 t_global g_global;
 
 // parse 
-t_data  *add_node();
+t_data  *ft_add_node();
 void	lstadd_back(t_data **lst, t_data *new);
 void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
-t_data  *ft_parsing_data(char *line);
+t_data  *ft_parsing_process(char *line);
 void    ft_make_path(t_data *parsing_data);
 char    *get_line();
 int not_charset(char c, char charset);

@@ -1,6 +1,6 @@
 #include "include/minishell.h"
 
-t_data *add_node()
+t_data *ft_add_node()
 {
     t_data *node;
 
@@ -440,19 +440,36 @@ t_temp_node *ft_env_process(t_temp_node *head)
     return (head);
 }
 
+// char    *ft_redirection_process(t_temp_node *head)
+// {
+//     char        **new_argv;
+//     t_temp_node *p;
+
+//     p = head;
+//     while (p)
+//     {
+//         if (p->next)
+//         p = p->next;
+//     }
+//     return (new_argv);
+// }
+
+
 //3. 하나의 문자열을 (‘,”, 없는 것으로 나눔)
 // export test123="""'12""3"""abc
 // export test='no path : $PATH , '"path : $PATH"GG
-void    ft_quote_divide(char **argv)
+void    ft_argv_convert(char **argv)
 {
     int         i;
     t_temp_node *head;
+    // char        **new_argv;
 
     i = 0;
     while (argv[i])
     {
         head = parsing_env(argv[i], NULL);
         head = ft_env_process(head);
+        // new_argv = ft_redirection_process(head);
         test_print_t_temp_node(head);
         i++;
     }
@@ -467,46 +484,53 @@ void    ft_quote_divide(char **argv)
     6. 리다이액션이 '," 안에 있다면 그대로 넣고 아니라면 t_rd 에 타입과 문자열을 넣고 해당 인덱스를 지움.
     7. 3,4 에서 나눈 것을 join 하여 공백으로 나눈 상태로 돌아감.
 */
-t_data *ft_parsing_data(char *line)
+
+// ft_parsing_process 수정할 예정 - kyeonkim(03.21)
+// line 에 pipe 가 있을 때,
+// line 에 pipe 가 없을 때
+// redirection 에 space 를 넣을 때 >lsb>lsa 를 > lsb > lsa 로 만들어준다. (current_state : > lsb> lsa) - kyeonkim(03.21)
+t_data *ft_parsing_process(char *line)
 {
     t_data *node;
     t_data *head;
-    char **pipe;
+    char **temp_strs;
     char *temp;
     int i;
 
-    pipe = ft_split(line, '|');
     head = NULL;
     i = 0;
-    while (pipe[i])
+    temp_strs = ft_split(line, '|');
+    // double pointer 는 index가 아닌 point address를 이용하자. index 는 NULL 처리하기 너무 어려움. kyeonkim(03.21)
+    // (해당 주소를 그대로 사용하는 것이 아닌 해당 주소를 복사하여 사용하자. 그래야 free 할 때 오류가 없다.)
+    while (temp_strs[i]) 
     {
-        node = add_node();
-        if (!node)
-            return (NULL);
-        if (ft_redirection_count(pipe[i]))
+        // ft_redirection_put_space ============================= start
+        if (ft_redirection_count(temp_strs[i]))
         {
-            temp = pipe[i];
-            pipe[i] = put_space(pipe[i]);
+            temp = temp_strs[i];
+            temp_strs[i] = put_space(temp_strs[i]);
             free(temp);
-            if (!pipe[i])
-            {
-                free(node);
+            if (!temp_strs[i])
                 return (NULL);
-            }
         }
-        node->argv = ft_split(pipe[i], ' ');
-        ft_quote_divide(node->argv);
-        // split each argv here
-        if (!(*node->argv))
-            return (NULL);
-        // node = ft_argv_optimize(node);
+        // ======================================================= end
+        // ft_make_argv ========================================== start
+        node = ft_add_node();
         if (!node)
             return (NULL);
-        // lstadd_back(&head, node);
+        node->argv = ft_split(temp_strs[i], ' ');
+        if (!(*node->argv))
+        {
+            free(node);
+            return (NULL);
+        }
+        ft_argv_convert(node->argv);
+        lstadd_back(&head, node);
+        // ========================================================= end
         i++;
     }
-    double_free(pipe);
-    pipe = NULL;
+    double_free(temp_strs);
+    temp_strs = NULL;
     return (head);
 }
 

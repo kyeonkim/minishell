@@ -39,6 +39,8 @@ int word_count(char const *s, char c)
 	int wordcount;
 	int flag[2];
 
+	if (!s)
+		return (0);
 	i = 0;
 	wordcount = 0;
 	ft_bzero(flag, sizeof(int) * 2);
@@ -109,6 +111,8 @@ char **ft_split(char const *s, char c)
 	if (!result)
 		return (NULL);
 	result[word] = NULL;
+	if (!word)
+		return (result);
 	excute_ft_split(result, s, c, 0);
 	return (result);
 }

@@ -100,12 +100,12 @@ int main(int argc, char *argv[], char **env)
     while (1)
     {
         line = get_line();
-        parsing_data = ft_parsing_data(line);
+        parsing_data = ft_parsing_process(line);
         free(line);
         if (!parsing_data)
             continue ;
         // test_cmd_print(parsing_data);
-        built_in(parsing_data);
+        // built_in(parsing_data);
         // parsing_data = check_single_quote(parsing_data);
         // if (parsing_data && parsing_data->argv)
         //     ft_make_path(parsing_data);
