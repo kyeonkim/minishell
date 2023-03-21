@@ -194,13 +194,6 @@ t_data *ft_argv_optimize(t_data *node)
     return (node);
 }
 
-typedef struct s_temp_node
-{
-    char                *str;
-    int                 is_quote;
-    struct  s_temp_node *next;
-}   t_temp_node;
-
 t_temp_node *ft_quote_add_node(char *str, int is_quote)
 {
     t_temp_node *node;
@@ -418,6 +411,7 @@ is_quote : 1, str : path :$PATH asd
 is_quote : 2, str : GG
 */
 // is_quote : 1, str : path :$PATH asd 
+
 t_temp_node *ft_env_process(t_temp_node *head)
 {
     t_temp_node *p;
@@ -539,7 +533,7 @@ void ft_make_path(t_data *parsing_data)
     char *get_env_path;
     char **env_path;
     char *path;
-    int i;
+    int	i;
 
     get_env_path = getenv("PATH");
     env_path = ft_split(get_env_path, ':');
