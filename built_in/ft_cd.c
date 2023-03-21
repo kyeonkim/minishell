@@ -14,7 +14,7 @@ void ft_cd(t_data *parsing_data)
 			if (!ft_strcmp(temp->key, "PWD"))
 			{
 				free(temp->value);
-				temp->value = getcwd(NULL, 500); // getcwd함수의 buffer인자에 null을 넣을 경우 malloc으로 메모리 할당 후 문자열 반환
+				temp->value = getcwd(NULL, 0); // getcwd함수의 buffer인자에 null을 넣을 경우 malloc으로 메모리 할당 후 문자열 반환
 				break ;
 			}
 			temp = temp->next;

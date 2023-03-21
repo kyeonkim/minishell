@@ -132,15 +132,15 @@ int check_builtin(t_data *parsing_data)
 // 	}
 // }
 
-int main(int argc, char *argv[], char **ft_env)
+int main(int argc, char *argv[], char **env)
 {
 	char *line;
 	t_data *parsing_data;
 
 	(void)argc;
 	(void)argv;
-	while (*ft_env)
-		env_lstadd_back(&g_global.custom_env, env_lstnew(*ft_env++));
+	while (*env)
+		env_lstadd_back(&g_global.custom_env, env_lstnew(*env++));
 	while (1)
 	{
 		line = ft_get_line();
@@ -148,6 +148,7 @@ int main(int argc, char *argv[], char **ft_env)
 		free(line);
 		if (!parsing_data)
 			continue;
+		signal();
 		// test_print();
 		// test_print_cmd(parsing_data);
 		// if (check_builtin(parsing_data))
