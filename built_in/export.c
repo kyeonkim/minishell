@@ -64,6 +64,8 @@ void print_env(char **env)
 
 static int valid_data(char *str)
 {
+	if (ft_isdigit(*str)) // 첫 번째 문자가 숫자인지 검사
+		return (1);
 	while (*str && *str != '=')
 	{
 		if (!ft_isalnum(*str) && *str != '_')
@@ -139,6 +141,40 @@ char **ft_list_to_arr(t_env *custom_env)
 	return (temp_arr);
 }
 
+// 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
+// export test='no path : $PATH , '"path : $PATH"GG
+
+// export test123="""'12""3"""abc
+// export test='no path : $PATH , '"path : $PATH"GG | ls $PATH
+
+void export(t_data *parsing_data)
+{
+	(void)parsing_data;
+	(void)valid_data(NULL);
+	return ;
+
+	// int i;
+	// t_env *new_node;
+	// char **temp_env;
+
+	// i = 1;
+	// while (parsing_data->argv[i])
+	// {
+	// 	if (valid_data(parsing_data->argv[i]))
+	// 		return ;
+	// 	// parsing_data->argv[i] = parsing_env(parsing_data->argv[i]); // 이미 파싱단계에서 처리됨
+	// 	new_node = env_lstnew(parsing_data->argv[i]);
+	// 	env_lstadd_back(&g_global.custom_env, new_node);
+	// 	i++;
+	// }
+	// if (i == 1)
+	// {
+	// 	temp_env = ft_list_to_arr(g_global.custom_env);
+	// 	print_env(temp_env);
+	// 	double_free(temp_env);
+	// }
+}
+
 // size_t count_total_size(char *str)
 // {
 // 	size_t total_len;
@@ -163,8 +199,6 @@ char **ft_list_to_arr(t_env *custom_env)
 // 	}
 // 	return (total_len);
 // }
-
-
 
 // char *parsing_env(char *str)
 // {
@@ -199,36 +233,3 @@ char **ft_list_to_arr(t_env *custom_env)
 //     test_print_loop_str(result);
 // 	return (p_ft_strjoin(total_size, result));
 // }
-
-// 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
-// export test='no path : $PATH , '"path : $PATH"GG
-
-// export test123="""'12""3"""abc
-// export test='no path : $PATH , '"path : $PATH"GG | ls $PATH
-
-void export(t_data *parsing_data)
-{
-	(void)valid_data(NULL);
-	(void)parsing_data;
-	return ;
-	// int i;
-	// t_env *new_node;
-	// char **temp_env;
-
-	// i = 1;
-	// while (parsing_data->argv[i])
-	// {
-	// 	if (valid_data(parsing_data->argv[i]))
-	// 		return;
-	// 	parsing_data->argv[i] = parsing_env(parsing_data->argv[i]);
-	// 	new_node = env_lstnew(parsing_data->argv[i]);
-	// 	env_lstadd_back(&g_global.custom_env, new_node);
-	// 	i++;
-	// }
-	// if (i == 1)
-	// {
-	// 	temp_env = ft_list_to_arr(g_global.custom_env);
-	// 	print_env(temp_env);
-	// 	double_free(temp_env);
-	// }
-}

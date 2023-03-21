@@ -28,7 +28,7 @@
 
 typedef struct s_rd
 {
-    int type;
+    int		type;
     char    *argument;
     struct s_rd *next;
 } t_rd;
@@ -57,6 +57,13 @@ typedef struct s_global
 
 t_global g_global;
 
+typedef struct s_temp_node
+{
+    char                *str;
+    int                 is_quote;
+    struct  s_temp_node *next;
+}   t_temp_node;
+
 // parse 
 t_data  *add_node();
 void	lstadd_back(t_data **lst, t_data *new);
@@ -71,25 +78,28 @@ void double_free(char **argv);
 // execute
 void    ft_excute(t_data *parsing_data, int size);
 
-// builtin
+// *builtin*
 void    export();
 size_t count_size(char *str, int *flag);
 size_t count_total_size(char *str);
 char *trim_env(char const *s, unsigned int start, size_t len);
 
+void	ft_exit(t_data *parsing_data);
 
+void	pwd();
 
-t_env *env_lstnew(char *content);
-void env_lstadd_back(t_env **lst, t_env *new);
-void    env();
-void    echo(t_data *parsing_data);
+void	unset(t_data *parsing_data);
+
+t_env	*env_lstnew(char *content);
+void	env_lstadd_back(t_env **lst, t_env *new);
+void	env();
+void	echo(t_data *parsing_data);
 void    cd(t_data* parsing_data);
 
 // piscine_split
 char	**piscine_split(char *str, char *charset);
 char	*p_ft_strjoin(int size, char **strs);
 // char	*p_ft_strjoin(int size, char **strs, char *sep);
-
 
 // ft_split
 void quote_flag(char quote, int *flag);
