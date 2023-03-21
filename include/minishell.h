@@ -91,6 +91,7 @@ void	ft_pwd();
 void	ft_unset(t_data *parsing_data);
 
 t_env	*env_lstnew(char *content);
+void    ft_free_env(t_env *env);
 void	env_lstadd_back(t_env **lst, t_env *new);
 void	ft_env();
 void	ft_echo(t_data *parsing_data);

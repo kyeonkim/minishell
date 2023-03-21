@@ -3,6 +3,7 @@
 void ft_unset(t_data *parsing_data)
 {
 	t_env 	*temp;
+	t_env	*deleted_node;
 	int		i;
 
 	i = 1;
@@ -11,12 +12,11 @@ void ft_unset(t_data *parsing_data)
 		temp = g_global.custom_env;
 		while (temp)
 		{
-			if (!ft_strcmp(temp->key, parsing_data->argv[i]))
+			if (temp->next && !ft_strcmp(temp->next->key, parsing_data->argv[i]))
 			{
-				free(temp->key);
-				free(temp->value);
-				temp->key = NULL;
-				temp->value = NULL;
+				deleted_node = temp->next;
+				temp->next = temp->next->next;
+				ft_free_env(deleted_node);
 				break ;
 			}
 			temp = temp->next;

@@ -46,6 +46,25 @@ static void sort_export(char **ft_env)
 	}
 }
 
+// static void sort_export(char **ft_env)
+// {
+// 	int i;
+// 	int j;
+
+// 	i = 0;
+// 	while (ft_env[i])
+// 	{
+// 		j = i + 1;
+// 		while (ft_env[j])
+// 		{
+// 			if (ft_strcmp(ft_env[i], ft_env[j]) > 0)
+// 				swap(&(ft_env[i]), &(ft_env[j]));
+// 			j++;
+// 		}
+// 		i++;
+// 	}
+// }
+
 void print_env(char **ft_env)
 {
 	char **temp_env;
@@ -62,7 +81,7 @@ void print_env(char **ft_env)
 	ft_double_free(temp_env);
 }
 
-static int valid_data(char *str)
+static int ft_valid_data(char *str)
 {
 	if (ft_isdigit(*str)) // 첫 번째 문자가 숫자인지 검사
 		return (1);
@@ -73,6 +92,26 @@ static int valid_data(char *str)
 		str++;
 	}
 	return (0);
+}
+
+void ft_free_env(t_env *env)
+{
+	free(env->content);
+	free(env->key);
+	free(env->value);
+	env->key = NULL;
+	env->value = NULL;
+	env->content = NULL;
+	free(env);
+}
+
+void ft_change_value(t_env **lst, t_env *new)
+{
+	free((*lst)->value);
+	free((*lst)->content);
+	(*lst)->value = ft_strdup(new->value);
+	(*lst)->content = ft_strdup(new->content);
+	ft_free_env(new);
 }
 
 void env_lstadd_back(t_env **lst, t_env *new)
@@ -88,25 +127,33 @@ void env_lstadd_back(t_env **lst, t_env *new)
 	else if (!new)
 		return;
 	while ((*lst)->next)
+	{
+		if (!ft_strcmp((*lst)->key, new->key))
+		{
+			ft_change_value(lst, new);
+			*lst = temp;
+			return;
+		}
 		*lst = (*lst)->next;
+	}
 	(*lst)->next = new;
 	*lst = temp;
 }
 
 t_env *env_lstnew(char *content)
 {
-    t_env *new_node;
-    char *temp;
+	t_env *new_node;
+	char *temp;
 
-    new_node = (t_env *)malloc(sizeof(t_env));
-    if (!new_node)
-        return (NULL);
-    temp = ft_strchr(content, '=');
-    new_node->content = ft_strdup(content);
-    new_node->key = ft_substr(content, 0, temp - content);
-    new_node->value = ft_substr(content, temp - content + 1, ft_strlen(content) - (temp - content));
-    new_node->next = NULL;
-    return (new_node);
+	new_node = (t_env *)malloc(sizeof(t_env));
+	if (!new_node)
+		return (NULL);
+	temp = ft_strchr(content, '=');
+	new_node->content = ft_strdup(content);
+	new_node->key = ft_substr(content, 0, temp - content);
+	new_node->value = ft_substr(content, temp - content + 1, ft_strlen(content) - (temp - content));
+	new_node->next = NULL;
+	return (new_node);
 }
 
 static int env_lstsize(t_env *lst)
@@ -124,8 +171,8 @@ static int env_lstsize(t_env *lst)
 
 char **ft_list_to_arr(t_env *custom_env)
 {
-	char **temp_arr;
-	int i;
+	char	**temp_arr;
+	int		i;
 
 	temp_arr = (char **)malloc(sizeof(char *) * (env_lstsize(custom_env) + 1));
 	if (!temp_arr)
@@ -142,37 +189,28 @@ char **ft_list_to_arr(t_env *custom_env)
 }
 
 // 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
-// ft_export test='no path : $PATH , '"path : $PATH"GG
-
-// ft_export test123="""'12""3"""abc
-// ft_export test='no path : $PATH , '"path : $PATH"GG | ls $PATH
 
 void ft_export(t_data *parsing_data)
 {
-	(void)parsing_data;
-	(void)valid_data(NULL);
-	return ;
+	int		i;
+	t_env	*new_node;
+	char	**temp_env;
 
-	// int i;
-	// t_env *new_node;
-	// char **temp_env;
-
-	// i = 1;
-	// while (parsing_data->argv[i])
-	// {
-	// 	if (valid_data(parsing_data->argv[i]))
-	// 		return ;
-	// 	// parsing_data->argv[i] = ft_parsing_env(parsing_data->argv[i]); // 이미 파싱단계에서 처리됨
-	// 	new_node = env_lstnew(parsing_data->argv[i]);
-	// 	env_lstadd_back(&g_global.custom_env, new_node);
-	// 	i++;
-	// }
-	// if (i == 1)
-	// {
-	// 	temp_env = ft_list_to_arr(g_global.custom_env);
-	// 	print_env(temp_env);
-	// 	ft_double_free(temp_env);
-	// }
+	i = 1;
+	while (parsing_data->argv[i])
+	{
+		if (ft_valid_data(parsing_data->argv[i]))
+			return ;
+		new_node = env_lstnew(parsing_data->argv[i]);
+		env_lstadd_back(&g_global.custom_env, new_node);
+		i++;
+	}
+	if (i == 1)
+	{
+		temp_env = ft_list_to_arr(g_global.custom_env);
+		print_env(temp_env);
+		ft_double_free(temp_env);
+	}
 }
 
 // size_t count_total_size(char *str)
