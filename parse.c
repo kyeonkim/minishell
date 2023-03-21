@@ -485,48 +485,57 @@ void    ft_argv_convert(char **argv)
     7. 3,4 에서 나눈 것을 join 하여 공백으로 나눈 상태로 돌아감.
 */
 
+char *ft_redirection_put_space(char *str)
+{
+    if (ft_redirection_count(str))
+    {
+        str = put_space(str); // str free 필요. put_space 함수 내 에서 진행
+        if (!str)
+            return (NULL);
+    }
+    return (str);
+}
+
+t_data *ft_make_argv(char *str)
+{
+    t_data *node;
+
+    node = ft_add_node();
+    if (!node)
+        return (NULL);
+    node->argv = ft_split(str, ' ');
+    if (!(*node->argv))
+    {
+        free(node);
+        return (NULL);
+    }
+    ft_argv_convert(node->argv);
+    return (node);
+}
+
 // ft_parsing_process 수정할 예정 - kyeonkim(03.21)
 // line 에 pipe 가 있을 때,
 // line 에 pipe 가 없을 때
 // redirection 에 space 를 넣을 때 >lsb>lsa 를 > lsb > lsa 로 만들어준다. (current_state : > lsb> lsa) - kyeonkim(03.21)
 t_data *ft_parsing_process(char *line)
 {
-    t_data *node;
-    t_data *head;
-    char **temp_strs;
-    char *temp;
-    int i;
+    char    **temp_strs;
+    t_data  *head;
+    t_data  *new_node;
+    int     i;
 
     head = NULL;
     i = 0;
     temp_strs = ft_split(line, '|');
-    // double pointer 는 index가 아닌 point address를 이용하자. index 는 NULL 처리하기 너무 어려움. kyeonkim(03.21)
-    // (해당 주소를 그대로 사용하는 것이 아닌 해당 주소를 복사하여 사용하자. 그래야 free 할 때 오류가 없다.)
+    if (!temp_strs)
+        return (NULL);
     while (temp_strs[i]) 
     {
-        // ft_redirection_put_space ============================= start
-        if (ft_redirection_count(temp_strs[i]))
-        {
-            temp = temp_strs[i];
-            temp_strs[i] = put_space(temp_strs[i]);
-            free(temp);
-            if (!temp_strs[i])
-                return (NULL);
-        }
-        // ======================================================= end
-        // ft_make_argv ========================================== start
-        node = ft_add_node();
-        if (!node)
+        temp_strs[i] = ft_redirection_put_space(temp_strs[i]);
+        new_node = ft_make_argv(temp_strs[i]);
+        if (!new_node)
             return (NULL);
-        node->argv = ft_split(temp_strs[i], ' ');
-        if (!(*node->argv))
-        {
-            free(node);
-            return (NULL);
-        }
-        ft_argv_convert(node->argv);
-        lstadd_back(&head, node);
-        // ========================================================= end
+        lstadd_back(&head, new_node);
         i++;
     }
     double_free(temp_strs);
