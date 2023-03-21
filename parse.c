@@ -403,15 +403,6 @@ char *ft_env_convert_process(char *bf_s, char *af_s)
     return (af_s);
 }
 
-/*
-is_quote : 2, str : export
-is_quote : 2, str : test=
-is_quote : 0, str : no path : $PATH , 
-is_quote : 1, str : path :$PATH asd 
-is_quote : 2, str : GG
-*/
-// is_quote : 1, str : path :$PATH asd 
-
 t_temp_node *ft_env_process(t_temp_node *head)
 {
     t_temp_node *p;
@@ -448,16 +439,60 @@ t_temp_node *ft_env_process(t_temp_node *head)
 //     return (new_argv);
 // }
 
+char    *ft_create_new_argv(t_temp_node *head)
+{
+    char        *new_argv;
+    t_temp_node *p;
+    char        *temp;
+
+    p = head;
+    new_argv = NULL;
+    while (p)
+    {
+        if (!new_argv)
+            new_argv = ft_strdup(p->str);
+        else
+        {
+            temp = new_argv;
+            new_argv = ft_strjoin(new_argv, p->str);
+            free(temp);
+        }
+        p = p ->next;
+    }
+    return (new_argv);
+}
+
+void	t_temp_node_lstdelone(t_temp_node *lst)
+{
+	if (lst)
+	{
+        free(lst->str);
+		free(lst);
+	}
+}
+
+void    t_temp_node_lst_clear(t_temp_node **lst)
+{
+    t_temp_node	*temp;
+
+	if (!(*lst))
+		return ;
+	while (*lst)
+	{
+		temp = (*lst)->next;
+		t_temp_node_lstdelone(*lst);
+		*lst = temp;
+	}
+	*lst = NULL;
+}
 
 //3. 하나의 문자열을 (‘,”, 없는 것으로 나눔)
 // export test123="""'12""3"""abc
 // export test='no path : $PATH , '"path : $PATH"GG
-
-void    ft_argv_convert(char **argv)
+char    **ft_argv_convert(char **argv)
 {
     int         i;
     t_temp_node *head;
-    // char        **new_argv;
 
     i = 0;
     while (argv[i])
@@ -465,9 +500,13 @@ void    ft_argv_convert(char **argv)
         head = ft_parsing_env(argv[i], NULL);
         head = ft_env_process(head);
         // new_argv = ft_redirection_process(head);
-        test_print_t_temp_node(head);
+        // test_print_t_temp_node(head);
+        free(argv[i]);
+        argv[i] = ft_create_new_argv(head);
+        t_temp_node_lst_clear(&head);
         i++;
     }
+    return (argv);
 }
 
 /*
@@ -504,7 +543,7 @@ t_data *ft_make_argv(char *str)
         free(node);
         return (NULL);
     }
-    ft_argv_convert(node->argv);
+    node->argv = ft_argv_convert(node->argv);
     return (node);
 }
 
