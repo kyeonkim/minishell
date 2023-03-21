@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_split.c                                         :+:      :+:    :+:   */
+/*   upd_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -101,7 +101,7 @@ void excute_ft_split(char **result, char const *s, char c, int i)
 	}
 }
 
-char **ft_split(char const *s, char c)
+char **upd_split(char const *s, char c)
 {
 	char **result;
 	int word;

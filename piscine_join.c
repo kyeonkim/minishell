@@ -6,13 +6,13 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/11 21:19:06 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/17 17:21:26 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/21 16:44:39 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "include/minishell.h"
 
-char	*p_ft_malloc(int size, char **strs)
+char	*upd_malloc(int size, char **strs)
 {
 	int		i;
 	int		j;
@@ -36,14 +36,14 @@ char	*p_ft_malloc(int size, char **strs)
 	return (str_cat);
 }
 
-char	*p_ft_strjoin(int size, char **strs)
+char	*upd_strjoin(int size, char **strs)
 {
 	char	*str_cat;
 	int		i;
 	int		j;
 	int		k;
 
-	str_cat = p_ft_malloc(size, strs);
+	str_cat = upd_malloc(size, strs);
 	i = 0;
 	k = 0;
 	while (i < size)

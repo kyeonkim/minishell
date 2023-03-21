@@ -8,7 +8,7 @@
 # include <unistd.h>
 # include <errno.h>
 # include <sys/wait.h>
-# include "libft.h"
+# include "../libft/libft.h"
 # include "get_next_line.h"
 
 # define SINGLE 0
@@ -66,42 +66,43 @@ typedef struct s_temp_node
 
 // parse 
 t_data  *ft_add_node();
-void	lstadd_back(t_data **lst, t_data *new);
+void	t_data_lstadd_back(t_data **lst, t_data *new);
 void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_data  *ft_parsing_process(char *line);
 void    ft_make_path(t_data *parsing_data);
-char    *get_line();
+char    *ft_get_line();
 int not_charset(char c, char charset);
-size_t double_ptr_size(char **str);
-void double_free(char **argv);
+size_t ft_double_ptr_size(char **str);
+void ft_double_free(char **argv);
 
 // execute
 void    ft_excute(t_data *parsing_data, int size);
 
 // *builtin*
-void    export();
+void    ft_export();
 size_t count_size(char *str, int *flag);
 size_t count_total_size(char *str);
 char *trim_env(char const *s, unsigned int start, size_t len);
 
 void	ft_exit(t_data *parsing_data);
 
-void	pwd();
+void	ft_pwd();
 
-void	unset(t_data *parsing_data);
+void	ft_unset(t_data *parsing_data);
 
 t_env	*env_lstnew(char *content);
 void	env_lstadd_back(t_env **lst, t_env *new);
-void	env();
-void	echo(t_data *parsing_data);
-void    cd(t_data* parsing_data);
+void	ft_env();
+void	ft_echo(t_data *parsing_data);
+void    ft_cd(t_data* parsing_data);
 
-// piscine_split
-char	**piscine_split(char *str, char *charset);
-char	*p_ft_strjoin(int size, char **strs);
-// char	*p_ft_strjoin(int size, char **strs, char *sep);
+// upd_piscine_split
+char	**upd_piscine_split(char *str, char *charset);
+char	*upd_strjoin(int size, char **strs);
+// char	*upd_strjoin(int size, char **strs, char *sep);
 
-// ft_split
+// upd_split
+char **upd_split(char const *s, char c);
 void quote_flag(char quote, int *flag);
 
 // test_print

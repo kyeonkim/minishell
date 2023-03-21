@@ -27,31 +27,31 @@ static char **double_ptr_dup(char **src)
 	return (cp_src);
 }
 
-static void sort_export(char **env)
+static void sort_export(char **ft_env)
 {
 	int i;
 	int j;
 
 	i = 0;
-	while (env[i])
+	while (ft_env[i])
 	{
 		j = i + 1;
-		while (env[j])
+		while (ft_env[j])
 		{
-			if (ft_strcmp(env[i], env[j]) > 0)
-				swap(&(env[i]), &(env[j]));
+			if (ft_strcmp(ft_env[i], ft_env[j]) > 0)
+				swap(&(ft_env[i]), &(ft_env[j]));
 			j++;
 		}
 		i++;
 	}
 }
 
-void print_env(char **env)
+void print_env(char **ft_env)
 {
 	char **temp_env;
 	int i;
 
-	temp_env = double_ptr_dup(env);
+	temp_env = double_ptr_dup(ft_env);
 	sort_export(temp_env);
 	i = 0;
 	while (temp_env[i])
@@ -59,7 +59,7 @@ void print_env(char **env)
 		printf("%s\n", temp_env[i]);
 		i++;
 	}
-	double_free(temp_env);
+	ft_double_free(temp_env);
 }
 
 static int valid_data(char *str)
@@ -142,12 +142,12 @@ char **ft_list_to_arr(t_env *custom_env)
 }
 
 // 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
-// export test='no path : $PATH , '"path : $PATH"GG
+// ft_export test='no path : $PATH , '"path : $PATH"GG
 
-// export test123="""'12""3"""abc
-// export test='no path : $PATH , '"path : $PATH"GG | ls $PATH
+// ft_export test123="""'12""3"""abc
+// ft_export test='no path : $PATH , '"path : $PATH"GG | ls $PATH
 
-void export(t_data *parsing_data)
+void ft_export(t_data *parsing_data)
 {
 	(void)parsing_data;
 	(void)valid_data(NULL);
@@ -162,7 +162,7 @@ void export(t_data *parsing_data)
 	// {
 	// 	if (valid_data(parsing_data->argv[i]))
 	// 		return ;
-	// 	// parsing_data->argv[i] = parsing_env(parsing_data->argv[i]); // 이미 파싱단계에서 처리됨
+	// 	// parsing_data->argv[i] = ft_parsing_env(parsing_data->argv[i]); // 이미 파싱단계에서 처리됨
 	// 	new_node = env_lstnew(parsing_data->argv[i]);
 	// 	env_lstadd_back(&g_global.custom_env, new_node);
 	// 	i++;
@@ -171,7 +171,7 @@ void export(t_data *parsing_data)
 	// {
 	// 	temp_env = ft_list_to_arr(g_global.custom_env);
 	// 	print_env(temp_env);
-	// 	double_free(temp_env);
+	// 	ft_double_free(temp_env);
 	// }
 }
 
@@ -200,7 +200,7 @@ void export(t_data *parsing_data)
 // 	return (total_len);
 // }
 
-// char *parsing_env(char *str)
+// char *ft_parsing_env(char *str)
 // {
 // 	int		flag[2];
 // 	char	**result;
@@ -231,5 +231,5 @@ void export(t_data *parsing_data)
 // 	}
 // 	result[i] = NULL;
 //     test_print_loop_str(result);
-// 	return (p_ft_strjoin(total_size, result));
+// 	return (upd_strjoin(total_size, result));
 // }

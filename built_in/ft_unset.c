@@ -1,6 +1,6 @@
 #include "../include/minishell.h"
 
-void unset(t_data *parsing_data)
+void ft_unset(t_data *parsing_data)
 {
 	t_env 	*temp;
 	int		i;

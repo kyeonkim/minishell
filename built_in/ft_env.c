@@ -1,7 +1,7 @@
 #include "../include/minishell.h"
 
-// env 일 때는 =이 있는 것만 포함하여 출력해야함.
-void env()
+// ft_env 일 때는 =이 있는 것만 포함하여 출력해야함.
+void ft_env()
 {
 	t_env *temp;
 

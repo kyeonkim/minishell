@@ -2,13 +2,13 @@
 #include <sys/wait.h>
 
 // $ 랑 쿼터 처리해야함.
-// echo "skljfslkdjflkjsdfkj"
-// echo $?
-// echo $PATH
-// echo
-// echo jklkjksjfsldkj lksj fldjsa jlsd lklfsdlj
-// echo sdjaflkdsj$PATH sdlfjsdlj
-// echo skldjfsldk$PATHldksflsdjk
+// ft_echo "skljfslkdjflkjsdfkj"
+// ft_echo $?
+// ft_echo $PATH
+// ft_echo
+// ft_echo jklkjksjfsldkj lksj fldjsa jlsd lklfsdlj
+// ft_echo sdjaflkdsj$PATH sdlfjsdlj
+// ft_echo skldjfsldk$PATHldksflsdjk
 int echo_not_charset(char c, char charset)
 {
 	if (c == charset)
@@ -55,7 +55,7 @@ int echo_word_count(char const *s)
 }
 
 // 만든 환경변수도 조회해야함 - kyeonkim
-void    echo(t_data *parsing_data)
+void    ft_echo(t_data *parsing_data)
 {
 	(void)parsing_data;
 	return ;
@@ -73,7 +73,7 @@ void    echo(t_data *parsing_data)
     //     printf("echo_word_count : %d\n", count);
     //     i++;
     // }
-    // echo 'abc "$PATH" gh j'abc"sf$PATH'sfsd"c
+    // ft_echo 'abc "$PATH" gh j'abc"sf$PATH'sfsd"c
     // [1차]
     // 'abc "$PATH" gh j' (1)
     // "sf$PATH'sfsd" (2)
@@ -85,7 +85,7 @@ void    echo(t_data *parsing_data)
     // 환경 변수가 있을 경우, ""를 제외하고 (2)를 나눔
     // (환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.)
     // sf
-    // $PATH -> $를 제외하고 해당 키 값이 있는지 cumstom.env 에서 찾아 value 값으로 바꾼다.
+    // $PATH -> $를 제외하고 해당 키 값이 있는지 cumstom.ft_env 에서 찾아 value 값으로 바꾼다.
     // 'sfsd
     // [3차]
     // (1), (2), (3) 을 합쳐서 하나의 문자열로 반환.

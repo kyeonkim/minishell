@@ -1,6 +1,6 @@
 #include "include/minishell.h"
 
-void cd(t_data *parsing_data)
+void ft_cd(t_data *parsing_data)
 {
 	int ret_val;
 	t_env *temp;

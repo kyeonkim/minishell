@@ -1,6 +1,6 @@
 #include "include/minishell.h"
 
-void	pwd()
+void	ft_pwd()
 {
 	char	*wd;
 

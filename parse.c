@@ -26,7 +26,7 @@ void t_rd_lstadd_back(t_rd **lst, t_rd *new)
     }
 }
 
-void lstadd_back(t_data **lst, t_data *new)
+void t_data_lstadd_back(t_data **lst, t_data *new)
 {
     t_data *head;
 
@@ -41,7 +41,7 @@ void lstadd_back(t_data **lst, t_data *new)
     }
 }
 
-int get_redirection_type(char *str)
+int ft_get_redirection_type(char *str)
 {
     if (!ft_strcmp(str, "<"))
         return (IN);
@@ -55,7 +55,7 @@ int get_redirection_type(char *str)
         return (0);
 }
 
-int find_redirections(t_data *node, char **redirection_data)
+int ft_find_redirections(t_data *node, char **redirection_data)
 {
     t_rd *temp;
     int i;
@@ -70,7 +70,7 @@ int find_redirections(t_data *node, char **redirection_data)
             if (!temp)
                 return (ERROR);
             ft_bzero(temp, sizeof(t_rd));
-            temp->type = get_redirection_type(redirection_data[i]);
+            temp->type = ft_get_redirection_type(redirection_data[i]);
             if (redirection_data[i + 1])
             {
                 i++;
@@ -98,7 +98,7 @@ int ft_redirection_count(char *str)
     return (count);
 }
 
-char *put_space(char *src)
+char *ft_put_space(char *src)
 {
     int src_len;
     char *cp_src;
@@ -126,7 +126,7 @@ char *put_space(char *src)
     return (cp_src);
 }
 
-void double_free(char **argv)
+void ft_double_free(char **argv)
 {
     int i;
 
@@ -139,7 +139,7 @@ void double_free(char **argv)
     free(argv);
 }
 
-size_t double_ptr_size(char **str)
+size_t ft_double_ptr_size(char **str)
 {
     size_t i;
 
@@ -157,8 +157,8 @@ t_data *ft_argv_optimize(t_data *node)
     int j;
     int k;
     
-    cmd_data = (char **)ft_calloc(double_ptr_size(node->argv) + 1, sizeof(char *));
-    redirection_data = (char **)ft_calloc(double_ptr_size(node->argv) + 1, sizeof(char *));
+    cmd_data = (char **)ft_calloc(ft_double_ptr_size(node->argv) + 1, sizeof(char *));
+    redirection_data = (char **)ft_calloc(ft_double_ptr_size(node->argv) + 1, sizeof(char *));
     if (cmd_data == NULL || redirection_data == NULL)
         return (NULL);
     i = 0;
@@ -166,7 +166,7 @@ t_data *ft_argv_optimize(t_data *node)
     k = 0;
     while (node->argv[i])
     {
-        if (get_redirection_type(node->argv[i]))
+        if (ft_get_redirection_type(node->argv[i]))
         {
             redirection_data[j++] = ft_strdup(node->argv[i++]);
             if (node->argv[i] == NULL)
@@ -178,10 +178,10 @@ t_data *ft_argv_optimize(t_data *node)
     }
     redirection_data[j] = NULL;
     cmd_data[k] = NULL;
-    if (find_redirections(node, redirection_data))
+    if (ft_find_redirections(node, redirection_data))
         return (NULL);
-    double_free(node->argv);
-    double_free(redirection_data);
+    ft_double_free(node->argv);
+    ft_double_free(redirection_data);
     node->argv = NULL;
     redirection_data = NULL;
     if (!(*cmd_data))
@@ -276,7 +276,7 @@ char *trim_env(char const *s, unsigned int start, size_t len)
 	return (str);
 }
 
-t_temp_node *parsing_env(char *str, t_temp_node *head)
+t_temp_node *ft_parsing_env(char *str, t_temp_node *head)
 {
 	int		        flag[2];
 	size_t	        size;
@@ -315,7 +315,7 @@ void test_print_t_temp_node(t_temp_node *head)
     }
 }
 
-char *ft_env_convert(char *env)
+char *ft_env_convert(char *ft_env)
 {
     t_env   *head;
     char    *value;
@@ -323,17 +323,17 @@ char *ft_env_convert(char *env)
     head = g_global.custom_env;
     while (head)
     {
-        if (!ft_strcmp(head->key, env))
+        if (!ft_strcmp(head->key, ft_env))
         {
             value = ft_strdup(head->value);
-            free(env);
+            free(ft_env);
             return (value);
         }
         head = head->next;
     }
     value = (char *)malloc(sizeof(char) * 1);
     value[0] = '\0';
-    free(env);
+    free(ft_env);
     return (value);
 }
 
@@ -349,22 +349,22 @@ int ft_total_size(char *str)
 {
     int size = 0;
     int end = 0;
-    char *env;
+    char *ft_env;
 
-    env = NULL;
+    ft_env = NULL;
     while (str[size] != '$')
         size++;
     end = 1;
     while (str[size + end] && ft_check_env(str[size + end]))
         end++;
-    env = ft_substr(str, size + 1, end - 1);
-    // printf("env : %s\n", env);
+    ft_env = ft_substr(str, size + 1, end - 1);
+    // printf("ft_env : %s\n", ft_env);
     size += end;
     while (str[size])
         size++;
-    env = ft_env_convert(env);
-    size += ft_strlen(env) - end;
-    free(env);
+    ft_env = ft_env_convert(ft_env);
+    size += ft_strlen(ft_env) - end;
+    free(ft_env);
     // printf("size : %d, end : %d\n", size, end);
     return (size);
 }
@@ -374,9 +374,9 @@ char *ft_env_convert_process(char *bf_s, char *af_s)
     int size = 0;
     int end = 0;
     int i = 0;
-    char *env;
+    char *ft_env;
 
-    env = NULL;
+    ft_env = NULL;
     while (bf_s[size] != '$')
     {
         af_s[size] = bf_s[size];
@@ -385,12 +385,12 @@ char *ft_env_convert_process(char *bf_s, char *af_s)
     end = 1;
     while (bf_s[size + end] && ft_check_env(bf_s[size + end]))
         end++;
-    env = ft_substr(bf_s, size + 1, end - 1);
-    env = ft_env_convert(env);
+    ft_env = ft_substr(bf_s, size + 1, end - 1);
+    ft_env = ft_env_convert(ft_env);
     i = 0;
-    while (env[i])
+    while (ft_env[i])
     {
-        af_s[size + i] = env[i];
+        af_s[size + i] = ft_env[i];
         i++;
     }
     while (bf_s[size + end])
@@ -399,7 +399,7 @@ char *ft_env_convert_process(char *bf_s, char *af_s)
         size++;
     }
     free(bf_s);
-    free(env);
+    free(ft_env);
     return (af_s);
 }
 
@@ -452,6 +452,7 @@ t_temp_node *ft_env_process(t_temp_node *head)
 //3. 하나의 문자열을 (‘,”, 없는 것으로 나눔)
 // export test123="""'12""3"""abc
 // export test='no path : $PATH , '"path : $PATH"GG
+
 void    ft_argv_convert(char **argv)
 {
     int         i;
@@ -461,7 +462,7 @@ void    ft_argv_convert(char **argv)
     i = 0;
     while (argv[i])
     {
-        head = parsing_env(argv[i], NULL);
+        head = ft_parsing_env(argv[i], NULL);
         head = ft_env_process(head);
         // new_argv = ft_redirection_process(head);
         test_print_t_temp_node(head);
@@ -471,7 +472,7 @@ void    ft_argv_convert(char **argv)
 
 /*
     1. Pipe 로 나눔
-    2. 공백으로 나눔(“,’ 무시) - 여기까지 split 으로 되어 있음.
+    2. 공백으로 나눔(“,’ 무시) - 여기까지 upd_split 으로 되어 있음.
     3. 하나의 문자열을 (‘,”, 없는 것으로 나눔)
     4. ‘ 이면 $[환경변수] 그대로 출력. “, 또는 없는 부분이면 $[환경변수] 을 기준으로 문자열을 나눔.
     5. 나눈 문자열에서 환경변수 부분을 변환.
@@ -483,7 +484,7 @@ char *ft_redirection_put_space(char *str)
 {
     if (ft_redirection_count(str))
     {
-        str = put_space(str); // str free 필요. put_space 함수 내 에서 진행
+        str = ft_put_space(str); // str free 필요. ft_put_space 함수 내 에서 진행
         if (!str)
             return (NULL);
     }
@@ -497,7 +498,7 @@ t_data *ft_make_argv(char *str)
     node = ft_add_node();
     if (!node)
         return (NULL);
-    node->argv = ft_split(str, ' ');
+    node->argv = upd_split(str, ' ');
     if (!(*node->argv))
     {
         free(node);
@@ -511,6 +512,7 @@ t_data *ft_make_argv(char *str)
 // line 에 pipe 가 있을 때,
 // line 에 pipe 가 없을 때
 // redirection 에 space 를 넣을 때 >lsb>lsa 를 > lsb > lsa 로 만들어준다. (current_state : > lsb> lsa) - kyeonkim(03.21)
+
 t_data *ft_parsing_process(char *line)
 {
     char    **temp_strs;
@@ -520,7 +522,7 @@ t_data *ft_parsing_process(char *line)
 
     head = NULL;
     i = 0;
-    temp_strs = ft_split(line, '|');
+    temp_strs = upd_split(line, '|');
     if (!temp_strs)
         return (NULL);
     while (temp_strs[i]) 
@@ -529,10 +531,10 @@ t_data *ft_parsing_process(char *line)
         new_node = ft_make_argv(temp_strs[i]);
         if (!new_node)
             return (NULL);
-        lstadd_back(&head, new_node);
+        t_data_lstadd_back(&head, new_node);
         i++;
     }
-    double_free(temp_strs);
+    ft_double_free(temp_strs);
     temp_strs = NULL;
     return (head);
 }
@@ -545,7 +547,7 @@ void ft_make_path(t_data *parsing_data)
     int	i;
 
     get_env_path = getenv("PATH");
-    env_path = ft_split(get_env_path, ':');
+    env_path = upd_split(get_env_path, ':');
     i = 0;
     while (env_path[i])
     {
@@ -565,7 +567,7 @@ void ft_make_path(t_data *parsing_data)
     }
 }
 
-char *get_line()
+char *ft_get_line()
 {
     char *line;
 
