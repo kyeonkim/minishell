@@ -148,7 +148,6 @@ int main(int argc, char *argv[], char **env)
 		free(line);
 		if (!parsing_data)
 			continue;
-		signal();
 		// test_print();
 		test_print_cmd(parsing_data);
 		// if (check_builtin(parsing_data))
