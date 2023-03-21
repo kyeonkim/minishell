@@ -150,6 +150,7 @@ int main(int argc, char *argv[], char **env)
 			continue;
 		// test_print();
 		test_print_cmd(parsing_data);
+		dlkasjdklada;
 		// if (check_builtin(parsing_data))
 		// 	built_in(parsing_data);
 		// parsing_data = check_single_quote(parsing_data);
