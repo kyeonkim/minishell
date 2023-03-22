@@ -17,8 +17,8 @@
 
 # define IN 1
 # define OUT 2
-# define HEREDOC 3
-# define APPEND 4
+# define APPEND 3
+# define HEREDOC 4
 
 # define NON_VALID 0
 # define VALID 1
@@ -74,18 +74,10 @@ enum e_parse_type
     FILE_NAME = 5
 };
 
-enum e_parse_quote_type
-{
-    NONE_QUOTE = 0,
-    SINGLE_QUOTE = 1,
-    DOUBLE_QUOTE = 2
-};
-
 typedef struct s_parse
 {
     char            *arg;
     int             type;
-    int             quote_type;
     struct s_parse  *next;
 }   t_parse;
 

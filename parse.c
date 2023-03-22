@@ -685,9 +685,46 @@ void test_print_parse_node(t_parse *parse_node)
         printf("\t│\n");
         printf("\t┗── arg : %s\n", p->arg);
         printf("\t┗── type : %d\n", p->type);
-        printf("\t┗── quote_type : %d\n", p->quote_type);
         p = p->next;
     }
+}
+
+int ft_get_parse_node_type(char *str)
+{
+    if (!ft_strcmp(str, "<"))
+        return (t_IN);
+    else if (!ft_strcmp(str, ">"))
+        return (t_OUT);
+    else if (!ft_strcmp(str, ">>"))
+        return (t_APPEND);
+    else if (!ft_strcmp(str, "<<"))
+        return (t_HEREDOC);
+    else
+        return (CMD);
+}
+
+t_parse *ft_insert_parse_node_type(t_parse *parse_node)
+{
+    t_parse *p;
+    int     type;
+
+    p = parse_node;
+    while (p)
+    {
+        type = ft_get_parse_node_type(p->arg);
+        p->type = type;
+        if (type)
+        {
+            p = p->next;
+            if (!p)
+            {
+                printf("Error : No File Name\n");
+                return (parse_node);
+            }
+        }
+        p = p->next;
+    }
+    return (parse_node);
 }
 
 t_parse *ft_make_parse_node(char *str)
@@ -696,11 +733,75 @@ t_parse *ft_make_parse_node(char *str)
 
     parse_node = NULL;
     parse_node = ft_make_parse_node_arg(parse_node, str);
-    // parse_node = ft_insert_parse_node_type(parse_node); // 타입 추가 및 쿼터 제거
-    test_print_parse_node(parse_node);
+    parse_node = ft_insert_parse_node_type(parse_node);
+    // test_print_parse_node(parse_node);
     return (parse_node);
 }
 
+t_rd    *t_rd_lstnew(t_parse *p)
+{
+    t_rd *new_rd_node;
+
+    new_rd_node = (t_rd *)malloc(sizeof(t_rd));
+    if (!new_rd_node)
+        return (NULL);
+    ft_bzero(new_rd_node, sizeof(t_rd));
+    new_rd_node->type = p->type;
+    new_rd_node->argument = ft_strdup(p->next->arg);
+    return (new_rd_node);
+}
+
+void    t_parse_lst_delone(t_parse *lst)
+{
+    if (!lst)
+        return ;
+    if (lst)
+	{
+        if (lst->arg)
+            free(lst->arg);
+        lst->next = NULL;
+		free(lst);
+	}
+}
+
+t_parse *t_parse_lst_del(t_parse *p)
+{
+    t_parse *temp_next;
+
+    temp_next = p->next->next;
+    t_parse_lst_delone(p->next);
+    t_parse_lst_delone(p);
+    p = temp_next;
+    return (p);
+}
+
+t_data  *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
+{
+    t_parse *p;
+    t_rd    *new_rd_node;
+
+    p = parse_node;
+    while (p)
+    {
+        if (p->next && p->next->type)
+        {
+            new_rd_node = t_rd_lstnew(p->next);
+            t_rd_lstadd_back(&new_parsing_node->rd, new_rd_node);
+            p->next = t_parse_lst_del(p->next);
+        }
+        else if (p->type)
+        {
+            new_rd_node = t_rd_lstnew(p);
+            t_rd_lstadd_back(&new_parsing_node->rd, new_rd_node);
+            p->next = t_parse_lst_del(p);
+        }
+        else
+            p = p->next;
+    }
+    return (new_parsing_node);
+}
+
+// ls ">file$PATH file2">file>file2
 t_data *ft_parse(char *str)
 {
     t_data  *new_parsing_node;
@@ -710,9 +811,17 @@ t_data *ft_parse(char *str)
     if (!new_parsing_node)
         return (NULL);
     parse_node = ft_make_parse_node(str);
-    // new_parsing_node = ft_redirection_process(new_parsing_node, parse_node);
-    // new_parsing_node = ft_env_process(new_parsing_node, parse_node);
     if (!parse_node)
+    {
+        free(new_parsing_node);
+        return (NULL);
+    }
+    if (ft_strchr(str, '<') || ft_strchr(str, '>'))
+        new_parsing_node = ft_process_redirection(new_parsing_node, parse_node);
+    // test_print_redirection(new_parsing_node);
+    // test_print_parse_node(parse_node);
+    // new_parsing_node = ft_env_process(new_parsing_node, parse_node);
+    if (!new_parsing_node)
     {
         free(new_parsing_node);
         return (NULL);
