@@ -551,7 +551,7 @@ t_data *ft_make_argv(char *str)
 // line 에 pipe 가 있을 때,
 // line 에 pipe 가 없을 때
 // redirection 에 space 를 넣을 때 >lsb>lsa 를 > lsb > lsa 로 만들어준다. (current_state : > lsb> lsa) - kyeonkim(03.21)
-
+/*
 t_data *ft_parsing_process(char *line)
 {
     char    **temp_strs;
@@ -576,6 +576,175 @@ t_data *ft_parsing_process(char *line)
     ft_double_free(temp_strs);
     temp_strs = NULL;
     return (head);
+}
+*/
+
+t_data *ft_new_parsing_node()
+{
+    t_data *new_parsing_node;
+
+    new_parsing_node = (t_data *)malloc(sizeof(t_data));
+    if (!new_parsing_node)
+        return (NULL);
+    ft_bzero(new_parsing_node, sizeof(t_data));
+    return (new_parsing_node);
+}
+
+int ft_loop_quote(char *str, int i)
+{
+    char    quote_type;
+
+    quote_type = '\'';
+    if (str[i] == '\"')
+        quote_type = '\"';
+    i += 1;
+    while (str[i] && str[i] != quote_type)
+        i++;
+    return (i);
+}
+
+int ft_loop_redirection(char *str, int i)
+{
+    i += 1;
+    while (str[i] && (str[i] == '<' || str[i] == '>'))
+        i++;
+    return (i);
+}
+
+t_parse *t_parse_lstnew(char *arg)
+{
+    t_parse *new_parse_node;
+
+    new_parse_node = (t_parse *)malloc(sizeof(t_parse));
+    if (!new_parse_node)
+        return (NULL);
+    ft_bzero(new_parse_node, sizeof(t_parse));
+    new_parse_node->arg = arg;
+    return (new_parse_node);
+}
+
+void t_parse_lstadd_back(t_parse **lst, t_parse *new)
+{
+    t_parse *head;
+
+    if (!(*lst))
+        *lst = new;
+    else
+    {
+        head = *lst;
+        while (head->next)
+            head = head->next;
+        head->next = new;
+    }
+}
+
+int ft_loop_start(char *str, int i)
+{
+    while (str[i] && str[i] == ' ')
+        i++;
+    return (i);
+}
+
+t_parse *ft_make_parse_node_arg(t_parse *parse_node, char *str)
+{
+    t_parse *new_parse_node;
+    int     start;
+    int     i;
+
+    start = 0;
+    i = 0;
+    while (str[i])
+    {
+        while (str[i] && str[i] != ' ' && str[i] != '<' && str[i] != '>')
+        {
+            if (str[i] == '\'' || str[i] == '\"')
+                i = ft_loop_quote(str, i);
+            i++;
+        }
+        if (start == i && (str[i] == '<' || str[i] == '>'))
+            i = ft_loop_redirection(str, i);
+        new_parse_node = t_parse_lstnew(ft_substr(str, start, i - start));
+        if (!new_parse_node)
+            return (parse_node);
+        t_parse_lstadd_back(&parse_node, new_parse_node);
+        start = ft_loop_start(str, i);
+        i = start;
+    }
+    return (parse_node);
+}
+
+void test_print_parse_node(t_parse *parse_node)
+{
+    t_parse *p;
+    
+    p = parse_node;
+    while (p)
+    {
+        printf("parse_node\n");
+        printf("\t│\n");
+        printf("\t│\n");
+        printf("\t┗── arg : %s\n", p->arg);
+        printf("\t┗── type : %d\n", p->type);
+        printf("\t┗── quote_type : %d\n", p->quote_type);
+        p = p->next;
+    }
+}
+
+t_parse *ft_make_parse_node(char *str)
+{
+    t_parse *parse_node;
+
+    parse_node = NULL;
+    parse_node = ft_make_parse_node_arg(parse_node, str);
+    // parse_node = ft_insert_parse_node_type(parse_node); // 타입 추가 및 쿼터 제거
+    test_print_parse_node(parse_node);
+    return (parse_node);
+}
+
+t_data *ft_parse(char *str)
+{
+    t_data  *new_parsing_node;
+    t_parse *parse_node;
+
+    new_parsing_node = ft_new_parsing_node();
+    if (!new_parsing_node)
+        return (NULL);
+    parse_node = ft_make_parse_node(str);
+    // new_parsing_node = ft_redirection_process(new_parsing_node, parse_node);
+    // new_parsing_node = ft_env_process(new_parsing_node, parse_node);
+    if (!parse_node)
+    {
+        free(new_parsing_node);
+        return (NULL);
+    }
+    return (new_parsing_node);
+}
+
+t_data *ft_parsing_process(char *line)
+{
+    t_data  *parsing_node;
+    t_data  *new_parsing_node;
+    char    **strs;
+    int     i;
+
+    strs = upd_split(line, '|');
+    if (!strs)
+        return (NULL);
+    parsing_node = NULL;
+    i = 0;
+    while (strs[i])
+    {
+        new_parsing_node = ft_parse(strs[i]);
+        if (!new_parsing_node)
+        {
+            ft_double_free(strs);
+            return (NULL);
+        }
+        t_data_lstadd_back(&parsing_node, new_parsing_node);
+        i++;
+    }
+    ft_double_free(strs);
+    return (parsing_node);
 }
 
 void ft_make_path(t_data *parsing_data)

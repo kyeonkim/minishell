@@ -64,6 +64,31 @@ typedef struct s_temp_node
     struct  s_temp_node *next;
 }   t_temp_node;
 
+enum e_parse_type
+{
+    CMD = 0,
+    t_IN = 1,
+    t_OUT = 2,
+    t_APPEND = 3,
+    t_HEREDOC = 4,
+    FILE_NAME = 5
+};
+
+enum e_parse_quote_type
+{
+    NONE_QUOTE = 0,
+    SINGLE_QUOTE = 1,
+    DOUBLE_QUOTE = 2
+};
+
+typedef struct s_parse
+{
+    char            *arg;
+    int             type;
+    int             quote_type;
+    struct s_parse  *next;
+}   t_parse;
+
 // parse 
 t_data  *ft_add_node();
 void	t_data_lstadd_back(t_data **lst, t_data *new);
