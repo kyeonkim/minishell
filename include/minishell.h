@@ -70,8 +70,7 @@ enum e_parse_type
     t_IN = 1,
     t_OUT = 2,
     t_APPEND = 3,
-    t_HEREDOC = 4,
-    FILE_NAME = 5
+    t_HEREDOC = 4
 };
 
 typedef struct s_parse
@@ -82,14 +81,12 @@ typedef struct s_parse
 }   t_parse;
 
 // parse 
-t_data  *ft_add_node();
 void	t_data_lstadd_back(t_data **lst, t_data *new);
 void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_data  *ft_parsing_process(char *line);
 void    ft_make_path(t_data *parsing_data);
 char    *ft_get_line();
 int not_charset(char c, char charset);
-size_t ft_double_ptr_size(char **str);
 void ft_double_free(char **argv);
 
 // execute
@@ -126,5 +123,7 @@ void quote_flag(char quote, int *flag);
 void    test_print_cmd(t_data *parsing_data);
 void    test_print_redirection(t_data *parsing_data);
 void    test_print_loop_str(char **str);
+void    test_print_t_temp_node(t_temp_node *head);
+void    test_print_parse_node(t_parse *parse_node);
 
 #endif

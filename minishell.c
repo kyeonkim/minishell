@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/21 19:30:52 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/23 18:14:20 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,8 +148,8 @@ int main(int argc, char *argv[], char **env)
 		free(line);
 		if (!parsing_data)
 			continue;
-		// test_print();
 		test_print_cmd(parsing_data);
+		// test_print_redirection(parsing_data);
 		// if (check_builtin(parsing_data))
 		// 	built_in(parsing_data);
 		// parsing_data = check_single_quote(parsing_data);
