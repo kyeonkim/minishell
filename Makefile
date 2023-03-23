@@ -1,7 +1,7 @@
 NAME = minishell
 LIBFT = ./libft/libft.a
 CC = gcc
-CFLAGS = -g -Wall -Wextra -Werror -fcommon
+CFLAGS = -g -Wall -Wextra -Werror
 LIBFT_DIR = libft
 SRCS = minishell.c parse.c upd_split.c excute.c ./built_in/ft_echo.c ./built_in/ft_export.c \
 		./built_in/ft_env.c ./built_in/ft_cd.c ./built_in/ft_exit.c ./built_in/ft_pwd.c \
@@ -12,7 +12,7 @@ OBJS = $(SRCS:.c=.o)
 
 $(NAME) : $(LIBFT) $(OBJS)
 	cp $(LIBFT) ./$(NAME)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(LIBFT) -lreadline
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(LIBFT) -lreadline -L /opt/homebrew/Cellar/readline/8.1.2/lib -I /opt/homebrew/Cellar/readline/8.1.2/include
 
 $(LIBFT) :
 	make -C $(LIBFT_DIR) all

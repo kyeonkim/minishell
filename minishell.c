@@ -118,20 +118,6 @@ int check_builtin(t_data *parsing_data)
 	return (0);
 }
 
-// void	test_print()
-// {
-// 	t_env *temp;
-
-// 	temp = g_global.custom_env;
-// 	while (temp)
-// 	{
-// 		printf("temp : %s", temp->key);
-// 		printf("=");
-// 		printf("%s\n", temp->value);
-// 		temp = temp->next;
-// 	}
-// }
-
 int main(int argc, char *argv[], char **env)
 {
 	char *line;
@@ -141,25 +127,28 @@ int main(int argc, char *argv[], char **env)
 	(void)argv;
 	while (*env)
 		env_lstadd_back(&g_global.custom_env, env_lstnew(*env++));
+	init_rl_catch_signals();
+	signal(SIGINT, sig_handler);
+	signal(SIGQUIT, SIG_IGN);
 	while (1)
 	{
 		line = ft_get_line();
+		if (!line)
+			ft_exit(NULL);
 		parsing_data = ft_parsing_process(line);
 		free(line);
 		if (!parsing_data)
 			continue ;
-		// test_print();
-		// test_print_cmd(parsing_data);
 		if (check_builtin(parsing_data))
 			built_in(parsing_data);
 		// parsing_data = check_single_quote(parsing_data);
-		// else
-		// {
-		// 	if (parsing_data && parsing_data->argv)
-		// 		ft_make_path(parsing_data);
-		// 	ft_excute(parsing_data, lstsize(parsing_data));
-		// }
-		// ft_wait(lstsize(parsing_data));
+		else
+		{
+			if (parsing_data && parsing_data->argv)
+				ft_make_path(parsing_data);
+			ft_excute(parsing_data, lstsize(parsing_data));
+		}
+		ft_wait(lstsize(parsing_data));
 	}
 	return (0);
 }
