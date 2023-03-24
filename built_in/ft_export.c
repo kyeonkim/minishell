@@ -1,4 +1,4 @@
-#include "../include/minishell.h"
+#include "include/minishell.h"
 
 static int ft_valid_data(char *str)
 {
@@ -129,7 +129,9 @@ void	ft_print_env(t_env *new_list)
 
 	while (new_list)
 	{
-		printf("%s\n", new_list->content);
+		printf("%s", new_list->key);
+		printf("=");
+		printf("%s\n", new_list->value);
 		temp = new_list;
 		new_list = new_list->next;
 		free(temp);
