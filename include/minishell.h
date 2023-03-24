@@ -8,6 +8,7 @@
 # include <unistd.h>
 # include <errno.h>
 # include <sys/wait.h>
+# include <signal.h>
 # include "../libft/libft.h"
 # include "get_next_line.h"
 

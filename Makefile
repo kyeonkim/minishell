@@ -1,7 +1,7 @@
 NAME = minishell
 LIBFT = ./libft/libft.a
 CC = gcc
-CFLAGS = -g -Wall -Wextra -Werror
+CFLAGS = -g -Wall -Wextra -Werror -fcommon
 LIBFT_DIR = libft
 SRCS = minishell.c parse.c upd_split.c excute.c ./built_in/ft_echo.c ./built_in/ft_export.c \
 		./built_in/ft_env.c ./built_in/ft_cd.c ./built_in/ft_exit.c ./built_in/ft_pwd.c \

@@ -122,7 +122,6 @@ int main(int argc, char *argv[], char **env)
 {
 	char *line;
 	t_data *parsing_data;
-	extern char **environ;
 
 	(void)argc;
 	(void)argv;
