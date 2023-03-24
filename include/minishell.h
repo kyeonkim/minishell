@@ -1,9 +1,9 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include <stdio.h>
 # include <readline/readline.h>
 # include <readline/history.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 # include <errno.h>
@@ -91,6 +91,7 @@ void	ft_pwd();
 void	ft_unset(t_data *parsing_data);
 
 t_env	*env_lstnew(char *content);
+void    ft_free_env(t_env *env);
 void	env_lstadd_back(t_env **lst, t_env *new);
 void	ft_env();
 void	ft_echo(t_data *parsing_data);
@@ -104,6 +105,10 @@ char	*upd_strjoin(int size, char **strs);
 // upd_split
 char **upd_split(char const *s, char c);
 void quote_flag(char quote, int *flag);
+
+// signal
+void    sig_handler(int signum);
+void    init_rl_catch_signals(void);
 
 // test_print
 void    test_print_cmd(t_data *parsing_data);

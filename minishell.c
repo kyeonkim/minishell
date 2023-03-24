@@ -77,19 +77,19 @@ void built_in(t_data *parsing_data)
 	// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
 	str = ft_strdup(parsing_data->argv[0]);
 	tolower_env(str);
-	if (!ft_strcmp(parsing_data->argv[0], "ft_export"))
+	if (!ft_strcmp(parsing_data->argv[0], "export"))
 		ft_export(parsing_data);
-	else if (!ft_strcmp(str, "ft_env"))
+	else if (!ft_strcmp(str, "env"))
 		ft_env();
-	else if (!ft_strcmp(str, "ft_echo"))
+	else if (!ft_strcmp(str, "echo"))
 		ft_echo(parsing_data);
-	else if (!ft_strcmp(parsing_data->argv[0], "ft_cd"))
+	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
 		ft_cd(parsing_data);
 	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
 		ft_exit(parsing_data); // 터미널에서 exit은 정수 인자를 하나 받을 수 있음 (없어도 실행 됨)
-	else if (!ft_strcmp(str, "ft_pwd"))
+	else if (!ft_strcmp(str, "pwd"))
 		ft_pwd();
-	else if (!ft_strcmp(parsing_data->argv[0], "ft_unset"))
+	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
 		ft_unset(parsing_data);
 	free(str);
 }
@@ -100,66 +100,56 @@ int check_builtin(t_data *parsing_data)
 
 	str = ft_strdup(parsing_data->argv[0]);
 	tolower_env(str);
-	if (!ft_strcmp(parsing_data->argv[0], "ft_export"))
+	if (!ft_strcmp(parsing_data->argv[0], "export"))
 		return (1);
-	else if (!ft_strcmp(str, "ft_env"))
+	else if (!ft_strcmp(str, "env"))
 		return (1);
-	else if (!ft_strcmp(str, "ft_echo"))
+	else if (!ft_strcmp(str, "echo"))
 		return (1);
-	else if (!ft_strcmp(parsing_data->argv[0], "ft_cd"))
+	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
 		return (1);
 	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
 		return (1);
-	else if (!ft_strcmp(str, "ft_pwd"))
+	else if (!ft_strcmp(str, "pwd"))
 		return (1);
-	else if (!ft_strcmp(parsing_data->argv[0], "ft_unset"))
+	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
 		return (1);
 	free(str);
 	return (0);
 }
 
-// void	test_print()
-// {
-// 	t_env *temp;
-
-// 	temp = g_global.custom_env;
-// 	while (temp)
-// 	{
-// 		printf("temp : %s", temp->key);
-// 		printf("=");
-// 		printf("%s\n", temp->value);
-// 		temp = temp->next;
-// 	}
-// }
-
 int main(int argc, char *argv[], char **env)
 {
 	char *line;
 	t_data *parsing_data;
+	extern char **environ;
 
 	(void)argc;
 	(void)argv;
 	while (*env)
 		env_lstadd_back(&g_global.custom_env, env_lstnew(*env++));
+	init_rl_catch_signals();
+	signal(SIGINT, sig_handler);
+	signal(SIGQUIT, SIG_IGN);
 	while (1)
 	{
 		line = ft_get_line();
+		if (!line)
+			ft_exit(NULL);
 		parsing_data = ft_parsing_process(line);
 		free(line);
 		if (!parsing_data)
-			continue;
-		// test_print();
-		test_print_cmd(parsing_data);
-		// if (check_builtin(parsing_data))
-		// 	built_in(parsing_data);
+			continue ;
+		if (check_builtin(parsing_data))
+			built_in(parsing_data);
 		// parsing_data = check_single_quote(parsing_data);
-		// else
-		// {
-		// 	if (parsing_data && parsing_data->argv)
-		// 		ft_make_path(parsing_data);
-		// 	ft_excute(parsing_data, lstsize(parsing_data));
-		// }
-		// ft_wait(lstsize(parsing_data));
+		else
+		{
+			if (parsing_data && parsing_data->argv)
+				ft_make_path(parsing_data);
+			ft_excute(parsing_data, lstsize(parsing_data));
+		}
+		ft_wait(lstsize(parsing_data));
 	}
 	return (0);
 }

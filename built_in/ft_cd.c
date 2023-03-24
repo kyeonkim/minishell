@@ -1,26 +1,56 @@
 #include "include/minishell.h"
 
+void	ft_check_oldpwd()
+{
+	t_env	*temp;
+	int		flag;
+
+	temp = g_global.custom_env;
+	flag = 0;
+	while (temp)
+	{
+		if (!ft_strcmp(temp->key, "OLDPWD"))
+		{
+			flag = 1;
+			break ;
+		}
+		temp = temp->next;
+	}
+	if (!flag)
+	{
+		temp = env_lstnew(ft_strjoin("OLDPWD", "="));
+		env_lstadd_back(&g_global.custom_env, temp);
+	}
+}
+
 void ft_cd(t_data *parsing_data)
 {
-	int ret_val;
-	t_env *temp;
+	t_env	*temp;
+	char	*origin_wd;
 
-	ret_val = chdir(parsing_data->argv[1]);
+	ft_check_oldpwd();
+	origin_wd = getcwd(NULL, 0);
 	temp = g_global.custom_env;
-	if (!ret_val)
+	if (!chdir(parsing_data->argv[1]))
 	{
 		while (temp)
 		{
 			if (!ft_strcmp(temp->key, "PWD"))
 			{
 				free(temp->value);
-				temp->value = getcwd(NULL, 500); // getcwd함수의 buffer인자에 null을 넣을 경우 malloc으로 메모리 할당 후 문자열 반환
-				break ;
+				temp->value = getcwd(NULL, 0); // getcwd함수의 buffer인자에 null을 넣을 경우 malloc으로 메모리 할당 후 문자열 반환
+				temp->content = ft_strjoin(temp->key, "=");
+				temp->content = ft_strjoin(temp->content, temp->value);
+			}
+			else if (!ft_strcmp(temp->key, "OLDPWD"))
+			{
+				if (temp->value)
+					free(temp->value);
+				temp->value = origin_wd;
+				temp->content = ft_strjoin(temp->key, "=");
+				temp->content = ft_strjoin(temp->content, temp->value);
 			}
 			temp = temp->next;
 		}
-		printf("Directory changed successfully.\n");
 	}
-	else
-		printf("Failed to change directory.\n");
 }
