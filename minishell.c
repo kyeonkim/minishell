@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/27 22:10:22 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/27 22:34:47 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ int main(int argc, char *argv[], char **env)
 {
 	char *line;
 	t_data *parsing_data;
+	int		size;
 
 	(void)argc;
 	(void)argv;
@@ -85,7 +86,11 @@ int main(int argc, char *argv[], char **env)
 			ft_make_path(parsing_data);
 		// test_print_cmd(parsing_data);
 		// test_print_redirection(parsing_data);
-		ft_excute(parsing_data, t_data_lstsize(parsing_data));
+		size = t_data_lstsize(parsing_data);
+		if (size == 1 && ft_check_built_in(parsing_data))
+			ft_excute_built_in(parsing_data);
+		else
+			ft_excute(parsing_data, size);
 		ft_wait(t_data_lstsize(parsing_data));
 	}
 	return (0);
