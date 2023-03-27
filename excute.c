@@ -1,162 +1,267 @@
 #include "include/minishell.h"
 #include <fcntl.h>
 
+static int t_env_lstsize(t_env *lst)
+{
+	int count;
+
+	count = 0;
+	while (lst)
+	{
+		count++;
+		lst = lst->next;
+	}
+	return (count);
+}
+
+char **ft_list_to_arr(t_env *custom_env)
+{
+	char	**temp_arr;
+	int		i;
+
+	temp_arr = (char **)malloc(sizeof(char *) * (t_env_lstsize(custom_env) + 1));
+	if (!temp_arr)
+		return (NULL);
+	i = 0;
+	while (custom_env)
+	{
+		temp_arr[i] = ft_strdup(custom_env->content);
+		custom_env = custom_env->next;
+		i++;
+	}
+	temp_arr[i] = NULL;
+	return (temp_arr);
+}
+
 void ft_execve(char *path, t_data *parsing_data)
 {
-    extern char **environ;
+    char    **envp;
 
-    if (execve(path, parsing_data->argv, environ) == -1)
+    envp = ft_list_to_arr(g_global.custom_env);
+    if (!parsing_data->argv)
+        exit(0);
+    if (execve(path, parsing_data->argv, envp) == -1)
     {
         perror(NULL);
         exit(errno);
     }
 }
 
-void ft_cmd2(t_data *parsing_data, int prev_pipe_fd)
+char    *ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd)
+{
+    char    *line;
+    char    *buf;
+    char    *temp;
+
+    line = NULL;
+    while(1)
+    {
+        ft_putstr_fd("here_doc> ", std_out_fd);
+        line = get_next_line(std_in_fd);
+        if (!line || !ft_strcmp(line, (char *)limit))
+            break ;
+        if (!buf)
+            buf = ft_strdup(line);
+        else
+        {
+            temp = buf;
+            buf = ft_strjoin(buf, line);
+            free(temp);
+        }
+        free(line);
+    }
+    if (line)
+        free(line);
+    return (buf);
+}
+
+void    ft_heredoc(t_rd *rd, int std_in_fd, int std_out_fd)
+{
+    char    *buf;
+    int     filedes[2];
+    char    *limit;
+
+    buf = NULL;
+    limit = ft_strjoin(rd->argument, "\n");
+    free(rd->argument);
+    buf = ft_heredoc_get_line(limit, std_in_fd, std_out_fd);
+    pipe(filedes);
+    ft_putstr_fd(buf, filedes[1]);
+    dup2(filedes[0], STDIN_FILENO);
+    if (buf)
+    {
+        free(buf);
+        buf = NULL;
+    }
+    close(filedes[0]);
+    close(filedes[1]);
+}
+
+// error 처리 필요 --- kyeonkim
+void    ft_other_redirection(char *argument, int std_fd, int option)
 {
     int fd;
 
+    fd = open(argument, option, 0644);
+    dup2(fd, std_fd);
+    close(fd);
+}
+
+void    ft_excute_redirection(t_data *parsing_data, int std_in_fd, int std_out_fd)
+{
+    t_rd    *rd;
+    
+    rd = parsing_data->rd;
+    while (rd)
+    {
+        if (rd->type == IN)
+            ft_other_redirection(rd->argument, STDIN_FILENO, O_RDONLY);
+        else if (rd->type == OUT)
+            ft_other_redirection(rd->argument, STDOUT_FILENO, O_WRONLY | O_TRUNC | O_CREAT);
+        else if (rd->type == HEREDOC)
+            ft_heredoc(rd, std_in_fd, std_out_fd);
+        else if (rd->type == APPEND)
+            ft_other_redirection(rd->argument, STDOUT_FILENO, O_WRONLY | O_APPEND | O_CREAT);
+        rd = rd->next;
+    }
+}
+
+void ft_cmd2(t_data *parsing_data, int prev_pipe_fd)
+{
+    int std_in_fd;
+    int std_out_fd;
+
+    std_in_fd = dup(STDIN_FILENO);
+    std_out_fd = dup(STDOUT_FILENO);
     if (prev_pipe_fd != -1)
     {
         dup2(prev_pipe_fd, STDIN_FILENO);
         close(prev_pipe_fd);
     }
-    while (parsing_data->rd)
-    {
-        if (parsing_data->rd->type == IN)
-        {   
-            fd = open(parsing_data->rd->argument, O_RDONLY, 0644);
-            dup2(fd, STDIN_FILENO);
-            close(fd);
-        }
-        else if (parsing_data->rd->type == OUT)
-        {
-            fd = open(parsing_data->rd->argument, O_WRONLY | O_TRUNC | O_CREAT, 0644);
-            dup2(fd, STDOUT_FILENO);
-            close(fd);
-        }
-        else if (parsing_data->rd->type == HEREDOC)
-        {
-            char    *line;
-            char    *buf;
-            char    *temp;
-            int     filedes[2];
-            char    *limit;
-
-            buf = NULL;
-            if (!parsing_data->rd->argument)
-                exit(1);
-            limit = ft_strjoin(parsing_data->rd->argument, "\n");
-            free(parsing_data->rd->argument);
-            while(1)
-            {
-                write(STDOUT_FILENO, "here_doc> ", ft_strlen("here_doc> "));
-                line = get_next_line(STDIN_FILENO);
-                if (!line || !ft_strcmp(line, (char *)limit))
-                    break;
-                if (!buf)
-                    buf = ft_strdup(line);
-                else
-                {
-                    temp = buf;
-                    buf = ft_strjoin(buf, line);
-                    free(temp);
-                }
-                free(line);
-            }
-            free(line);
-            pipe(filedes);
-            write(filedes[1], buf, ft_strlen(buf));
-            dup2(filedes[0], STDIN_FILENO);
-            close(filedes[0]);
-            close(filedes[1]);
-        }
-        else if (parsing_data->rd->type == APPEND)
-        {
-            fd = open(parsing_data->rd->argument, O_WRONLY | O_APPEND | O_CREAT, 0644);
-            dup2(fd, STDOUT_FILENO);
-            close(fd);
-        }
-        parsing_data->rd = parsing_data->rd->next;
-    }
-    ft_execve(parsing_data->path, parsing_data);
+    ft_excute_redirection(parsing_data, std_in_fd, std_out_fd);
+    if (ft_check_built_in(parsing_data))
+        ft_excute_built_in(parsing_data);
+    else
+        ft_execve(parsing_data->path, parsing_data);
 }
 
 void ft_cmd(t_data *parsing_data, int *filedes, int prev_pipe_fd)
 {
-    int fd;
+    int std_in_fd;
+    int std_out_fd;
 
+    std_in_fd = dup(STDIN_FILENO);
+    std_out_fd = dup(STDOUT_FILENO);
     if (prev_pipe_fd != -1)
     {
         dup2(prev_pipe_fd, STDIN_FILENO);
         close(prev_pipe_fd);
     }
     dup2(filedes[1], STDOUT_FILENO);
-
-    while (parsing_data->rd)
-    {
-        if (parsing_data->rd->type == IN)
-        {
-            fd = open(parsing_data->rd->argument, O_RDONLY, 0644);
-            dup2(fd, STDIN_FILENO);
-            close(fd);
-        }
-        else if (parsing_data->rd->type == OUT)
-        {
-            fd = open(parsing_data->rd->argument, O_WRONLY | O_TRUNC | O_CREAT, 0644);
-            dup2(fd, STDOUT_FILENO);
-            close(fd);
-        }
-        else if (parsing_data->rd->type == APPEND)
-        {
-            fd = open(parsing_data->rd->argument, O_WRONLY | O_APPEND | O_CREAT, 0644);
-            dup2(fd, STDOUT_FILENO);
-            close(fd);
-        }
-        parsing_data->rd = parsing_data->rd->next;
-    }
+    ft_excute_redirection(parsing_data, std_in_fd, std_out_fd);
     close(filedes[0]);
     close(filedes[1]);
-    ft_execve(parsing_data->path, parsing_data);
+    if (ft_check_built_in(parsing_data))
+        ft_excute_built_in(parsing_data);
+    else
+        ft_execve(parsing_data->path, parsing_data);
 }
 
-// HERE_DOC(3)
-/*
-    반복적으로 돌며 readline 으로 한줄씩 받아와 길이를 세서
-    해당 길이로 메모리 공간(malloc)을 만들고 추가한다.
-    이전에 값이 있을 경우, 해당 값과 같이 추가한다.
-    HERE_DOC 이후,
-    잘 모르겠음. 테스트 더 필요.
-    <<lmt grep a1 <infile 이럴 경우,
-    HERE_DOC으로 받은 a1 들을 디스플레이에 출력하며 <infile은 무시됨.
-    <<lmt grep a1 >infile 이럴 경우,
-    명령어를 수행하고 infile에 출력함.
-*/
+void ft_tolower_env(char *str)
+{
+	while (*str)
+	{
+		if (*str >= 'A' && *str <= 'Z')
+			*str += 32;
+		str++;
+	}
+}
+
+int ft_check_built_in(t_data *parsing_data)
+{
+    char    *str;
+    int     is_built_in;
+
+	// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
+    if (!parsing_data->argv)
+        return (0);
+	str = ft_strdup(parsing_data->argv[0]);
+	ft_tolower_env(str);
+    is_built_in = 0;
+	if (!ft_strcmp(parsing_data->argv[0], "export"))
+		is_built_in = 1;
+	else if (!ft_strcmp(str, "env"))
+		is_built_in = 1;
+	else if (!ft_strcmp(str, "echo"))
+		is_built_in = 1;
+	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
+		is_built_in = 1;
+	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
+		is_built_in = 1;
+	else if (!ft_strcmp(str, "pwd"))
+		is_built_in = 1;
+	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
+		is_built_in = 1;
+	free(str);
+    return (is_built_in);
+}
+
+void ft_excute_built_in(t_data *parsing_data)
+{
+	char *str;
+
+	// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
+    if (!parsing_data->argv)
+        return ;
+	str = ft_strdup(parsing_data->argv[0]);
+	ft_tolower_env(str);
+	if (!ft_strcmp(parsing_data->argv[0], "export"))
+		ft_export(parsing_data);
+	else if (!ft_strcmp(str, "env"))
+		ft_env();
+	else if (!ft_strcmp(str, "echo"))
+		ft_echo(parsing_data);
+	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
+		ft_cd(parsing_data);
+	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
+		ft_exit(parsing_data);
+	else if (!ft_strcmp(str, "pwd"))
+		ft_pwd();
+	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
+		ft_unset(parsing_data);
+	free(str);
+}
+
 void ft_excute(t_data *parsing_data, int size)
 {
     pid_t pid;
     int filedes[2];
     int prev_pipe_fd;
 
-    prev_pipe_fd = -1;
-    while (size--)
+    if (size == 1 && ft_check_built_in(parsing_data))
+        ft_excute_built_in(parsing_data);
+    else
     {
-        if (size)
-            pipe(filedes);
-        pid = fork();
-        if (!pid && !size)
-            ft_cmd2(parsing_data, prev_pipe_fd);
-        else if (!pid)
-            ft_cmd(parsing_data, filedes, prev_pipe_fd);
-        else
+        prev_pipe_fd = -1;
+        while (size--)
         {
-            if (prev_pipe_fd != -1)
-                close(prev_pipe_fd);
             if (size)
+                pipe(filedes);
+            pid = fork();
+            if (!pid && !size)
+                ft_cmd2(parsing_data, prev_pipe_fd);
+            else if (!pid)
+                ft_cmd(parsing_data, filedes, prev_pipe_fd);
+            else
             {
-                close(filedes[1]);
-                prev_pipe_fd = filedes[0];
-                parsing_data = parsing_data->next;
+                if (prev_pipe_fd != -1)
+                    close(prev_pipe_fd);
+                if (size)
+                {
+                    close(filedes[1]);
+                    prev_pipe_fd = filedes[0];
+                    parsing_data = parsing_data->next;
+                }
             }
         }
     }

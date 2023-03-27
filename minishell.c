@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/23 18:14:20 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/27 22:10:22 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_data *check_single_quote(t_data *parsing_data)
 	return (parsing_data);
 }
 
-int lstsize(t_data *lst)
+int t_data_lstsize(t_data *lst)
 {
 	int count;
 
@@ -60,64 +60,6 @@ void ft_wait(int size)
 	}
 }
 
-void tolower_env(char *str)
-{
-	while (*str)
-	{
-		if (*str >= 'A' && *str <= 'Z')
-			*str += 32;
-		str++;
-	}
-}
-
-void built_in(t_data *parsing_data)
-{
-	char *str;
-
-	// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
-	str = ft_strdup(parsing_data->argv[0]);
-	tolower_env(str);
-	if (!ft_strcmp(parsing_data->argv[0], "export"))
-		ft_export(parsing_data);
-	else if (!ft_strcmp(str, "env"))
-		ft_env();
-	else if (!ft_strcmp(str, "echo"))
-		ft_echo(parsing_data);
-	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
-		ft_cd(parsing_data);
-	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
-		ft_exit(parsing_data); // 터미널에서 exit은 정수 인자를 하나 받을 수 있음 (없어도 실행 됨)
-	else if (!ft_strcmp(str, "pwd"))
-		ft_pwd();
-	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
-		ft_unset(parsing_data);
-	free(str);
-}
-
-int check_builtin(t_data *parsing_data)
-{
-	char *str;
-
-	str = ft_strdup(parsing_data->argv[0]);
-	tolower_env(str);
-	if (!ft_strcmp(parsing_data->argv[0], "export"))
-		return (1);
-	else if (!ft_strcmp(str, "env"))
-		return (1);
-	else if (!ft_strcmp(str, "echo"))
-		return (1);
-	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
-		return (1);
-	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
-		return (1);
-	else if (!ft_strcmp(str, "pwd"))
-		return (1);
-	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
-		return (1);
-	free(str);
-	return (0);
-}
-
 int main(int argc, char *argv[], char **env)
 {
 	char *line;
@@ -139,16 +81,12 @@ int main(int argc, char *argv[], char **env)
 		free(line);
 		if (!parsing_data)
 			continue ;
-		if (check_builtin(parsing_data))
-			built_in(parsing_data);
-		// parsing_data = check_single_quote(parsing_data);
-		else
-		{
-			if (parsing_data && parsing_data->argv)
-				ft_make_path(parsing_data);
-			ft_excute(parsing_data, lstsize(parsing_data));
-		}
-		ft_wait(lstsize(parsing_data));
+		if (parsing_data && parsing_data->argv)
+			ft_make_path(parsing_data);
+		// test_print_cmd(parsing_data);
+		// test_print_redirection(parsing_data);
+		ft_excute(parsing_data, t_data_lstsize(parsing_data));
+		ft_wait(t_data_lstsize(parsing_data));
 	}
 	return (0);
 }

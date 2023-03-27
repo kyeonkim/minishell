@@ -92,6 +92,9 @@ void ft_double_free(char **argv);
 
 // execute
 void    ft_excute(t_data *parsing_data, int size);
+int     ft_check_built_in(t_data *cmd);
+void    ft_excute_built_in(t_data *parsing_data);
+int     t_data_lstsize(t_data *lst);
 
 // *builtin*
 void    ft_export();

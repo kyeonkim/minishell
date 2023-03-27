@@ -6,10 +6,11 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/30 13:29:40 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/06 11:31:41 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/27 14:55:03 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 
 int	ft_lstsize(t_list *lst)
 {
