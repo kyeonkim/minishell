@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/28 16:42:13 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 16:47:41 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,19 @@ void ft_wait(int size)
 		// printf("errno : %d\n", errno);
 		// printf("state : %d\n", state);
 	}
+}
+
+void	ft_set_termios()
+{
+	struct termios old_setting;
+	struct termios new_setting;
+
+	tcgetattr(STDIN_FILENO, &old_setting);
+	tcgetattr(STDIN_FILENO, &new_setting);
+	new_setting.c_lflag &= ~(ECHOCTL | ICANON);
+	new_setting.c_cc[VMIN] = 1;
+	new_setting.c_cc[VTIME] = 0; 
+	tcsetattr(STDIN_FILENO, TCSANOW, &new_setting);
 }
 
 int main(int argc, char *argv[], char **env)
