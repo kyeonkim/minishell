@@ -6,7 +6,7 @@ LIBFT_DIR = libft
 SRCS = minishell.c parse.c upd_split.c excute.c ./built_in/ft_echo.c ./built_in/ft_export.c \
 		./built_in/ft_env.c ./built_in/ft_cd.c ./built_in/ft_exit.c ./built_in/ft_pwd.c \
 		./built_in/ft_unset.c test_utils.c gnl/get_next_line.c gnl/get_next_line_utils.c \
-		piscine_join.c piscine_split.c signal.c
+		piscine_join.c piscine_split.c signal.c error.c
 
 OBJS = $(SRCS:.c=.o)
 

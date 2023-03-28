@@ -6,15 +6,15 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/28 16:19:32 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 16:42:52 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "include/minishell.h"
 
-void	t_rd_lstadd_back(t_rd **lst, t_rd *new)
+void t_rd_lstadd_back(t_rd **lst, t_rd *new)
 {
-	t_rd	*head;
+	t_rd *head;
 
 	if (!(*lst))
 		*lst = new;
@@ -27,9 +27,9 @@ void	t_rd_lstadd_back(t_rd **lst, t_rd *new)
 	}
 }
 
-void	t_data_lstadd_back(t_data **lst, t_data *new)
+void t_data_lstadd_back(t_data **lst, t_data *new)
 {
-	t_data	*head;
+	t_data *head;
 
 	if (!(*lst))
 		*lst = new;
@@ -42,9 +42,9 @@ void	t_data_lstadd_back(t_data **lst, t_data *new)
 	}
 }
 
-void	ft_double_free(char **argv)
+void ft_double_free(char **argv)
 {
-	int	i;
+	int i;
 
 	i = 0;
 	while (argv[i])
@@ -55,9 +55,9 @@ void	ft_double_free(char **argv)
 	free(argv);
 }
 
-t_temp_node	*ft_quote_add_node(char *str, int is_quote)
+t_temp_node *ft_quote_add_node(char *str, int is_quote)
 {
-	t_temp_node	*node;
+	t_temp_node *node;
 
 	node = (t_temp_node *)malloc(sizeof(t_temp_node));
 	if (!node)
@@ -68,27 +68,27 @@ t_temp_node	*ft_quote_add_node(char *str, int is_quote)
 	return (node);
 }
 
-void	quote_lstadd_back(t_temp_node **lst, t_temp_node *new)
+void quote_lstadd_back(t_temp_node **lst, t_temp_node *new)
 {
-	t_temp_node	*temp;
+	t_temp_node *temp;
 
 	temp = *lst;
 	if (!(*lst) && new)
 	{
 		*lst = new;
-		return ;
+		return;
 	}
 	else if (!new)
-		return ;
+		return;
 	while ((*lst)->next)
 		*lst = (*lst)->next;
 	(*lst)->next = new;
 	*lst = temp;
 }
 
-int	ft_is_quote(char c)
+int ft_is_quote(char c)
 {
-	int	is_quote;
+	int is_quote;
 
 	if (c == '\'')
 		is_quote = SINGLE;
@@ -97,9 +97,9 @@ int	ft_is_quote(char c)
 	return (is_quote);
 }
 
-size_t	count_size(char *str, int *flag)
+size_t count_size(char *str, int *flag)
 {
-	size_t	size;
+	size_t size;
 
 	size = 0;
 	while (*str)
@@ -107,20 +107,20 @@ size_t	count_size(char *str, int *flag)
 		if ((flag[SINGLE] && *str == '\'') || (flag[DOUBLE] && *str == '\"'))
 		{
 			quote_flag(*str, flag);
-			break ;
+			break;
 		}
 		if (!flag[SINGLE] && !flag[DOUBLE] && (*str == '\'' || *str == '\"'))
-			break ;
+			break;
 		str++;
 		size++;
 	}
 	return (size);
 }
 
-char	*trim_env(char const *s, unsigned int start, size_t len)
+char *trim_env(char const *s, unsigned int start, size_t len)
 {
-	char	*str;
-	size_t	i;
+	char *str;
+	size_t i;
 
 	if (!s)
 		return (NULL);
@@ -137,11 +137,11 @@ char	*trim_env(char const *s, unsigned int start, size_t len)
 	return (str);
 }
 
-t_temp_node	*ft_divied_quote(char *str, t_temp_node *head)
+t_temp_node *ft_divied_quote(char *str, t_temp_node *head)
 {
-	int		flag[2];
-	size_t	size;
-	int		is_quote;
+	int flag[2];
+	size_t size;
+	int is_quote;
 
 	ft_bzero((void *)flag, sizeof(int) * 2);
 	while (*str)
@@ -149,8 +149,8 @@ t_temp_node	*ft_divied_quote(char *str, t_temp_node *head)
 		if (!flag[SINGLE] && !flag[DOUBLE] && *str != '\'' && *str != '\"')
 		{
 			size = count_size(str, flag);
-			quote_lstadd_back(&head, \
-				ft_quote_add_node(trim_env(str, 0, size), NONE));
+			quote_lstadd_back(&head,
+							  ft_quote_add_node(trim_env(str, 0, size), NONE));
 			str += size;
 		}
 		if (*str == '\'' || *str == '\"')
@@ -158,18 +158,18 @@ t_temp_node	*ft_divied_quote(char *str, t_temp_node *head)
 			quote_flag(*str, flag);
 			is_quote = ft_is_quote(*str++);
 			size = count_size(str, flag);
-			quote_lstadd_back(&head, \
-				ft_quote_add_node(trim_env(str, 0, size), is_quote));
+			quote_lstadd_back(&head,
+							  ft_quote_add_node(trim_env(str, 0, size), is_quote));
 			str += size + 1;
 		}
 	}
 	return (head);
 }
 
-char	*ft_env_convert(char *ft_env)
+char *ft_env_convert(char *ft_env)
 {
-	t_env	*head;
-	char	*value;
+	t_env *head;
+	char *value;
 
 	head = g_global.custom_env;
 	while (head)
@@ -188,7 +188,7 @@ char	*ft_env_convert(char *ft_env)
 	return (value);
 }
 
-int	ft_check_env(char c)
+int ft_check_env(char c)
 {
 	if (ft_isalnum(c) || c == '_')
 		return (1);
@@ -196,11 +196,11 @@ int	ft_check_env(char c)
 		return (0);
 }
 
-int	ft_total_size(char *str)
+int ft_total_size(char *str)
 {
-	int		size;
-	int		end;
-	char	*ft_env;
+	int size;
+	int end;
+	char *ft_env;
 
 	size = 0;
 	end = 0;
@@ -220,11 +220,11 @@ int	ft_total_size(char *str)
 	return (size);
 }
 
-char	*ft_env_convert_process(char *bf_s, char *af_s, char *ft_env)
+char *ft_env_convert_process(char *bf_s, char *af_s, char *ft_env)
 {
-	int		size;
-	int		end;
-	int		i;
+	int size;
+	int end;
+	int i;
 
 	size = -1;
 	end = 0;
@@ -248,11 +248,11 @@ char	*ft_env_convert_process(char *bf_s, char *af_s, char *ft_env)
 	return (af_s);
 }
 
-char	*ft_create_new_argv(t_temp_node *head)
+char *ft_create_new_argv(t_temp_node *head)
 {
-	char		*new_argv;
-	t_temp_node	*p;
-	char		*temp;
+	char *new_argv;
+	t_temp_node *p;
+	char *temp;
 
 	p = head;
 	new_argv = NULL;
@@ -266,15 +266,15 @@ char	*ft_create_new_argv(t_temp_node *head)
 			new_argv = ft_strjoin(new_argv, p->str);
 			free(temp);
 		}
-		p = p ->next;
+		p = p->next;
 	}
 	return (new_argv);
 }
 
-void	t_temp_node_lstdelone(t_temp_node *lst)
+void t_temp_node_lstdelone(t_temp_node *lst)
 {
 	if (!lst)
-		return ;
+		return;
 	if (lst)
 	{
 		if (lst->str)
@@ -288,12 +288,12 @@ void	t_temp_node_lstdelone(t_temp_node *lst)
 	}
 }
 
-void	t_temp_node_lst_clear(t_temp_node **lst)
+void t_temp_node_lst_clear(t_temp_node **lst)
 {
-	t_temp_node	*temp;
+	t_temp_node *temp;
 
 	if (!(*lst))
-		return ;
+		return;
 	while (*lst)
 	{
 		temp = (*lst)->next;
@@ -303,9 +303,9 @@ void	t_temp_node_lst_clear(t_temp_node **lst)
 	*lst = NULL;
 }
 
-t_data	*ft_new_parsing_node(void)
+t_data *ft_new_parsing_node(void)
 {
-	t_data	*new_parsing_node;
+	t_data *new_parsing_node;
 
 	new_parsing_node = (t_data *)malloc(sizeof(t_data));
 	if (!new_parsing_node)
@@ -314,9 +314,9 @@ t_data	*ft_new_parsing_node(void)
 	return (new_parsing_node);
 }
 
-int	ft_loop_quote(char *str, int i)
+int ft_loop_quote(char *str, int i)
 {
-	char	quote_type;
+	char quote_type;
 
 	quote_type = '\'';
 	if (str[i] == '\"')
@@ -327,7 +327,7 @@ int	ft_loop_quote(char *str, int i)
 	return (i);
 }
 
-int	ft_loop_redirection(char *str, int i)
+int ft_loop_redirection(char *str, int i)
 {
 	i += 1;
 	while (str[i] && (str[i] == '<' || str[i] == '>'))
@@ -335,9 +335,9 @@ int	ft_loop_redirection(char *str, int i)
 	return (i);
 }
 
-t_parse	*t_parse_lstnew(char *arg)
+t_parse *t_parse_lstnew(char *arg)
 {
-	t_parse	*new_parse_node;
+	t_parse *new_parse_node;
 
 	new_parse_node = (t_parse *)malloc(sizeof(t_parse));
 	if (!new_parse_node)
@@ -347,9 +347,9 @@ t_parse	*t_parse_lstnew(char *arg)
 	return (new_parse_node);
 }
 
-void	t_parse_lstadd_back(t_parse **lst, t_parse *new)
+void t_parse_lstadd_back(t_parse **lst, t_parse *new)
 {
-	t_parse	*head;
+	t_parse *head;
 
 	if (!(*lst))
 		*lst = new;
@@ -362,16 +362,16 @@ void	t_parse_lstadd_back(t_parse **lst, t_parse *new)
 	}
 }
 
-int	ft_loop_start(char *str, int i)
+int ft_loop_start(char *str, int i)
 {
 	while (str[i] && str[i] == ' ')
 		i++;
 	return (i);
 }
 
-t_parse	*ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
+t_parse *ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
 {
-	t_parse	*new_parse_node;
+	t_parse *new_parse_node;
 
 	while (str[i])
 	{
@@ -396,7 +396,7 @@ t_parse	*ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
 	return (parse_node);
 }
 
-int	ft_get_parse_node_type(char *str)
+int ft_get_parse_node_type(char *str)
 {
 	if (!ft_strcmp(str, "<"))
 		return (t_IN);
@@ -410,10 +410,42 @@ int	ft_get_parse_node_type(char *str)
 		return (CMD);
 }
 
-t_parse	*ft_insert_parse_type(t_parse *parse_node)
+int ft_validate_arg(char *arg)
 {
-	t_parse	*p;
-	int		type;
+	if (ft_strchr(arg, '<') || ft_strchr(arg, '>'))
+		return (0);
+	return (1);
+}
+
+char *ft_make_err_arg(char *arg)
+{
+	int type;
+	int start;
+	size_t len;
+	int i;
+
+	len = 2;
+	i = 0;
+	if (arg[i] == '<')
+		type = IN;
+	else if (arg[i] == '>')
+		type = OUT;
+	else
+		return ("newline");
+	i++;
+	if ((arg[i] == '<' && type == IN) || (arg[i] == '>' && type == OUT))
+		start = 2;
+	else
+		start = 1;
+	if (type == IN)
+		len = 3;
+	return (ft_substr(arg, start, len));
+}
+
+t_parse *ft_insert_parse_type(t_parse *parse_node)
+{
+	t_parse *p;
+	int type;
 
 	p = parse_node;
 	while (p)
@@ -425,8 +457,16 @@ t_parse	*ft_insert_parse_type(t_parse *parse_node)
 			p = p->next;
 			if (!p)
 			{
-				printf("Error : No File Name\n");
-				return (parse_node);
+				ft_defined_error("bash: syntax error near unexpected token ", NULL);
+				return (NULL);
+			}
+		}
+		else
+		{
+			if (!ft_validate_arg(p->arg))
+			{
+				ft_defined_error("bash: syntax error near unexpected token ", ft_make_err_arg(p->arg));
+				return (NULL);
 			}
 		}
 		p = p->next;
@@ -434,9 +474,9 @@ t_parse	*ft_insert_parse_type(t_parse *parse_node)
 	return (parse_node);
 }
 
-t_parse	*ft_make_parse_node(char *str)
+t_parse *ft_make_parse_node(char *str)
 {
-	t_parse	*parse_node;
+	t_parse *parse_node;
 
 	parse_node = NULL;
 	parse_node = ft_make_parse_arg(parse_node, str, 0, 0);
@@ -444,9 +484,9 @@ t_parse	*ft_make_parse_node(char *str)
 	return (parse_node);
 }
 
-t_rd	*t_rd_lstnew(t_parse *p)
+t_rd *t_rd_lstnew(t_parse *p)
 {
-	t_rd	*new_rd_node;
+	t_rd *new_rd_node;
 
 	new_rd_node = (t_rd *)malloc(sizeof(t_rd));
 	if (!new_rd_node)
@@ -457,10 +497,10 @@ t_rd	*t_rd_lstnew(t_parse *p)
 	return (new_rd_node);
 }
 
-t_data	*ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
+t_data *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 {
-	t_parse	*p;
-	t_rd	*new_rd_node;
+	t_parse *p;
+	t_rd *new_rd_node;
 
 	p = parse_node;
 	while (p)
@@ -477,11 +517,11 @@ t_data	*ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 	return (new_parsing_node);
 }
 
-t_temp_node	*ft_find_env(t_temp_node *head)
+t_temp_node *ft_find_env(t_temp_node *head)
 {
-	t_temp_node	*p;
-	int			total_size;
-	char		*str;
+	t_temp_node *p;
+	int total_size;
+	char *str;
 
 	p = head;
 	while (p)
@@ -500,10 +540,10 @@ t_temp_node	*ft_find_env(t_temp_node *head)
 	return (head);
 }
 
-t_parse	*ft_quota_env_convert(t_parse *parse_node)
+t_parse *ft_quota_env_convert(t_parse *parse_node)
 {
-	t_parse		*p;
-	t_temp_node	*head;
+	t_parse *p;
+	t_temp_node *head;
 
 	head = NULL;
 	p = parse_node;
@@ -519,10 +559,10 @@ t_parse	*ft_quota_env_convert(t_parse *parse_node)
 	return (parse_node);
 }
 
-int	t_parse_lstsize(t_parse *parse_node)
+int t_parse_lstsize(t_parse *parse_node)
 {
-	t_parse	*p;
-	int		size;
+	t_parse *p;
+	int size;
 
 	p = parse_node;
 	size = 0;
@@ -539,11 +579,11 @@ int	t_parse_lstsize(t_parse *parse_node)
 	return (size);
 }
 
-char	**ft_make_argv(t_parse *parse_node)
+char **ft_make_argv(t_parse *parse_node)
 {
-	t_parse	*p;
-	char	**new_argv;
-	int		lst_size;
+	t_parse *p;
+	char **new_argv;
+	int lst_size;
 
 	lst_size = t_parse_lstsize(parse_node);
 	if (!lst_size)
@@ -567,10 +607,10 @@ char	**ft_make_argv(t_parse *parse_node)
 	return (new_argv);
 }
 
-void	t_parse_lst_delone(t_parse *lst)
+void t_parse_lst_delone(t_parse *lst)
 {
 	if (!lst)
-		return ;
+		return;
 	if (lst)
 	{
 		if (lst->arg)
@@ -584,12 +624,12 @@ void	t_parse_lst_delone(t_parse *lst)
 	}
 }
 
-void	t_parse_lstclear(t_parse **lst)
+void t_parse_lstclear(t_parse **lst)
 {
-	t_parse	*temp;
+	t_parse *temp;
 
 	if (!(*lst))
-		return ;
+		return;
 	while (*lst)
 	{
 		temp = (*lst)->next;
@@ -599,10 +639,10 @@ void	t_parse_lstclear(t_parse **lst)
 	*lst = NULL;
 }
 
-t_data	*ft_parse(char *str)
+t_data *ft_parse(char *str)
 {
-	t_data	*new_parsing_node;
-	t_parse	*parse_node;
+	t_data *new_parsing_node;
+	t_parse *parse_node;
 
 	new_parsing_node = ft_new_parsing_node();
 	if (!new_parsing_node)
@@ -626,12 +666,12 @@ t_data	*ft_parse(char *str)
 	return (new_parsing_node);
 }
 
-t_data	*ft_parsing_process(char *line)
+t_data *ft_parsing_process(char *line)
 {
-	t_data	*parsing_node;
-	t_data	*new_parsing_node;
-	char	**strs;
-	int		i;
+	t_data *parsing_node;
+	t_data *new_parsing_node;
+	char **strs;
+	int i;
 
 	if (!(*line))
 		return (NULL);
@@ -729,13 +769,17 @@ t_data	*ft_path(t_data *parsing_data)
 	return (parsing_data);
 }
 
-char	*ft_get_line(void)
+char *ft_get_line(void)
 {
-	char	*line;
+	char *line;
 
-	line = readline("> ");
+	line = readline("minishell> ");
 	if (!line)
-		exit(EXIT_FAILURE);
+	{
+		ft_putstr_fd("\x1b[1A", STDOUT_FILENO);
+		ft_putstr_fd("\033[11C", STDOUT_FILENO);
+		ft_exit(NULL);
+	}
 	if (line)
 		add_history(line);
 	return (line);

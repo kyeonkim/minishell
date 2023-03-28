@@ -8,12 +8,8 @@ void ft_env()
 	temp = g_global.custom_env;
 	while (temp)
 	{
-		if (temp->key && temp->value)
-		{
-			printf("%s", temp->key);
-			printf("=");
-			printf("%s\n", temp->value);
-		}
+		if (temp->key && ft_strchr(temp->content, '='))
+			printf("%s\n", temp->content);
 		temp = temp->next;
 	}
 }

@@ -61,15 +61,13 @@ void upd_strcpy(char *dest, char *src, char *charset)
 	dest[i] = '\0';
 }
 
-void excute_split(char **result, char *str, char *charset)
+void excute_split(char **result, char *str, char *charset, int i)
 {
-	int i;
 	int j;
 	int word;
 	int	flag[2];
 
 	word = 0;
-	i = 0;
 	ft_bzero(flag, sizeof(int) * 2);
 	while (str[i] != '\0')
 	{
@@ -100,6 +98,6 @@ char **upd_piscine_split(char *str, char *charset)
 	word = upd_word_count(str, charset);
 	result = (char **)malloc(sizeof(char *) * (word + 1));
 	result[word] = NULL;
-	excute_split(result, str, charset);
+	excute_split(result, str, charset, 0);
 	return (result);
 }

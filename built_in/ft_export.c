@@ -75,7 +75,7 @@ t_env *env_lstnew(char *content)
 	return (new_node);
 }
 
-t_env *ft_merge(t_env *left, t_env *right) 
+t_env *ft_merge(t_env *left, t_env *right)
 {
     t_env *result = NULL;
     
@@ -129,9 +129,15 @@ void	ft_print_env(t_env *new_list)
 
 	while (new_list)
 	{
-		printf("%s", new_list->key);
-		printf("=");
-		printf("%s\n", new_list->value);
+		printf("declare -x %s", new_list->key);
+		if (ft_strchr(new_list->content, '='))
+		{
+			printf("=");
+			printf("\"%s\"\n", new_list->value);
+		}
+		else
+			printf("\n");
+		// printf("declare -x \"%s\"\n", new_list->content);
 		temp = new_list;
 		new_list = new_list->next;
 		free(temp);

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/28 15:40:05 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 16:42:13 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,18 +66,16 @@ int main(int argc, char *argv[], char **env)
 	t_data *parsing_data;
 	int		size;
 
+	ft_set_termios();
 	(void)argc;
 	(void)argv;
 	while (*env)
 		env_lstadd_back(&g_global.custom_env, env_lstnew(*env++));
-	init_rl_catch_signals();
 	signal(SIGINT, sig_handler);
 	signal(SIGQUIT, SIG_IGN);
 	while (1)
 	{
 		line = ft_get_line();
-		if (!line)
-			ft_exit(NULL);
 		parsing_data = ft_parsing_process(line);
 		free(line);
 		if (parsing_data && parsing_data->argv)

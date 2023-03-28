@@ -1,15 +1,71 @@
 #include "include/minishell.h"
 
-void	ft_exit(t_data *parsing_data)
+// bash: exit: aa: numeric argument required -> bash 끝남
+// bash: exit: too many arguments -> bash 안끝남
+
+int ft_is_num(char *str)
 {
-	if (parsing_data && parsing_data->argv[1])
+	while (*str)
 	{
-		printf("exit \n");
-		exit(ft_atoi(parsing_data->argv[1]));
+		if (!ft_isdigit(*str))
+			return (0);
+		str++;
 	}
+	return (1);
+}
+
+void ft_exit_error(int flag)
+{
+	if (flag == NUMERIC_REQUIRED) // bash 끝남
+	{
+		write(STDERR_FILENO, "exit\n", ft_strlen("exit\n"));
+		write(STDERR_FILENO, "numeric argument required\n", ft_strlen("numeric argument required\n"));
+		exit(errno);
+	}
+	else if (flag == TOO_MANY_ARGUMENTS) // bash 안끝남
+	{
+		write(STDERR_FILENO, "exit\n", ft_strlen("exit\n"));
+		write(STDERR_FILENO, "too many arguments\n", ft_strlen("too many arguments\n"));
+	}
+}
+
+int ft_validate_exit_arg(t_data *parsing_data, int *flag)
+{
+	int i;
+
+	if (parsing_data->argv[1] && !ft_is_num(parsing_data->argv[1]))
+		*flag = NUMERIC_REQUIRED;
+	i = 1;
+	while (parsing_data->argv[i])
+	{
+		if (i >= 2 && *flag != NUMERIC_REQUIRED)
+		{
+			*flag = TOO_MANY_ARGUMENTS;
+			break;
+		}
+		i++;
+	}
+	return (*flag);
+}
+
+void ft_exit(t_data *parsing_data)
+{
+	int flag;
+
+	flag = NONE_ERR;
+	if (ft_validate_exit_arg(parsing_data, &flag))
+		ft_exit_error(flag);
 	else
 	{
-		printf("exit \n");
-		exit(errno);
+		if (parsing_data && parsing_data->argv[1])
+		{
+			printf("exit \n");
+			exit(ft_atoi(parsing_data->argv[1]));
+		}
+		else
+		{
+			printf("exit \n");
+			exit(errno);
+		}
 	}
 }
