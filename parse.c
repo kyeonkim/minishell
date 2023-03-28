@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/28 15:19:15 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 16:19:32 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -633,6 +633,8 @@ t_data	*ft_parsing_process(char *line)
 	char	**strs;
 	int		i;
 
+	if (!(*line))
+		return (NULL);
 	strs = upd_split(line, '|');
 	if (!strs)
 		return (NULL);
@@ -714,7 +716,6 @@ t_data	*ft_path(t_data *parsing_data)
 	env_path = upd_split(get_env_path, ':');
 	if (!env_path)
 	{
-		free(get_env_path);
 		t_data_lstclear(&parsing_data);
 		return (NULL);
 	}
@@ -724,7 +725,6 @@ t_data	*ft_path(t_data *parsing_data)
 		p->path = ft_find_path(env_path, p->argv[0]);
 		p = p->next;
 	}
-	free(get_env_path);
 	ft_double_free(env_path);
 	return (parsing_data);
 }

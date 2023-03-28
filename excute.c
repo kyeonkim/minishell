@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/27 22:16:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/28 15:17:14 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 16:20:44 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,7 +169,10 @@ void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd)
 	}
 	ft_redirection(parsing_data, std_in_fd, std_out_fd);
 	if (ft_check_built_in(parsing_data))
+	{
 		ft_excute_built_in(parsing_data);
+		exit(EXIT_FAILURE);
+	}
 	else
 		ft_execve(parsing_data->path, parsing_data);
 }
@@ -191,7 +194,10 @@ void	ft_sub_process(t_data *parsing_data, int *filedes, int prev_pipe_fd)
 	close(filedes[0]);
 	close(filedes[1]);
 	if (ft_check_built_in(parsing_data))
+	{
 		ft_excute_built_in(parsing_data);
+		exit(EXIT_FAILURE);
+	}
 	else
 		ft_execve(parsing_data->path, parsing_data);
 }
@@ -261,7 +267,7 @@ void	ft_excute_built_in(t_data *parsing_data)
 	free(str);
 }
 
-void	ft_main_process(t_data **p_data, int filedes[2], int *prev_fd, int size)
+void	ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size)
 {
 	if (*prev_fd != -1)
 		close(*prev_fd);
