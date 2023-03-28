@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
+
 unsigned char	*ft_check(unsigned char *s1, unsigned char *s2)
 {
 	int	i;

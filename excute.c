@@ -76,6 +76,7 @@ char	*ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd)
 	char	*temp;
 
 	line = NULL;
+	buf = NULL;
 	while (1)
 	{
 		ft_putstr_fd("here_doc> ", std_out_fd);

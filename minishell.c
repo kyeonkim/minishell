@@ -54,7 +54,7 @@ void ft_wait(int size)
 	{
 		wait(&state);
 		g_global.status = state;
-		perror(NULL);
+		// perror(NULL);
 	}
 }
 
