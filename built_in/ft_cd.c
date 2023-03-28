@@ -1,9 +1,9 @@
 #include "include/minishell.h"
 
-void	ft_check_oldpwd()
+void ft_check_oldpwd()
 {
-	t_env	*temp;
-	int		flag;
+	t_env *temp;
+	int flag;
 
 	temp = g_global.custom_env;
 	flag = 0;
@@ -12,7 +12,7 @@ void	ft_check_oldpwd()
 		if (!ft_strcmp(temp->key, "OLDPWD"))
 		{
 			flag = 1;
-			break ;
+			break;
 		}
 		temp = temp->next;
 	}
@@ -23,14 +23,41 @@ void	ft_check_oldpwd()
 	}
 }
 
+int ft_find_home()
+{
+	t_env *temp;
+
+	temp = g_global.custom_env;
+	while (temp)
+	{
+		if (!ft_strcmp(temp->key, "HOME"))
+			return (1);
+		temp = temp->next;
+	}
+	return (0);
+}
+
 void ft_cd(t_data *parsing_data)
 {
-	t_env	*temp;
-	char	*origin_wd;
+	t_env *temp;
+	char *origin_wd;
 
 	ft_check_oldpwd();
 	origin_wd = getcwd(NULL, 0);
 	temp = g_global.custom_env;
+	if ((parsing_data->argv[1] && !ft_strcmp(parsing_data->argv[1], "~")) || !parsing_data->argv[1])
+	{
+		if (!ft_find_home())
+		{
+			ft_putstr_fd("HOME not set\n", STDERR_FILENO);
+			return ;
+		}
+		else
+		{
+			free(parsing_data->argv[1]);
+			parsing_data->argv[1] = ft_strdup("/Users/ldw");
+		}
+	}
 	if (!chdir(parsing_data->argv[1]))
 	{
 		while (temp)
@@ -53,4 +80,10 @@ void ft_cd(t_data *parsing_data)
 			temp = temp->next;
 		}
 	}
+	else
+	{
+		if (!ft_strcmp(parsing_data->argv[1], "$HOME"))
+			ft_putstr_fd("HOME not set\n", STDERR_FILENO);
+	}
+	free(parsing_data->argv[1]);
 }
