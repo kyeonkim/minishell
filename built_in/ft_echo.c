@@ -5,7 +5,7 @@ void	ft_echo(t_data *parsing_data)
 	int	i;
 
 	i = 1;
-	if (!ft_strcmp(parsing_data->argv[1], "-n"))
+	if (parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "-n", 2))
 		i = 2;
 	while (parsing_data->argv[i])
 	{
@@ -16,7 +16,7 @@ void	ft_echo(t_data *parsing_data)
 		i++;
 		if (parsing_data->argv[i])
 			printf(" ");
-		else if (!parsing_data->argv[i] && ft_strcmp(parsing_data->argv[1], "-n"))
+		else if (!parsing_data->argv[i] && ft_strncmp(parsing_data->argv[1], "-n", 2))
 			printf("\n");
 	}
 }

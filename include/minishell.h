@@ -112,6 +112,7 @@ size_t count_total_size(char *str);
 char *trim_env(char const *s, unsigned int start, size_t len);
 
 void	ft_exit(t_data *parsing_data);
+void	ft_malloc_exit();
 
 void	ft_pwd();
 
@@ -135,7 +136,8 @@ void quote_flag(char quote, int *flag);
 
 // signal
 void    sig_handler(int signum);
-void    init_rl_catch_signals(void);
+void	sig_handler_quit(int signum);
+// void    init_rl_catch_signals(void);
 
 // error
 void	ft_defined_error(char *error_message, char *arg);
