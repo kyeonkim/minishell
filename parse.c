@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/23 20:40:39 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/28 15:19:15 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -653,32 +653,80 @@ t_data	*ft_parsing_process(char *line)
 	return (parsing_node);
 }
 
-/* free 해줘야함 */
-void	ft_make_path(t_data *parsing_data)
+char	*ft_find_path(char **env_path, char *cmd)
+{
+	char	*path;
+	char	*temp;
+	int		i;
+
+	i = 0;
+	path = NULL;
+	while (env_path[i])
+	{
+		temp = ft_strjoin(env_path[i], "/");
+		path = ft_strjoin(temp, cmd);
+		free(temp);
+		if (!access(path, F_OK))
+			return (path);
+		free(path);
+		path = NULL;
+		i++;
+	}
+	return (path);
+}
+
+void	t_data_lst_delone(t_data *lst)
+{
+	if (!lst)
+		return ;
+	if (lst)
+	{
+		if (lst->argv)
+			ft_double_free(lst->argv);
+		lst->next = NULL;
+		free(lst);
+		lst = NULL;
+	}
+}
+
+void	t_data_lstclear(t_data **lst)
+{
+	t_data	*temp;
+
+	if (!(*lst))
+		return ;
+	while (*lst)
+	{
+		temp = (*lst)->next;
+		t_data_lst_delone(*lst);
+		*lst = temp;
+	}
+	*lst = NULL;
+}
+
+t_data	*ft_path(t_data *parsing_data)
 {
 	char	*get_env_path;
 	char	**env_path;
-	char	*path;
-	int		i;
+	t_data	*p;
 
 	get_env_path = getenv("PATH");
 	env_path = upd_split(get_env_path, ':');
-	i = 0;
-	while (env_path[i])
+	if (!env_path)
 	{
-		path = ft_strjoin(env_path[i], "/");
-		path = ft_strjoin(path, *(parsing_data->argv));
-		if (!access(path, X_OK))
-		{
-			parsing_data->path = path;
-			parsing_data = parsing_data->next;
-			if (!parsing_data)
-				return ;
-			i = 0;
-		}
-		else
-			i++;
+		free(get_env_path);
+		t_data_lstclear(&parsing_data);
+		return (NULL);
 	}
+	p = parsing_data;
+	while (p)
+	{
+		p->path = ft_find_path(env_path, p->argv[0]);
+		p = p->next;
+	}
+	free(get_env_path);
+	ft_double_free(env_path);
+	return (parsing_data);
 }
 
 char	*ft_get_line(void)

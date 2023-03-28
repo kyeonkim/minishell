@@ -86,10 +86,13 @@ typedef struct s_parse
 void	t_data_lstadd_back(t_data **lst, t_data *new);
 void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_data  *ft_parsing_process(char *line);
-void    ft_make_path(t_data *parsing_data);
+char    *ft_make_path(t_data *parsing_data);
+t_data	*ft_path(t_data *parsing_data);
 char    *ft_get_line();
 int not_charset(char c, char charset);
 void ft_double_free(char **argv);
+void	t_data_lstclear(t_data **lst);
+void	t_data_lst_delone(t_data *lst);
 
 // execute
 void    ft_excute(t_data *parsing_data, int size);

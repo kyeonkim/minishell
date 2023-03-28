@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/27 22:34:47 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 15:13:20 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,10 +80,10 @@ int main(int argc, char *argv[], char **env)
 			ft_exit(NULL);
 		parsing_data = ft_parsing_process(line);
 		free(line);
+		if (parsing_data->argv)
+			parsing_data = ft_path(parsing_data);
 		if (!parsing_data)
 			continue ;
-		if (parsing_data && parsing_data->argv)
-			ft_make_path(parsing_data);
 		// test_print_cmd(parsing_data);
 		// test_print_redirection(parsing_data);
 		size = t_data_lstsize(parsing_data);

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/27 22:16:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/27 23:01:13 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 15:17:14 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,17 @@ void	ft_execve(char *path, t_data *parsing_data)
 	envp = ft_list_to_arr(g_global.custom_env);
 	if (!parsing_data->argv)
 		exit(0);
+	if (access(path, F_OK) == -1)
+	{
+		ft_putstr_fd(parsing_data->argv[0], 2);
+		ft_putstr_fd(": command not found\n", 2);
+		exit(errno);
+	}
+	if (access(path, X_OK) == -1)
+	{
+		perror(parsing_data->argv[0]);
+		exit(errno);
+	}
 	if (execve(path, parsing_data->argv, envp) == -1)
 	{
 		perror(NULL);
@@ -114,6 +125,11 @@ void	ft_other_redirection(char *argument, int std_fd, int option)
 	int	fd;
 
 	fd = open(argument, option, 0644);
+	if (fd == -1)
+	{
+		perror(argument);
+		exit(errno);
+	}
 	dup2(fd, std_fd);
 	close(fd);
 }
@@ -139,7 +155,7 @@ void	ft_redirection(t_data *parsing_data, int std_in_fd, int std_out_fd)
 	}
 }
 
-void	ft_cmd2(t_data *parsing_data, int prev_pipe_fd)
+void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd)
 {
 	int	std_in_fd;
 	int	std_out_fd;
@@ -158,7 +174,7 @@ void	ft_cmd2(t_data *parsing_data, int prev_pipe_fd)
 		ft_execve(parsing_data->path, parsing_data);
 }
 
-void	ft_cmd(t_data *parsing_data, int *filedes, int prev_pipe_fd)
+void	ft_sub_process(t_data *parsing_data, int *filedes, int prev_pipe_fd)
 {
 	int	std_in_fd;
 	int	std_out_fd;
@@ -190,7 +206,7 @@ void	ft_tolower_env(char *str)
 	}
 }
 
-	// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
+// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
 int	ft_check_built_in(t_data *parsing_data)
 {
 	char	*str;
@@ -257,6 +273,15 @@ void	ft_main_process(t_data **p_data, int filedes[2], int *prev_fd, int size)
 	}
 }
 
+void	ft_pipe(int *filedes)
+{
+	if (pipe(filedes) == -1)
+	{
+		perror(NULL);
+		exit(errno);
+	}
+}
+
 void	ft_excute(t_data *parsing_data, int size)
 {
 	pid_t	pid;
@@ -267,12 +292,12 @@ void	ft_excute(t_data *parsing_data, int size)
 	while (size--)
 	{
 		if (size)
-			pipe(filedes);
+			ft_pipe(filedes);
 		pid = fork();
 		if (!pid && !size)
-			ft_cmd2(parsing_data, prev_pipe_fd);
+			ft_sub_process_end(parsing_data, prev_pipe_fd);
 		else if (!pid)
-			ft_cmd(parsing_data, filedes, prev_pipe_fd);
+			ft_sub_process(parsing_data, filedes, prev_pipe_fd);
 		else
 			ft_main_process(&parsing_data, filedes, &prev_pipe_fd, size);
 	}
