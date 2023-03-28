@@ -137,7 +137,6 @@ void	ft_print_env(t_env *new_list)
 		}
 		else
 			printf("\n");
-		// printf("declare -x \"%s\"\n", new_list->content);
 		temp = new_list;
 		new_list = new_list->next;
 		free(temp);
@@ -172,7 +171,13 @@ void ft_export(t_data *parsing_data)
 	while (parsing_data->argv[i])
 	{
 		if (ft_valid_data(parsing_data->argv[i]))
+		{
+			g_global.status = 1;
+			ft_putstr_fd("bash: export: ", STDERR_FILENO);
+			ft_putstr_fd(parsing_data->argv[i], STDERR_FILENO);
+			ft_putstr_fd(": not a valid identifier\n", STDERR_FILENO);
 			return ;
+		}
 		new_node = env_lstnew(parsing_data->argv[i]);
 		env_lstadd_back(&g_global.custom_env, new_node);
 		i++;

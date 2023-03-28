@@ -300,6 +300,7 @@ void	ft_excute(t_data *parsing_data, int size)
 		if (size)
 			ft_pipe(filedes);
 		pid = fork();
+		signal(SIGQUIT, sig_handler_quit);
 		if (!pid && !size)
 			ft_sub_process_end(parsing_data, prev_pipe_fd);
 		else if (!pid)

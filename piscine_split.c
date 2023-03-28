@@ -48,7 +48,7 @@ int upd_word_count(char *str, char *charset)
 	return (wordcount);
 }
 
-void upd_strcpy(char *dest, char *src, char *charset)
+int upd_strcpy(char *dest, char *src, char *charset, int j)
 {
 	int i;
 
@@ -59,6 +59,7 @@ void upd_strcpy(char *dest, char *src, char *charset)
 		i++;
 	}
 	dest[i] = '\0';
+	return (j);
 }
 
 void excute_split(char **result, char *str, char *charset, int i)
@@ -69,7 +70,7 @@ void excute_split(char **result, char *str, char *charset, int i)
 
 	word = 0;
 	ft_bzero(flag, sizeof(int) * 2);
-	while (str[i] != '\0')
+	while (str[i])
 	{
 		if (upd_not_charset(str[i], charset) == 0)
 			i++;
@@ -83,9 +84,9 @@ void excute_split(char **result, char *str, char *charset, int i)
 				j++;
 			}
 			result[word] = (char *)malloc(sizeof(char) * (j + 1));
-			upd_strcpy(result[word], str + i, charset);
-			i += j;
-			word++;
+			if (!result[word])
+				ft_malloc_exit();
+			i += upd_strcpy(result[word++], str + i, charset, j);
 		}
 	}
 }
@@ -97,6 +98,8 @@ char **upd_piscine_split(char *str, char *charset)
 
 	word = upd_word_count(str, charset);
 	result = (char **)malloc(sizeof(char *) * (word + 1));
+	if (!result)
+		ft_malloc_exit();
 	result[word] = NULL;
 	excute_split(result, str, charset, 0);
 	return (result);

@@ -54,32 +54,33 @@ void ft_wait(int size)
 	{
 		wait(&state);
 		g_global.status = state;
-		// perror(NULL);
-		// printf("errno : %d\n", errno);
-		// printf("state : %d\n", state);
+		perror(NULL);
 	}
 }
 
-void	ft_set_termios()
+struct termios	ft_set_termios()
 {
-	struct termios old_setting;
-	struct termios new_setting;
+	struct termios termios_setting;
 
-	tcgetattr(STDIN_FILENO, &old_setting);
-	tcgetattr(STDIN_FILENO, &new_setting);
-	new_setting.c_lflag &= ~(ECHOCTL | ICANON);
-	new_setting.c_cc[VMIN] = 1;
-	new_setting.c_cc[VTIME] = 0; 
-	tcsetattr(STDIN_FILENO, TCSANOW, &new_setting);
+	tcgetattr(STDIN_FILENO, &termios_setting);
+	termios_setting.c_lflag &= ~ECHOCTL;
+	tcsetattr(STDIN_FILENO, TCSANOW, &termios_setting);
+	return (termios_setting);
+}
+
+void	ft_reset_termios(struct termios *termios_setting)
+{
+	termios_setting->c_lflag |= ECHOCTL;
+	tcsetattr(STDIN_FILENO, TCSANOW, termios_setting);
 }
 
 int main(int argc, char *argv[], char **env)
 {
-	char *line;
-	t_data *parsing_data;
+	char	*line;
+	t_data	*parsing_data;
 	int		size;
+	struct	termios termios_setting;
 
-	ft_set_termios();
 	(void)argc;
 	(void)argv;
 	while (*env)
@@ -88,21 +89,22 @@ int main(int argc, char *argv[], char **env)
 	signal(SIGQUIT, SIG_IGN);
 	while (1)
 	{
+		termios_setting = ft_set_termios();
 		line = ft_get_line();
 		parsing_data = ft_parsing_process(line);
+		ft_reset_termios(&termios_setting); // 위치 수정 필요
 		free(line);
 		if (parsing_data && parsing_data->argv)
 			parsing_data = ft_path(parsing_data);
 		if (!parsing_data)
 			continue ;
-		// test_print_cmd(parsing_data);
-		// test_print_redirection(parsing_data);
 		size = t_data_lstsize(parsing_data);
 		if (size == 1 && ft_check_built_in(parsing_data))
 			ft_excute_built_in(parsing_data);
 		else
 			ft_excute(parsing_data, size);
 		ft_wait(t_data_lstsize(parsing_data));
+		g_global.status = 0;
 	}
 	return (0);
 }
