@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: daewoole <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/22 21:28:33 by daewoole          #+#    #+#             */
-/*   Updated: 2022/12/26 21:25:33 by daewoole         ###   ########.fr       */
+/*   Updated: 2023/03/28 21:14:28 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
 int	ft_len(int n)
@@ -34,7 +35,7 @@ int	ft_len(int n)
 	return (i);
 }
 
-void	ft_excute(int n, char *result, int i)
+void	ft_itoa_excute(int n, char *result, int i)
 {
 	int	sign;
 
@@ -69,7 +70,7 @@ char	*ft_itoa(int n)
 	result = (char *)malloc(sizeof(char) * (ft_len(n) + 1));
 	if (!result)
 		return (0);
-	ft_excute(n, result, ft_len(n) - 1);
+	ft_itoa_excute(n, result, ft_len(n) - 1);
 	result[ft_len(n)] = '\0';
 	return (result);
 }

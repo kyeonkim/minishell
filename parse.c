@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/28 16:42:52 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/28 21:38:08 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,26 +166,54 @@ t_temp_node *ft_divied_quote(char *str, t_temp_node *head)
 	return (head);
 }
 
-char *ft_env_convert(char *ft_env)
+int	ft_check_env_dollar(t_temp_node *p, char *ft_env)
+{
+	int		i;
+
+	i = 0;
+	while (ft_env[i])
+	{
+		if (ft_env[i] == '$')
+		{
+			if (!ft_env[i + 1])
+			{
+				if (p->is_quote == 1)
+					return (1);
+				if (!p->next)
+					return (1);
+			}
+		}
+		i++;
+	}
+	return (0);
+}
+
+char *ft_env_convert(t_temp_node *p, char *ft_env)
 {
 	t_env *head;
-	char *value;
 
+	if (ft_check_env_dollar(p, ft_env))
+		return (ft_env);
 	head = g_global.custom_env;
 	while (head)
 	{
-		if (!ft_strcmp(head->key, ft_env))
+		if (!ft_strcmp("$?", ft_env))
 		{
-			value = ft_strdup(head->value);
 			free(ft_env);
-			return (value);
+			ft_env = ft_itoa(g_global.status);
+			return (ft_env);
+		}
+		if (!ft_strcmp(head->key, ft_env + 1))
+		{
+			free(ft_env);
+			ft_env = ft_strdup(head->value);
+			return (ft_env);
 		}
 		head = head->next;
 	}
-	value = (char *)malloc(sizeof(char) * 1);
-	value[0] = '\0';
 	free(ft_env);
-	return (value);
+	ft_env = ft_strdup("\0");
+	return (ft_env);
 }
 
 int ft_check_env(char c)
@@ -196,7 +224,7 @@ int ft_check_env(char c)
 		return (0);
 }
 
-int ft_total_size(char *str)
+int ft_total_size(t_temp_node *p)
 {
 	int size;
 	int end;
@@ -205,45 +233,48 @@ int ft_total_size(char *str)
 	size = 0;
 	end = 0;
 	ft_env = NULL;
-	while (str[size] != '$')
+	while (p->str[size] != '$')
 		size++;
 	end = 1;
-	while (str[size + end] && ft_check_env(str[size + end]))
+	while (p->str[size + end] && ft_check_env(p->str[size + end]))
 		end++;
-	ft_env = ft_substr(str, size + 1, end - 1);
+	if (p->str[size + end] == '?' && end == 1)
+		end++;
+	ft_env = ft_substr(p->str, size, end);
 	size += end;
-	while (str[size])
+	while (p->str[size])
 		size++;
-	ft_env = ft_env_convert(ft_env);
+	ft_env = ft_env_convert(p, ft_env);
 	size += ft_strlen(ft_env) - end;
 	free(ft_env);
 	return (size);
 }
 
-char *ft_env_convert_process(char *bf_s, char *af_s, char *ft_env)
+char *ft_env_convert_process(t_temp_node *p, char *af_s, char *ft_env)
 {
 	int size;
 	int end;
 	int i;
 
 	size = -1;
-	end = 0;
-	while (bf_s[++size] != '$')
-		af_s[size] = bf_s[size];
+	while (p->str[++size] != '$')
+		af_s[size] = p->str[size];
 	end = 1;
-	while (bf_s[size + end] && ft_check_env(bf_s[size + end]))
+	while (p->str[size + end] && ft_check_env(p->str[size + end]))
 		end++;
-	ft_env = ft_substr(bf_s, size + 1, end - 1);
-	ft_env = ft_env_convert(ft_env);
+	if (p->str[size + end] == '?' && end == 1)
+		end++;
+	ft_env = ft_substr(p->str, size, end);
+	ft_env = ft_env_convert(p, ft_env);
 	i = -1;
 	while (ft_env[++i])
 		af_s[size + i] = ft_env[i];
-	while (bf_s[size + end])
-	{
-		af_s[size + i] = bf_s[size + end];
-		size++;
-	}
-	free(bf_s);
+	size -= 1;
+	while (p->str[++size + end])
+		af_s[size + i] = p->str[size + end];
+	af_s[size + i] = 0;
+	free(p->str);
+	p->str = NULL;
 	free(ft_env);
 	return (af_s);
 }
@@ -517,22 +548,41 @@ t_data *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 	return (new_parsing_node);
 }
 
+int		ft_env_dollar_count(char *str)
+{
+	int		i;
+	int		count;
+
+	i = 0;
+	count = 0;
+	while (str[i])
+	{
+		if (str[i] == '$')
+			count++;
+		i++;
+	}
+	return (count);
+}
+
 t_temp_node *ft_find_env(t_temp_node *head)
 {
 	t_temp_node *p;
 	int total_size;
 	char *str;
+	int	count;
 
 	p = head;
 	while (p)
 	{
 		if (p->is_quote)
 		{
-			if (ft_strchr(p->str, '$'))
+			count = ft_env_dollar_count(p->str);
+			while (count)
 			{
-				total_size = ft_total_size(p->str);
+				total_size = ft_total_size(p);
 				str = (char *)malloc(sizeof(char) * (total_size + 1));
-				p->str = ft_env_convert_process(p->str, str, NULL);
+				p->str = ft_env_convert_process(p, str, NULL);
+				count--;
 			}
 		}
 		p = p->next;
