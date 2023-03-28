@@ -9,6 +9,7 @@
 # include <errno.h>
 # include <sys/wait.h>
 # include <signal.h>
+# include <termios.h>
 # include "../libft/libft.h"
 # include "get_next_line.h"
 
@@ -26,6 +27,10 @@
 
 # define SUCCESS 0
 # define ERROR 1
+
+# define NONE_ERR 0
+# define NUMERIC_REQUIRED 1
+# define TOO_MANY_ARGUMENTS 2
 
 typedef struct s_rd
 {
@@ -124,6 +129,10 @@ void quote_flag(char quote, int *flag);
 // signal
 void    sig_handler(int signum);
 void    init_rl_catch_signals(void);
+
+// error
+void	ft_defined_error(char *error_message, char *arg);
+void	ft_standard_error(char *argv);
 
 // test_print
 void    test_print_cmd(t_data *parsing_data);
