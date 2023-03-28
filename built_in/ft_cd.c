@@ -37,49 +37,60 @@ int ft_find_home()
 	return (0);
 }
 
-void ft_cd(t_data *parsing_data)
+int ft_set_home(t_data *parsing_data)
+{
+	if (!ft_find_home())
+	{
+		ft_putstr_fd("HOME not set\n", STDERR_FILENO);
+		return (1);
+	}
+	else
+	{
+		free(parsing_data->argv[1]);
+		parsing_data->argv[1] = ft_strdup("/Users/ldw");
+	}
+	return (0);
+}
+
+void ft_search_key(char *origin_wd)
 {
 	t_env *temp;
+
+	temp = g_global.custom_env;
+	while (temp)
+	{
+		if (!ft_strcmp(temp->key, "PWD"))
+		{
+			free(temp->value);
+			temp->value = getcwd(NULL, 0); // getcwd함수의 buffer인자에 null을 넣을 경우 malloc으로 메모리 할당 후 문자열 반환
+			temp->content = ft_strjoin(temp->key, "=");
+			temp->content = ft_strjoin(temp->content, temp->value);
+		}
+		else if (!ft_strcmp(temp->key, "OLDPWD"))
+		{
+			if (temp->value)
+				free(temp->value);
+			temp->value = origin_wd;
+			temp->content = ft_strjoin(temp->key, "=");
+			temp->content = ft_strjoin(temp->content, temp->value);
+		}
+		temp = temp->next;
+	}
+}
+
+void ft_cd(t_data *parsing_data)
+{
 	char *origin_wd;
 
 	ft_check_oldpwd();
 	origin_wd = getcwd(NULL, 0);
-	temp = g_global.custom_env;
 	if ((parsing_data->argv[1] && !ft_strcmp(parsing_data->argv[1], "~")) || !parsing_data->argv[1])
 	{
-		if (!ft_find_home())
-		{
-			ft_putstr_fd("HOME not set\n", STDERR_FILENO);
-			return ;
-		}
-		else
-		{
-			free(parsing_data->argv[1]);
-			parsing_data->argv[1] = ft_strdup("/Users/ldw");
-		}
+		if (ft_set_home(parsing_data))
+			return;
 	}
 	if (!chdir(parsing_data->argv[1]))
-	{
-		while (temp)
-		{
-			if (!ft_strcmp(temp->key, "PWD"))
-			{
-				free(temp->value);
-				temp->value = getcwd(NULL, 0); // getcwd함수의 buffer인자에 null을 넣을 경우 malloc으로 메모리 할당 후 문자열 반환
-				temp->content = ft_strjoin(temp->key, "=");
-				temp->content = ft_strjoin(temp->content, temp->value);
-			}
-			else if (!ft_strcmp(temp->key, "OLDPWD"))
-			{
-				if (temp->value)
-					free(temp->value);
-				temp->value = origin_wd;
-				temp->content = ft_strjoin(temp->key, "=");
-				temp->content = ft_strjoin(temp->content, temp->value);
-			}
-			temp = temp->next;
-		}
-	}
+		ft_search_key(origin_wd);
 	else
 	{
 		if (!ft_strcmp(parsing_data->argv[1], "$HOME"))
