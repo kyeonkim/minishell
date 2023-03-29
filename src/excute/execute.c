@@ -95,9 +95,11 @@ void	ft_excute(t_data *parsing_data, int size, t_env *envp)
 	pid_t	pid;
 	int		filedes[2];
 	int		prev_pipe_fd;
+	int		t_size;
 
 	prev_pipe_fd = -1;
-	while (size--)
+	t_size = size;
+	while (size-- && t_size)
 	{
 		if (size)
 			ft_pipe(filedes);
@@ -107,6 +109,7 @@ void	ft_excute(t_data *parsing_data, int size, t_env *envp)
 		else if (!pid)
 			ft_sub_process(parsing_data, filedes, prev_pipe_fd, envp);
 		else
-			ft_main_process(&parsing_data, filedes, &prev_pipe_fd, size);
+			t_size = ft_main_process(&parsing_data, filedes, &prev_pipe_fd, size, t_size);
 	}
+	ft_wait(t_size);
 }

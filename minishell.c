@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 23:26:58 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 00:58:24 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ int main(int argc, char *argv[], char **env)
 			ft_excute_built_in(parsing_data, custom_env);
 		else
 			ft_excute(parsing_data, size, custom_env);
-		ft_wait(t_data_lstsize(parsing_data));
 		t_data_lstclear(&parsing_data);
 	}
 	return (0);

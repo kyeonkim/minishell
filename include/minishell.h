@@ -48,6 +48,7 @@ typedef struct s_data
 	char            **argv;
 	struct s_data   *next;
 	t_rd            *rd;
+	int				is_heredoc;
 } t_data;
 
 typedef struct s_env
@@ -84,6 +85,8 @@ typedef struct s_parse
 // minishell.c
 char			*ft_get_line(t_env *envp);
 t_data			*ft_parsing_process(char *line, t_env *envp);
+int				t_data_lstsize(t_data *lst);
+void			ft_wait(int size);
 
 // list/t_data_lst.c
 void			t_data_lstadd_back(t_data **lst, t_data *new);
@@ -162,7 +165,7 @@ void			ft_other_redirection(char *argument, int std_fd, int option);
 void			ft_redirection(t_data *parsing_data, int std_in_fd, int std_out_fd);
 
 // execute/process.c
-void			ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size);
+int				ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size, int t_size);
 void			ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp);
 void			ft_sub_process(t_data *parsing_data, int *filedes, int prev_pipe_fd, t_env *envp);
 
@@ -235,8 +238,7 @@ struct termios	ft_set_termios();
 void			ft_reset_termios(struct termios *termios_setting);
 
 
-int t_data_lstsize(t_data *lst);
-void ft_wait(int size);
+
 
 // test_print
 void    test_print_cmd(t_data *parsing_data);

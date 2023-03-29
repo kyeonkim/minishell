@@ -1,8 +1,32 @@
 #include "minishell.h"
 
-void	ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size)
+int	ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size, int t_size)
 {
+	int status;
+
 	signal(SIGINT, sig_handler_excute);
+	if ((*p_data)->is_heredoc)
+	{
+		waitpid(0, &status, 0);
+		if (WIFEXITED(status))
+		{
+			t_size--;
+			g_exit_state = WEXITSTATUS(status);
+		}
+		else
+		{
+			if (status == 2)
+			{
+				t_size = 0;
+				g_exit_state = 130;
+			}
+			else
+			{
+				t_size--;
+				g_exit_state = status;
+			}
+		}
+	}
 	if (*prev_fd != -1)
 		close(*prev_fd);
 	if (size)
@@ -11,6 +35,7 @@ void	ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size)
 		*prev_fd = filedes[0];
 		*p_data = (*p_data)->next;
 	}
+	return (t_size);
 }
 
 void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp)
