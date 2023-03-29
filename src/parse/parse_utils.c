@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:22:21 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 15:23:06 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/29 19:42:11 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,8 @@ void ft_double_free(char **argv)
 	i = 0;
 	while (argv[i])
 	{
-		free(argv[i]);
+		if (argv[i])
+			free(argv[i]);
 		i++;
 	}
 	free(argv);
