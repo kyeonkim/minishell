@@ -223,7 +223,8 @@ void			quote_flag(char quote, int *flag);
 
 // signal
 void			sig_handler(int signum);
-void			sig_handler_quit(int signum);
+// void			sig_handler_quit(int signum);
+void			sig_handler_excute(int signum);
 
 // error
 void			ft_defined_error(char *error_message, char *arg);

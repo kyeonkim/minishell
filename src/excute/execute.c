@@ -13,6 +13,7 @@ void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
 {
 	char	**lst_envp;
 
+	signal(SIGQUIT, SIG_DFL);
 	lst_envp = ft_list_to_arr(envp);
 	if (!parsing_data->argv)
 		exit(0);
@@ -101,7 +102,6 @@ void	ft_excute(t_data *parsing_data, int size, t_env *envp)
 		if (size)
 			ft_pipe(filedes);
 		pid = fork();
-		signal(SIGQUIT, sig_handler_quit);
 		if (!pid && !size)
 			ft_sub_process_end(parsing_data, prev_pipe_fd, envp);
 		else if (!pid)

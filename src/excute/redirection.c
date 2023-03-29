@@ -38,6 +38,7 @@ void	ft_heredoc(t_rd *rd, int std_in_fd, int std_out_fd)
 	buf = NULL;
 	limit = ft_strjoin(rd->argument, "\n");
 	free(rd->argument);
+	signal(SIGINT, SIG_DFL);
 	buf = ft_heredoc_get_line(limit, std_in_fd, std_out_fd);
 	pipe(filedes);
 	ft_putstr_fd(buf, filedes[1]);

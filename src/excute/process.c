@@ -2,6 +2,7 @@
 
 void	ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size)
 {
+	signal(SIGINT, sig_handler_excute);
 	if (*prev_fd != -1)
 		close(*prev_fd);
 	if (size)

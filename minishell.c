@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 18:42:36 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/29 23:26:58 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ void	init(int argc, char **argv, char **env, t_env **custom_env)
 	(void)argv;
 	while (*env)
 		env_lstadd_back(custom_env, env_lstnew(*env++));
-	signal(SIGINT, sig_handler);
 	signal(SIGQUIT, SIG_IGN);
 }
 
@@ -36,6 +35,7 @@ int main(int argc, char *argv[], char **env)
 	init(argc, argv, env, &custom_env);
 	while (1)
 	{
+		signal(SIGINT, sig_handler);
 		termios_setting = ft_set_termios();
 		line = ft_get_line(custom_env);
 		parsing_data = ft_parsing_process(line, custom_env);
@@ -71,12 +71,26 @@ int t_data_lstsize(t_data *lst)
 
 void ft_wait(int size)
 {
-	int state;
+	int status;
 
 	while (size--)
 	{
-		wait(&state);
-		g_exit_state = state / 256;
+		// wait(&status);
+		waitpid(-1, &status, 0);
+		if (WIFEXITED(status))
+			g_exit_state = WEXITSTATUS(status);
+		else
+		{
+			if (status == 3)
+			{
+				printf("Quit: %d\n", status);
+				g_exit_state = 131;
+			}
+			else if (status == 2)
+				g_exit_state = 130;
+			else
+				g_exit_state = status;
+		}
 	}
 }
 
