@@ -1,4 +1,4 @@
-#include "include/minishell.h"
+#include "minishell.h"
 
 void test_print_cmd(t_data *parsing_data)
 {
@@ -60,9 +60,9 @@ void test_print_loop_str(char **str)
     }
 }
 
-void test_print_t_temp_node(t_temp_node *head)
+void test_print_t_temp(t_temp *head)
 {
-    t_temp_node *p;
+    t_temp *p;
 
     p = head;
     while (p)

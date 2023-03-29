@@ -1,7 +1,7 @@
-#include "include/minishell.h"
+#include "minishell.h"
 
 /*
-사용자 정의 메세지
+error message defined by user
 - command not found
 - syntax error
 */

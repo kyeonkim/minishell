@@ -1,4 +1,4 @@
-#include "include/minishell.h"
+#include "minishell.h"
 
 void	ft_echo(t_data *parsing_data)
 {
@@ -10,7 +10,7 @@ void	ft_echo(t_data *parsing_data)
 	while (parsing_data->argv[i])
 	{
 		if (!ft_strcmp(parsing_data->argv[i], "$?"))
-			printf("%d", g_global.status);
+			printf("%d", g_exit_state);
 		else
 			printf("%s", parsing_data->argv[i]);
 		i++;

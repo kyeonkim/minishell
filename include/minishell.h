@@ -11,7 +11,7 @@
 # include <signal.h>
 # include <fcntl.h>
 # include <termios.h>
-# include "../libft/libft.h"
+# include "../src/libft/libft.h"
 # include "get_next_line.h"
 
 # define SINGLE 0
@@ -33,121 +33,224 @@
 # define NUMERIC_REQUIRED 1
 # define TOO_MANY_ARGUMENTS 2
 
+extern int	g_exit_state;
+
 typedef struct s_rd
 {
-    int		type;
-    char    *argument;
-    struct s_rd *next;
+	int		type;
+	char    *argument;
+	struct s_rd *next;
 } t_rd;
 
 typedef struct s_data
 {
-    char            *path;
-    char            **argv;
-    struct s_data   *next;
-    t_rd            *rd;
+	char            *path;
+	char            **argv;
+	struct s_data   *next;
+	t_rd            *rd;
 } t_data;
 
 typedef struct s_env
 {
-    char            *content;
-    char            *key;
-    char            *value;
-    struct s_env    *next;
-}   t_env;
-
-typedef struct s_global
-{
-    t_env   *custom_env;
-    int     status;
-} t_global;
-
-t_global g_global;
+	char            *content;
+	char            *key;
+	char            *value;
+	struct s_env    *next;
+} t_env;
 
 typedef struct s_temp_node
 {
-    char                *str;
-    int                 is_quote;
-    struct  s_temp_node *next;
-}   t_temp_node;
+	char                *str;
+	int                 is_quote;
+	struct  s_temp_node *next;
+} t_temp;
 
 enum e_parse_type
 {
-    CMD = 0,
-    t_IN = 1,
-    t_OUT = 2,
-    t_APPEND = 3,
-    t_HEREDOC = 4
-};
+	CMD,
+	t_IN,
+	t_OUT,
+	t_APPEND,
+	t_HEREDOC
+} ;
 
 typedef struct s_parse
 {
-    char            *arg;
-    int             type;
-    struct s_parse  *next;
-}   t_parse;
+	char            *arg;
+	int             type;
+	struct s_parse  *next;
+} t_parse;
 
-// parse 
-void	t_data_lstadd_back(t_data **lst, t_data *new);
-void    t_rd_lstadd_back(t_rd **lst, t_rd *new);
-t_data  *ft_parsing_process(char *line);
-char    *ft_make_path(t_data *parsing_data);
-t_data	*ft_path(t_data *parsing_data);
-char    *ft_get_line();
-int not_charset(char c, char charset);
-void ft_double_free(char **argv);
-void	t_data_lstclear(t_data **lst);
-void	t_data_lst_delone(t_data *lst);
+// minishell.c
+char			*ft_get_line(t_env *envp);
+t_data			*ft_parsing_process(char *line, t_env *envp);
 
-// execute
-void    ft_excute(t_data *parsing_data, int size);
-int     ft_check_built_in(t_data *cmd);
-void    ft_excute_built_in(t_data *parsing_data);
-int     t_data_lstsize(t_data *lst);
+// list/t_data_lst.c
+void			t_data_lstadd_back(t_data **lst, t_data *new);
+void			t_data_lstclear(t_data **lst);
+void			t_data_lst_delone(t_data *lst);
+t_data			*ft_new_parsing_node(void);
+// list/t_rd_lst.c
+void			t_rd_lstadd_back(t_rd **lst, t_rd *new);
+t_rd			*t_rd_lstnew(t_parse *p);
+// list/t_parse_lst.c
+void			t_parse_lst_delone(t_parse *lst);
+void			t_parse_lstclear(t_parse **lst);
+int				t_parse_lstsize(t_parse *parse_node);
+void			t_parse_lstadd_back(t_parse **lst, t_parse *new);
+t_parse			*t_parse_lstnew(char *arg);
+// list/t_temp_lst.c
+void			quote_lstadd_back(t_temp **lst, t_temp *new);
+void			t_temp_lstdelone(t_temp *lst);
+void			t_temp_lst_clear(t_temp **lst);
+t_temp			*ft_quote_add_node(char *str, int is_quote);
+char			*ft_create_new_argv(t_temp *head);
+// list/t_env_lst.c
+int				t_env_lstsize(t_env *lst);
+void			t_env_lstclear(t_env **lst);
+void			t_env_lst_delone(t_env *lst);
 
-// *builtin*
-void    ft_export();
-size_t count_size(char *str, int *flag);
-size_t count_total_size(char *str);
-char *trim_env(char const *s, unsigned int start, size_t len);
+// parse/parse.c
+t_data			*ft_parse(char *str, t_env *envp);
+t_parse			*ft_make_parse_node(char *str);
+t_parse 		*ft_quota_env_convert(t_parse *parse_node, t_env *envp);
+t_data			*ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node);
+char			**ft_make_argv(t_parse *parse_node);
 
-void	ft_exit(t_data *parsing_data);
-void	ft_malloc_exit();
+// parse/make_parse_arg.c
+t_parse			*ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i);
+int				ft_loop_quote(char *str, int i);
+int				ft_loop_redirection(char *str, int i);
+int				ft_loop_start(char *str, int i);
 
-void	ft_pwd();
+// parse/make_parse_type.c
+int				ft_get_parse_node_type(char *str);
+t_parse			*ft_insert_parse_type(t_parse *parse_node);
 
-void	ft_unset(t_data *parsing_data);
+// parse/quote_converter.c
+t_temp			*ft_divied_quote(char *str, t_temp *head);
+size_t			ft_count_size(char *str, int *flag);
+char			*ft_trim_env(char const *s, unsigned int start, size_t len);
+int				ft_is_quote(char c);
 
-t_env	*env_lstnew(char *content);
-void    ft_free_env(t_env *env);
-void	env_lstadd_back(t_env **lst, t_env *new);
-void	ft_env();
-void	ft_echo(t_data *parsing_data);
-void    ft_cd(t_data* parsing_data);
+//	parse/env_converter.c
+t_temp			*ft_find_env(t_temp *head, t_env *envp);
+int				ft_total_size(t_temp *p, t_env *envp);
+char			*ft_env_convert_process(t_temp *p, char *af_s, char *ft_env, t_env *envp);
+int				ft_check_env(char c);
+char			*ft_env_convert(t_temp *p, char *ft_env, t_env *envp);
 
-// upd_piscine_split
-char	**upd_piscine_split(char *str, char *charset);
-char	*upd_strjoin(int size, char **strs);
-// char	*upd_strjoin(int size, char **strs, char *sep);
+// parse/make_path.c
+char			*ft_find_path(char **env_path, char *cmd);
+t_data			*ft_path(t_data *parsing_data);
+
+// parse/parse_utils.c
+int				ft_env_dollar_count(char *str);
+int				ft_check_env_dollar(t_temp *p, char *ft_env);
+void			ft_double_free(char **argv);
+int				ft_validate_arg(char *arg);
+char			*ft_make_err_arg(char *arg);
+
+// execute/utils.c
+void			ft_tolower_env(char *str);
+char			**ft_list_to_arr(t_env *envp);
+
+// execute/redirection.c
+char			*ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd);
+void			ft_heredoc(t_rd *rd, int std_in_fd, int std_out_fd);
+void			ft_other_redirection(char *argument, int std_fd, int option);
+void			ft_redirection(t_data *parsing_data, int std_in_fd, int std_out_fd);
+
+// execute/process.c
+void			ft_main_process(t_data **p_data, int *filedes, int *prev_fd, int size);
+void			ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp);
+void			ft_sub_process(t_data *parsing_data, int *filedes, int prev_pipe_fd, t_env *envp);
+
+// execute/execute.c
+int				ft_check_built_in(t_data *parsing_data);
+void			ft_excute_built_in(t_data *parsing_data, t_env *custom_env);
+void			ft_execve(char *path, t_data *parsing_data, t_env *envp);
+void			ft_pipe(int *filedes);
+void			ft_excute(t_data *parsing_data, int size, t_env *envp);
+
+
+// builtin/ft_cd.c
+void			ft_check_oldpwd(t_env *custom_env);
+char			*ft_find_home(t_env *custom_env);
+int				ft_set_home(t_data *parsing_data, t_env *custom_env);
+void			ft_search_key(char *origin_wd, t_env *custom_env);
+void			ft_cd(t_data *parsing_data, t_env *custom_env);
+
+// builtin/ft_echo.c
+void			ft_echo(t_data *parsing_data);
+
+// builtin/ft_env.c
+void			ft_env(t_env *custom_env);
+
+// builtin/ft_exit.c
+int				ft_is_num(char *str);
+void			ft_exit_error(int flag);
+int				ft_validate_exit_arg(t_data *parsing_data, int *flag);
+void			ft_malloc_exit();
+void			ft_exit(t_data *parsing_data);
+
+// builtin/ft_export_add_env.c
+int				ft_valid_data(char *str);
+void			ft_free_env(t_env *env);
+void			ft_change_value(t_env **lst, t_env *new);
+void			env_lstadd_back(t_env **lst, t_env *new);
+t_env			*env_lstnew(char *content);
+
+// builtin/ft_export_print.c
+t_env			*ft_merge(t_env *left, t_env *right);
+void			ft_mergesort(t_env **headRef);
+void			ft_print_env(t_env *new_list);
+t_env			*ft_duplicate_list(t_env *custom_env);
+
+// builtin/ft_export.c
+void			ft_export(t_data *parsing_data, t_env *custom_env);
+
+// builtin/ft_pwd.c
+void			ft_pwd();
+
+// builtin/ft_unset.c
+void			ft_unset(t_data *parsing_data, t_env *custom_env);
 
 // upd_split
-char **upd_split(char const *s, char c);
-void quote_flag(char quote, int *flag);
+int				not_charset(char c, char charset);
+char			**upd_split(char const *s, char c);
+void			quote_flag(char quote, int *flag);
 
 // signal
-void    sig_handler(int signum);
-void	sig_handler_quit(int signum);
-// void    init_rl_catch_signals(void);
+void			sig_handler(int signum);
+void			sig_handler_quit(int signum);
 
 // error
-void	ft_defined_error(char *error_message, char *arg);
-void	ft_standard_error(char *argv);
+void			ft_defined_error(char *error_message, char *arg);
+void			ft_standard_error(char *argv);
+
+// setting_terminal.c
+struct termios	ft_set_termios();
+void			ft_reset_termios(struct termios *termios_setting);
+
+
+int t_data_lstsize(t_data *lst);
+void ft_wait(int size);
 
 // test_print
 void    test_print_cmd(t_data *parsing_data);
 void    test_print_redirection(t_data *parsing_data);
 void    test_print_loop_str(char **str);
-void    test_print_t_temp_node(t_temp_node *head);
+void    test_print_t_temp(t_temp *head);
 void    test_print_parse_node(t_parse *parse_node);
 
 #endif
+
+// char		*ft_get_line();
+// char		*ft_trim_env(char const *s, unsigned int start, size_t len);
+// size_t		count_total_size(char *str);
+// char		*ft_make_path(t_data *parsing_data);
+
+// upd_piscine_split
+// char	**upd_piscine_split(char *str, char *charset);
+// char	*upd_strjoin(int size, char **strs);

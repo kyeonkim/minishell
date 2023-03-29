@@ -1,12 +1,10 @@
 NAME = minishell
-LIBFT = ./libft/libft.a
+LIBFT = ./src/libft/libft.a
 CC = gcc
-CFLAGS = -g -Wall -Wextra -Werror -fcommon
-LIBFT_DIR = libft
-SRCS = minishell.c parse.c upd_split.c excute.c ./built_in/ft_echo.c ./built_in/ft_export.c \
-		./built_in/ft_env.c ./built_in/ft_cd.c ./built_in/ft_exit.c ./built_in/ft_pwd.c \
-		./built_in/ft_unset.c test_utils.c gnl/get_next_line.c gnl/get_next_line_utils.c \
-		piscine_join.c piscine_split.c signal.c error.c
+CFLAGS = -g -Wall -Wextra -Werror #-fsanitize=address
+LIBFT_DIR = ./src/libft
+SRCS = minishell.c $(wildcard src/parse/list/*.c) $(wildcard src/*.c) $(wildcard src/built_in/*.c)\
+	   $(wildcard src/excute/*.c) $(wildcard src/gnl/*.c) $(wildcard src/parse/*.c) test_utils.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -18,7 +16,7 @@ $(LIBFT) :
 	make -C $(LIBFT_DIR) bonus
 
 %.o : %.c
-	$(CC) $(CFLAGS) -c $< -o $@ -I /opt/homebrew/Cellar/readline/8.1.2/include -I .
+	$(CC) $(CFLAGS) -c $< -o $@ -I /opt/homebrew/Cellar/readline/8.1.2/include -I ./include
 
 all: $(NAME)
 

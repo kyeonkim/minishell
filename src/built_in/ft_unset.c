@@ -1,15 +1,15 @@
-#include "include/minishell.h"
+#include "minishell.h"
 
-void ft_unset(t_data *parsing_data)
+void ft_unset(t_data *parsing_data, t_env *custom_env)
 {
-	t_env 	*temp;
+	t_env	*temp;
 	t_env	*deleted_node;
 	int		i;
 
 	i = 1;
 	while (parsing_data->argv[i])
 	{
-		temp = g_global.custom_env;
+		temp = custom_env;
 		while (temp)
 		{
 			if (temp->next && !ft_strcmp(temp->next->key, parsing_data->argv[i]))

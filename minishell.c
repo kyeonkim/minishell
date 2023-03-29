@@ -6,31 +6,54 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/28 19:26:14 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/29 18:42:36 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "include/minishell.h"
+#include "minishell.h"
 
-// 사용하려면 명령어(awk) 쪽으로 넘어갈 때 없애도록 사용해야함. (ft_echo 로는 그대로 넘겨줘야 함.)
-t_data *check_single_quote(t_data *parsing_data)
+int	g_exit_state;
+
+void	init(int argc, char **argv, char **env, t_env **custom_env)
 {
-	t_data *temp;
-	int i;
+	(void)argc;
+	(void)argv;
+	while (*env)
+		env_lstadd_back(custom_env, env_lstnew(*env++));
+	signal(SIGINT, sig_handler);
+	signal(SIGQUIT, SIG_IGN);
+}
 
-	temp = parsing_data;
-	while (temp)
+int main(int argc, char *argv[], char **env)
+{
+	char	*line;
+	t_data	*parsing_data;
+	int		size;
+	struct	termios termios_setting;
+	t_env	*custom_env;
+
+	custom_env = NULL;
+	init(argc, argv, env, &custom_env);
+	while (1)
 	{
-		i = 0;
-		while (&(temp->argv[i]) && temp->argv[i])
-		{
-			if (temp->argv[i][0] == '\'' && temp->argv[i][ft_strlen(temp->argv[i]) - 1] == '\'')
-				temp->argv[i] = ft_substr(temp->argv[i], 1, ft_strlen(temp->argv[i]) - 2);
-			i++;
-		}
-		temp = temp->next;
+		termios_setting = ft_set_termios();
+		line = ft_get_line(custom_env);
+		parsing_data = ft_parsing_process(line, custom_env);
+		ft_reset_termios(&termios_setting); // needed to be modified in position later
+		free(line);
+		if (parsing_data && parsing_data->argv)
+			parsing_data = ft_path(parsing_data);
+		if (!parsing_data)
+			continue ;
+		size = t_data_lstsize(parsing_data);
+		if (size == 1 && ft_check_built_in(parsing_data))
+			ft_excute_built_in(parsing_data, custom_env);
+		else
+			ft_excute(parsing_data, size, custom_env);
+		ft_wait(t_data_lstsize(parsing_data));
+		t_data_lstclear(&parsing_data);
 	}
-	return (parsing_data);
+	return (0);
 }
 
 int t_data_lstsize(t_data *lst)
@@ -53,58 +76,52 @@ void ft_wait(int size)
 	while (size--)
 	{
 		wait(&state);
-		g_global.status = state;
-		// perror(NULL);
+		g_exit_state = state / 256;
 	}
 }
 
-struct termios	ft_set_termios()
+char *ft_get_line(t_env *envp)
 {
-	struct termios termios_setting;
+	char *line;
 
-	tcgetattr(STDIN_FILENO, &termios_setting);
-	termios_setting.c_lflag &= ~ECHOCTL;
-	tcsetattr(STDIN_FILENO, TCSANOW, &termios_setting);
-	return (termios_setting);
-}
-
-void	ft_reset_termios(struct termios *termios_setting)
-{
-	termios_setting->c_lflag |= ECHOCTL;
-	tcsetattr(STDIN_FILENO, TCSANOW, termios_setting);
-}
-
-int main(int argc, char *argv[], char **env)
-{
-	char	*line;
-	t_data	*parsing_data;
-	int		size;
-	struct	termios termios_setting;
-
-	(void)argc;
-	(void)argv;
-	while (*env)
-		env_lstadd_back(&g_global.custom_env, env_lstnew(*env++));
-	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, SIG_IGN);
-	while (1)
+	line = readline("minishell> ");
+	if (!line)
 	{
-		termios_setting = ft_set_termios();
-		line = ft_get_line();
-		parsing_data = ft_parsing_process(line);
-		ft_reset_termios(&termios_setting); // 위치 수정 필요
-		free(line);
-		if (parsing_data && parsing_data->argv)
-			parsing_data = ft_path(parsing_data);
-		if (!parsing_data)
-			continue ;
-		size = t_data_lstsize(parsing_data);
-		if (size == 1 && ft_check_built_in(parsing_data))
-			ft_excute_built_in(parsing_data);
-		else
-			ft_excute(parsing_data, size);
-		ft_wait(t_data_lstsize(parsing_data));
-		g_global.status = 0;
+		ft_putstr_fd("\x1b[1A", STDOUT_FILENO);
+		ft_putstr_fd("\033[11C", STDOUT_FILENO);
+		t_env_lstclear(&envp);
+		ft_exit(NULL);
 	}
-	return (0);
+	if (line)
+		add_history(line);
+	return (line);
+}
+
+t_data *ft_parsing_process(char *line, t_env *envp)
+{
+	t_data *parsing_node;
+	t_data *new_parsing_node;
+	char **strs;
+	int i;
+
+	if (!(*line))
+		return (NULL);
+	strs = upd_split(line, '|');
+	if (!strs)
+		return (NULL);
+	parsing_node = NULL;
+	i = 0;
+	while (strs[i])
+	{
+		new_parsing_node = ft_parse(strs[i], envp);
+		if (!new_parsing_node)
+		{
+			ft_double_free(strs);
+			return (NULL);
+		}
+		t_data_lstadd_back(&parsing_node, new_parsing_node);
+		i++;
+	}
+	ft_double_free(strs);
+	return (parsing_node);
 }

@@ -1,0 +1,112 @@
+#include "minishell.h"
+
+void	ft_pipe(int *filedes)
+{
+	if (pipe(filedes) == -1)
+	{
+		perror(NULL);
+		exit(errno);
+	}
+}
+
+void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
+{
+	char	**lst_envp;
+
+	lst_envp = ft_list_to_arr(envp);
+	if (!parsing_data->argv)
+		exit(0);
+	if (access(path, F_OK) == -1)
+	{
+		ft_putstr_fd(parsing_data->argv[0], 2);
+		ft_putstr_fd(": command not found\n", 2);
+		exit(127);
+	}
+	if (access(path, X_OK) == -1)
+	{
+		perror(parsing_data->argv[0]);
+		exit(errno);
+	}
+	if (execve(path, parsing_data->argv, lst_envp) == -1)
+	{
+		perror(NULL);
+		exit(errno);
+	}
+}
+
+// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
+int	ft_check_built_in(t_data *parsing_data)
+{
+	char	*str;
+	int		is_built_in;
+
+	if (!parsing_data->argv)
+		return (0);
+	str = ft_strdup(parsing_data->argv[0]);
+	ft_tolower_env(str);
+	is_built_in = 0;
+	if (!ft_strcmp(parsing_data->argv[0], "export"))
+		is_built_in = 1;
+	else if (!ft_strcmp(str, "env"))
+		is_built_in = 1;
+	else if (!ft_strcmp(str, "echo"))
+		is_built_in = 1;
+	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
+		is_built_in = 1;
+	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
+		is_built_in = 1;
+	else if (!ft_strcmp(str, "pwd"))
+		is_built_in = 1;
+	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
+		is_built_in = 1;
+	free(str);
+	return (is_built_in);
+}
+
+// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
+void	ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
+{
+	char	*str;
+
+	if (!parsing_data->argv)
+		return ;
+	str = ft_strdup(parsing_data->argv[0]);
+	ft_tolower_env(str);
+	if (!ft_strcmp(parsing_data->argv[0], "export"))
+		ft_export(parsing_data, custom_env);
+	else if (!ft_strcmp(str, "env"))
+		ft_env(custom_env);
+	else if (!ft_strcmp(str, "echo"))
+		ft_echo(parsing_data);
+	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
+		ft_cd(parsing_data, custom_env);
+	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
+		ft_exit(parsing_data);
+	else if (!ft_strcmp(str, "pwd"))
+		ft_pwd();
+	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
+		ft_unset(parsing_data, custom_env);
+	free(str);
+}
+
+void	ft_excute(t_data *parsing_data, int size, t_env *envp)
+{
+	pid_t	pid;
+	int		filedes[2];
+	int		prev_pipe_fd;
+
+	prev_pipe_fd = -1;
+	while (size--)
+	{
+		if (size)
+			ft_pipe(filedes);
+		pid = fork();
+		signal(SIGQUIT, sig_handler_quit);
+		if (!pid && !size)
+			ft_sub_process_end(parsing_data, prev_pipe_fd, envp);
+		else if (!pid)
+			ft_sub_process(parsing_data, filedes, prev_pipe_fd, envp);
+		else
+			ft_main_process(&parsing_data, filedes, &prev_pipe_fd, size);
+	}
+}

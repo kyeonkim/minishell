@@ -1,11 +1,11 @@
-#include "include/minishell.h"
+#include "minishell.h"
 
 // ft_env 일 때는 =이 있는 것만 포함하여 출력해야함.
-void ft_env()
+void ft_env(t_env *custom_env)
 {
 	t_env *temp;
 
-	temp = g_global.custom_env;
+	temp = custom_env;
 	while (temp)
 	{
 		if (temp->key && ft_strchr(temp->content, '='))

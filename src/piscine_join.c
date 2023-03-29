@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   piscine_join.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/11 21:19:06 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/21 16:44:39 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/29 15:49:33 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "include/minishell.h"
+#include "minishell.h"
 
 char	*upd_malloc(int size, char **strs)
 {

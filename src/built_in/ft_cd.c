@@ -1,11 +1,11 @@
-#include "include/minishell.h"
+#include "minishell.h"
 
-void ft_check_oldpwd()
+void ft_check_oldpwd(t_env *custom_env)
 {
 	t_env *temp;
 	int flag;
 
-	temp = g_global.custom_env;
+	temp = custom_env;
 	flag = 0;
 	while (temp)
 	{
@@ -19,45 +19,45 @@ void ft_check_oldpwd()
 	if (!flag)
 	{
 		temp = env_lstnew(ft_strjoin("OLDPWD", "="));
-		env_lstadd_back(&g_global.custom_env, temp);
+		env_lstadd_back(&custom_env, temp);
 	}
 }
 
-int ft_find_home()
+char	*ft_find_home(t_env *custom_env)
 {
 	t_env *temp;
 
-	temp = g_global.custom_env;
+	temp = custom_env;
 	while (temp)
 	{
 		if (!ft_strcmp(temp->key, "HOME"))
-			return (1);
+			return (temp->value);
 		temp = temp->next;
 	}
-	return (0);
+	return (NULL);
 }
 
-int ft_set_home(t_data *parsing_data)
+int ft_set_home(t_data *parsing_data, t_env *custom_env)
 {
-	if (!ft_find_home())
+	if (!ft_find_home(custom_env))
 	{
 		ft_putstr_fd("HOME not set\n", STDERR_FILENO);
-		g_global.status = 1;
+		g_exit_state = 1;
 		return (1);
 	}
 	else
 	{
 		free(parsing_data->argv[1]);
-		parsing_data->argv[1] = ft_strdup("/Users/ldw");
+		parsing_data->argv[1] = ft_strdup(ft_find_home(custom_env));
 	}
 	return (0);
 }
 
-void ft_search_key(char *origin_wd)
+void ft_search_key(char *origin_wd, t_env *custom_env)
 {
 	t_env *temp;
 
-	temp = g_global.custom_env;
+	temp = custom_env;
 	while (temp)
 	{
 		if (!ft_strcmp(temp->key, "PWD"))
@@ -79,19 +79,19 @@ void ft_search_key(char *origin_wd)
 	}
 }
 
-void ft_cd(t_data *parsing_data)
+void ft_cd(t_data *parsing_data, t_env *custom_env)
 {
 	char *origin_wd;
 
-	ft_check_oldpwd();
+	ft_check_oldpwd(custom_env);
 	origin_wd = getcwd(NULL, 0);
 	if ((parsing_data->argv[1] && !ft_strcmp(parsing_data->argv[1], "~")) || !parsing_data->argv[1])
 	{
-		if (ft_set_home(parsing_data))
+		if (ft_set_home(parsing_data, custom_env))
 			return ;
 	}
 	if (!chdir(parsing_data->argv[1]))
-		ft_search_key(origin_wd);
+		ft_search_key(origin_wd, custom_env);
 	else
 	{
 		if (!ft_strcmp(parsing_data->argv[1], "$HOME"))
@@ -102,7 +102,7 @@ void ft_cd(t_data *parsing_data)
 			ft_putstr_fd(parsing_data->argv[1], STDERR_FILENO);
 			ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
 		}
-		g_global.status = 1;
+		g_exit_state = 1;
 	}
-	free(parsing_data->argv[1]);
+	// free(parsing_data->argv[1]);
 }

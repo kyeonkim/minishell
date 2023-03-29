@@ -1,4 +1,4 @@
-#include "include/minishell.h"
+#include "minishell.h"
 
 // bash: exit: aa: numeric argument required -> bash 끝남
 // bash: exit: too many arguments -> bash 안끝남
@@ -20,14 +20,14 @@ void ft_exit_error(int flag)
 	{
 		write(STDERR_FILENO, "exit\n", ft_strlen("exit\n"));
 		write(STDERR_FILENO, "numeric argument required\n", ft_strlen("numeric argument required\n"));
-		g_global.status = 255;
+		g_exit_state = 255;
 		exit(255);
 	}
 	else if (flag == TOO_MANY_ARGUMENTS) // bash 안끝남
 	{
 		write(STDERR_FILENO, "exit\n", ft_strlen("exit\n"));
 		write(STDERR_FILENO, "too many arguments\n", ft_strlen("too many arguments\n"));
-		g_global.status = 1;
+		g_exit_state = 1;
 	}
 }
 
@@ -52,7 +52,7 @@ int ft_validate_exit_arg(t_data *parsing_data, int *flag)
 
 void	ft_malloc_exit()
 {
-	g_global.status = errno;
+	g_exit_state = errno;
 	perror(NULL);
 	exit(errno);
 }
@@ -69,13 +69,13 @@ void ft_exit(t_data *parsing_data)
 		if (parsing_data && parsing_data->argv[1])
 		{
 			printf("exit \n");
-			g_global.status = (unsigned char)ft_atoi(parsing_data->argv[1]);
+			g_exit_state = (unsigned char)ft_atoi(parsing_data->argv[1]);
 			exit(ft_atoi(parsing_data->argv[1]));
 		}
 		else
 		{
 			printf("exit \n");
-			g_global.status = errno;
+			g_exit_state = errno;
 			exit(errno);
 		}
 	}
