@@ -53,7 +53,7 @@ char	*ft_find_path(char **env_path, char *cmd)
 		if (!access(path, F_OK))
 			return (path);
 		free(path);
-		path = NULL;
+		path = cmd;
 		i++;
 	}
 	return (path);

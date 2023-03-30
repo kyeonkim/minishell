@@ -1,46 +1,41 @@
 #include "minishell.h"
 
-void	ft_pipe(int *filedes)
+void ft_pipe(int *filedes)
 {
 	if (pipe(filedes) == -1)
 	{
 		perror(NULL);
+		g_exit_state = errno;
 		exit(errno);
 	}
 }
 
 void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
 {
-	char	**lst_envp;
+	char **lst_envp;
 
-	signal(SIGQUIT, SIG_DFL);
 	ft_reset_termios();
+	signal(SIGQUIT, SIG_DFL);
 	lst_envp = ft_list_to_arr(envp);
 	if (!parsing_data->argv)
+	{
+		g_exit_state = 0;
 		exit(0);
-	if (access(path, F_OK) == -1)
-	{
-		ft_putstr_fd(parsing_data->argv[0], 2);
-		ft_putstr_fd(": command not found\n", 2);
-		exit(127);
 	}
-	if (access(path, X_OK) == -1)
-	{
-		perror(parsing_data->argv[0]);
-		exit(errno);
-	}
+	ft_check_path(path, parsing_data);
 	if (execve(path, parsing_data->argv, lst_envp) == -1)
 	{
 		perror(NULL);
+		g_exit_state = errno;
 		exit(errno);
 	}
 }
 
 // 대소문자 구분 X : ft_echo, ft_pwd, ft_env
-int	ft_check_built_in(t_data *parsing_data)
+int ft_check_built_in(t_data *parsing_data)
 {
-	char	*str;
-	int		is_built_in;
+	char *str;
+	int is_built_in;
 
 	if (!parsing_data->argv)
 		return (0);
@@ -66,36 +61,37 @@ int	ft_check_built_in(t_data *parsing_data)
 }
 
 // 대소문자 구분 X : ft_echo, ft_pwd, ft_env
-void	ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
+void ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 {
-	char	*str;
+	char *str;
 
 	if (!parsing_data->argv)
-		return ;
+		return;
 	str = ft_strdup(parsing_data->argv[0]);
 	ft_tolower_env(str);
 	if (!ft_strcmp(parsing_data->argv[0], "export"))
-		ft_export(parsing_data, custom_env);
+		g_exit_state = ft_export(parsing_data, custom_env);
 	else if (!ft_strcmp(str, "env"))
-		ft_env(custom_env);
+		g_exit_state = ft_env(custom_env);
 	else if (!ft_strcmp(str, "echo"))
-		ft_echo(parsing_data);
+		g_exit_state = ft_echo(parsing_data);
 	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
-		ft_cd(parsing_data, custom_env);
+		g_exit_state = ft_cd(parsing_data, custom_env);
 	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
 		ft_exit(parsing_data);
 	else if (!ft_strcmp(str, "pwd"))
-		ft_pwd();
+		g_exit_state = ft_pwd();
 	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
-		ft_unset(parsing_data, custom_env);
+		g_exit_state = ft_unset(parsing_data, custom_env);
+
 	free(str);
 }
 
-void	ft_excute(t_data *parsing_data, int size, t_env *envp)
+void ft_excute(t_data *parsing_data, int size, t_env *envp)
 {
-	pid_t		pid;
-	int			filedes[2];
-	t_exec_vars	e_vars;
+	pid_t pid;
+	int filedes[2];
+	t_exec_vars e_vars;
 
 	e_vars.prev_fd = -1;
 	e_vars.t_size = size;

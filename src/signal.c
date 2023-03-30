@@ -22,13 +22,3 @@ void	sig_handler_excute(int signum)
       rl_replace_line("", 1);
     }
 }
-
-// void	sig_handler_quit(int signum)
-// {
-//     if (signum == SIGQUIT)
-//     {
-//       g_exit_state = 131;
-//       ft_putstr_fd("Quit: 3\n", STDOUT_FILENO);
-//       exit(131);
-//     }
-// }
