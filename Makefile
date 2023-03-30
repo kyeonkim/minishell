@@ -16,7 +16,7 @@ $(LIBFT) :
 	make -C $(LIBFT_DIR) bonus
 
 %.o : %.c
-	$(CC) $(CFLAGS) -c $< -o $@ -I /opt/homebrew/opt/readline/include -I /Users/daewoole/.brew/Cellar/readline/8.2.1/include -I ./include
+	$(CC) $(CFLAGS) -c $< -o $@ -I /opt/homebrew/opt/readline/include -I /Users/daewoole/.brew/Cellar/readline/8.2.1/include -I ~/.brew/opt/readline/include -I ./include
 
 all: $(NAME)
 
