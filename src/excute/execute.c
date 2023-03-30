@@ -15,6 +15,7 @@ void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
 	char	**lst_envp;
 
 	signal(SIGQUIT, SIG_DFL);
+	ft_reset_termios();
 	lst_envp = ft_list_to_arr(envp);
 	if (!parsing_data->argv)
 	{
@@ -100,21 +101,25 @@ void	ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 
 void	ft_excute(t_data *parsing_data, int size, t_env *envp)
 {
-	pid_t	pid;
-	int		filedes[2];
-	int		prev_pipe_fd;
+	pid_t		pid;
+	int			filedes[2];
+	t_exec_vars	e_vars;
 
-	prev_pipe_fd = -1;
-	while (size--)
+	e_vars.prev_fd = -1;
+	e_vars.t_size = size;
+	while (size-- && e_vars.t_size)
 	{
 		if (size)
 			ft_pipe(filedes);
 		pid = fork();
 		if (!pid && !size)
-			ft_sub_process_end(parsing_data, prev_pipe_fd, envp);
+			ft_sub_process_end(parsing_data, e_vars.prev_fd, envp);
 		else if (!pid)
-			ft_sub_process(parsing_data, filedes, prev_pipe_fd, envp);
+			ft_sub_process(parsing_data, filedes, e_vars.prev_fd, envp);
 		else
-			ft_main_process(&parsing_data, filedes, &prev_pipe_fd, size);
+			e_vars.t_size = ft_main_process(&parsing_data, filedes, size, &e_vars);
 	}
+	e_vars.t_size++;
+	while (--e_vars.t_size)
+		ft_wait();
 }

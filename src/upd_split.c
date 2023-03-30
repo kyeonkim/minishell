@@ -92,14 +92,7 @@ void	excute_ft_split(char **result, char const *s, char c, int i)
 			i++;
 		else
 		{
-			// j = i;
 			j = ft_count_str_in_quote(s, c, flag, i);
-			// while (s[j] && (flag[0] || flag[1] || not_charset(s[j], c)))
-			// {
-			// 	if (s[j] == '\'' || s[j] == '\"')
-			// 		quote_flag(s[j], flag);
-			// 	j++;
-			// }
 			result[word] = (char *)malloc(sizeof(char) * (j + 1));
 			if (!result[word])
 			{

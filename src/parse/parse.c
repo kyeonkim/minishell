@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 16:21:01 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 01:10:55 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,8 @@ t_data *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 	{
 		if (p->type)
 		{
+			if (p->type == HEREDOC)
+				new_parsing_node->is_heredoc = 1;
 			new_rd_node = t_rd_lstnew(p);
 			t_rd_lstadd_back(&new_parsing_node->rd, new_rd_node);
 			p = p->next->next;

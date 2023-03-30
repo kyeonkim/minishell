@@ -10,15 +10,13 @@ OBJS = $(SRCS:.c=.o)
 
 $(NAME) : $(LIBFT) $(OBJS)
 	cp $(LIBFT) ./$(NAME)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(LIBFT) -lreadline -L /Users/daewoole/.brew/Cellar/readline/8.2.1/lib 
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJS) $(LIBFT) -lreadline -L /Users/daewoole/.brew/Cellar/readline/8.2.1/lib -L ~/.brew/opt/readline/lib
 
 $(LIBFT) :
 	make -C $(LIBFT_DIR) bonus
 
 %.o : %.c
 	$(CC) $(CFLAGS) -c $< -o $@ -I /Users/daewoole/.brew/Cellar/readline/8.2.1/include -I ./include
-
-# /opt/homebrew/Cellar/readline/8.1.2/include
 
 all: $(NAME)
 
