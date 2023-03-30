@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 01:33:08 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 01:44:02 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,8 +82,7 @@ int main(int argc, char *argv[], char **env)
 		parsing_data = ft_check_syntax(parsing_data);
 		if (!parsing_data)
 			continue ;
-		if (parsing_data && parsing_data->argv) // ft_parsing_process 안으로 넣어야함 - kyeonkim
-			parsing_data = ft_path(parsing_data);
+
 		size = t_data_lstsize(parsing_data);
 		if (size == 1 && ft_check_built_in(parsing_data))
 			ft_excute_built_in(parsing_data, custom_env);
@@ -229,5 +228,7 @@ t_data *ft_parsing_process(char *line, t_env *envp)
 		}
 		p = p->next;
 	}
+	if (parsing_node && parsing_node->argv)
+		parsing_node = ft_path(parsing_node);
 	return (parsing_node);
 }
