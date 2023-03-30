@@ -52,7 +52,6 @@ void	ft_heredoc(t_rd *rd, int std_in_fd, int std_out_fd)
 	close(filedes[1]);
 }
 
-// error 처리 필요 --- kyeonkim
 void	ft_other_redirection(char *argument, int std_fd, int option)
 {
 	int	fd;

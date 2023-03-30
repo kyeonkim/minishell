@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 18:58:58 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 23:05:30 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@ t_data *ft_parse(t_data	*p_node, t_env *envp)
 
 	parse_node = ft_make_parse_node(p_node->content);
 	parse_node = ft_quota_env_convert(parse_node, envp);
-	if (!parse_node)
-		return (NULL);
 	if (ft_strchr(p_node->content, '<') || ft_strchr(p_node->content, '>'))
 		p_node = ft_process_redirection(p_node, parse_node);
 	p_node->argv = ft_make_argv(parse_node);
@@ -32,6 +30,8 @@ t_parse *ft_make_parse_node(char *str)
 	t_parse *parse_node;
 
 	parse_node = NULL;
+	if (!str)
+		return (NULL);
 	parse_node = ft_make_parse_arg(parse_node, str, 0, 0);
 	parse_node = ft_insert_parse_type(parse_node);
 	return (parse_node);

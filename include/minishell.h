@@ -128,7 +128,7 @@ t_data 			*ft_parse(t_data *p_node, t_env *envp);
 t_parse			*ft_make_parse_node(char *str);
 t_parse 		*ft_quota_env_convert(t_parse *parse_node, t_env *envp);
 t_data			*ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node);
-t_data			*ft_parsing_pipe(char *line, t_data *p_node);
+t_data			*ft_parsing_pipe(char *line, t_data *p_node, int start);
 
 // parse/make_parse_arg.c
 t_parse			*ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i);

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:17:43 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 15:18:08 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 20:20:21 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ t_parse *ft_insert_parse_type(t_parse *parse_node)
 	{
 		type = ft_get_parse_node_type(p->arg);
 		p->type = type;
-		if (!ft_validate_arg(p->arg))
+		if (!type && !ft_validate_arg(p->arg))
 		{
 			ft_defined_error("bash: syntax error near unexpected token ", ft_make_err_arg(p->arg));
 			g_exit_state = 258;
