@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 01:44:02 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 01:55:48 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -206,6 +206,27 @@ t_data	*ft_check_pipe(char *line, t_data *p_node)
 	return (p_node);
 }
 
+int		ft_check_quote(char *line)
+{
+	int		i;
+
+	i = 0;
+	while (line[i])
+	{
+		if (line[i] == '\'' || line[i] == '\"')
+		{
+			i = ft_loop_quote(line, i);
+			if (!line[i])
+			{
+				ft_putstr_fd("bash: syntax error near unexpected token\n", 2);
+				return (1);
+			}
+		}
+		i++;
+	}
+	return (0);
+}
+
 t_data *ft_parsing_process(char *line, t_env *envp)
 {
 	t_data	*parsing_node;
@@ -214,6 +235,8 @@ t_data *ft_parsing_process(char *line, t_env *envp)
 	if (!line)
 		return (NULL);
 	// 이 부분에서 quote 짝이 맞는지 체크해야함 - kyeonkim
+	if (ft_check_quote(line))
+		return (NULL);
 	parsing_node = NULL;
 	parsing_node = ft_parsing_pipe(line, parsing_node, 0);
 	parsing_node = ft_check_pipe(line, parsing_node);
