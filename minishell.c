@@ -46,6 +46,7 @@ int main(int argc, char *argv[], char **env)
 		if (!parsing_data)
 			continue ;
 		size = t_data_lstsize(parsing_data);
+		printf("size : %d\n", size);
 		if (size == 1 && ft_check_built_in(parsing_data))
 			ft_excute_built_in(parsing_data, custom_env);
 		else

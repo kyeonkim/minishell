@@ -179,13 +179,13 @@ void			ft_check_oldpwd(t_env *custom_env);
 char			*ft_find_home(t_env *custom_env);
 int				ft_set_home(t_data *parsing_data, t_env *custom_env);
 void			ft_search_key(char *origin_wd, t_env *custom_env);
-void			ft_cd(t_data *parsing_data, t_env *custom_env);
+int				ft_cd(t_data *parsing_data, t_env *custom_env);
 
 // builtin/ft_echo.c
-void			ft_echo(t_data *parsing_data);
+int			ft_echo(t_data *parsing_data);
 
 // builtin/ft_env.c
-void			ft_env(t_env *custom_env);
+int			ft_env(t_env *custom_env);
 
 // builtin/ft_exit.c
 int				ft_is_num(char *str);
@@ -208,13 +208,13 @@ void			ft_print_env(t_env *new_list);
 t_env			*ft_duplicate_list(t_env *custom_env);
 
 // builtin/ft_export.c
-void			ft_export(t_data *parsing_data, t_env *custom_env);
+int			ft_export(t_data *parsing_data, t_env *custom_env);
 
 // builtin/ft_pwd.c
-void			ft_pwd();
+int				ft_pwd();
 
 // builtin/ft_unset.c
-void			ft_unset(t_data *parsing_data, t_env *custom_env);
+int				ft_unset(t_data *parsing_data, t_env *custom_env);
 
 // upd_split
 int				not_charset(char c, char charset);

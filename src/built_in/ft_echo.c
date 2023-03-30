@@ -1,6 +1,6 @@
 #include "minishell.h"
 
-void	ft_echo(t_data *parsing_data)
+int	ft_echo(t_data *parsing_data)
 {
 	int	i;
 
@@ -19,4 +19,5 @@ void	ft_echo(t_data *parsing_data)
 		else if (!parsing_data->argv[i] && ft_strncmp(parsing_data->argv[1], "-n", 2))
 			printf("\n");
 	}
+	return (0);
 }

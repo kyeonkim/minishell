@@ -2,8 +2,9 @@
 
 void ft_check_oldpwd(t_env *custom_env)
 {
-	t_env *temp;
-	int flag;
+	t_env	*temp;
+	char	*temp_str;
+	int		flag;
 
 	temp = custom_env;
 	flag = 0;
@@ -12,13 +13,15 @@ void ft_check_oldpwd(t_env *custom_env)
 		if (!ft_strcmp(temp->key, "OLDPWD"))
 		{
 			flag = 1;
-			break;
+			break ;
 		}
 		temp = temp->next;
 	}
 	if (!flag)
 	{
-		temp = env_lstnew(ft_strjoin("OLDPWD", "="));
+		temp_str = ft_strjoin("OLDPWD", "=");
+		temp = env_lstnew(temp_str);
+		free(temp_str);
 		env_lstadd_back(&custom_env, temp);
 	}
 }
@@ -42,7 +45,7 @@ int ft_set_home(t_data *parsing_data, t_env *custom_env)
 	if (!ft_find_home(custom_env))
 	{
 		ft_putstr_fd("HOME not set\n", STDERR_FILENO);
-		g_exit_state = 1;
+		// g_exit_state = 1;
 		return (1);
 	}
 	else
@@ -79,7 +82,7 @@ void ft_search_key(char *origin_wd, t_env *custom_env)
 	}
 }
 
-void ft_cd(t_data *parsing_data, t_env *custom_env)
+int	ft_cd(t_data *parsing_data, t_env *custom_env)
 {
 	char *origin_wd;
 
@@ -88,7 +91,7 @@ void ft_cd(t_data *parsing_data, t_env *custom_env)
 	if ((parsing_data->argv[1] && !ft_strcmp(parsing_data->argv[1], "~")) || !parsing_data->argv[1])
 	{
 		if (ft_set_home(parsing_data, custom_env))
-			return ;
+			return (ft_set_home(parsing_data, custom_env));
 	}
 	if (!chdir(parsing_data->argv[1]))
 		ft_search_key(origin_wd, custom_env);
@@ -102,7 +105,8 @@ void ft_cd(t_data *parsing_data, t_env *custom_env)
 			ft_putstr_fd(parsing_data->argv[1], STDERR_FILENO);
 			ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
 		}
-		g_exit_state = 1;
+		// g_exit_state = 1;
+		return (1);
 	}
-	// free(parsing_data->argv[1]);
+	return (0);
 }

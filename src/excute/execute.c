@@ -5,6 +5,7 @@ void	ft_pipe(int *filedes)
 	if (pipe(filedes) == -1)
 	{
 		perror(NULL);
+		g_exit_state = errno;
 		exit(errno);
 	}
 }
@@ -16,21 +17,27 @@ void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
 	signal(SIGQUIT, SIG_DFL);
 	lst_envp = ft_list_to_arr(envp);
 	if (!parsing_data->argv)
+	{
+		g_exit_state = 0;
 		exit(0);
+	}
 	if (access(path, F_OK) == -1)
 	{
 		ft_putstr_fd(parsing_data->argv[0], 2);
 		ft_putstr_fd(": command not found\n", 2);
+		g_exit_state = 127;
 		exit(127);
 	}
 	if (access(path, X_OK) == -1)
 	{
 		perror(parsing_data->argv[0]);
+		g_exit_state = errno;
 		exit(errno);
 	}
 	if (execve(path, parsing_data->argv, lst_envp) == -1)
 	{
 		perror(NULL);
+		g_exit_state = errno;
 		exit(errno);
 	}
 }
@@ -74,19 +81,20 @@ void	ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 	str = ft_strdup(parsing_data->argv[0]);
 	ft_tolower_env(str);
 	if (!ft_strcmp(parsing_data->argv[0], "export"))
-		ft_export(parsing_data, custom_env);
+		g_exit_state = ft_export(parsing_data, custom_env);
 	else if (!ft_strcmp(str, "env"))
-		ft_env(custom_env);
+		g_exit_state = ft_env(custom_env);
 	else if (!ft_strcmp(str, "echo"))
-		ft_echo(parsing_data);
+		g_exit_state = ft_echo(parsing_data);
 	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
-		ft_cd(parsing_data, custom_env);
+		g_exit_state = ft_cd(parsing_data, custom_env);
 	else if (!ft_strcmp(parsing_data->argv[0], "exit"))
 		ft_exit(parsing_data);
 	else if (!ft_strcmp(str, "pwd"))
-		ft_pwd();
+		g_exit_state = ft_pwd();
 	else if (!ft_strcmp(parsing_data->argv[0], "unset"))
-		ft_unset(parsing_data, custom_env);
+		g_exit_state = ft_unset(parsing_data, custom_env);
+	
 	free(str);
 }
 

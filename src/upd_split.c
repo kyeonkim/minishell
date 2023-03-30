@@ -22,7 +22,7 @@ int not_charset(char c, char charset)
 }
 
 void quote_flag(char quote, int *flag)
-{	
+{
 	if (!flag[SINGLE] && quote == '\"' && !flag[DOUBLE])
 		flag[DOUBLE] = 1;
 	else if (!flag[SINGLE] && quote == '\"' && flag[DOUBLE])
@@ -67,7 +67,18 @@ void ft_memfree(char **result, int word)
 	}
 }
 
-void excute_ft_split(char **result, char const *s, char c, int i)
+int	ft_count_str_in_quote(char const *s, char c, int flag[2], int j)
+{
+	while (s[j] && (flag[0] || flag[1] || not_charset(s[j], c)))
+	{
+		if (s[j] == '\'' || s[j] == '\"')
+			quote_flag(s[j], flag);
+		j++;
+	}
+	return (j);
+}
+
+void	excute_ft_split(char **result, char const *s, char c, int i)
 {
 	int j;
 	int word;
@@ -81,22 +92,22 @@ void excute_ft_split(char **result, char const *s, char c, int i)
 			i++;
 		else
 		{
-			j = i;
-			while (s[j] && (flag[0] || flag[1] || not_charset(s[j], c)))
-			{
-				if (s[j] == '\'' || s[j] == '\"')
-					quote_flag(s[j], flag);
-				j++;
-			}
+			// j = i;
+			j = ft_count_str_in_quote(s, c, flag, i);
+			// while (s[j] && (flag[0] || flag[1] || not_charset(s[j], c)))
+			// {
+			// 	if (s[j] == '\'' || s[j] == '\"')
+			// 		quote_flag(s[j], flag);
+			// 	j++;
+			// }
 			result[word] = (char *)malloc(sizeof(char) * (j + 1));
 			if (!result[word])
 			{
 				ft_memfree(result, --word);
 				return;
 			}
-			ft_strlcpy(result[word], s + i, j - i + 1);
+			ft_strlcpy(result[word++], s + i, j - i + 1);
 			i = j;
-			word++;
 		}
 	}
 }
