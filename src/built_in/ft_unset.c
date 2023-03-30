@@ -1,6 +1,6 @@
 #include "minishell.h"
 
-void ft_unset(t_data *parsing_data, t_env *custom_env)
+int ft_unset(t_data *parsing_data, t_env *custom_env)
 {
 	t_env	*temp;
 	t_env	*deleted_node;
@@ -23,4 +23,5 @@ void ft_unset(t_data *parsing_data, t_env *custom_env)
 		}
 		i++;
 	}
+	return (0);
 }

@@ -103,18 +103,21 @@ t_data			*ft_new_parsing_node(char *content);
 // list/t_rd_lst.c
 void			t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_rd			*t_rd_lstnew(t_parse *p);
+
 // list/t_parse_lst.c
 void			t_parse_lst_delone(t_parse *lst);
 void			t_parse_lstclear(t_parse **lst);
 int				t_parse_lstsize(t_parse *parse_node);
 void			t_parse_lstadd_back(t_parse **lst, t_parse *new);
 t_parse			*t_parse_lstnew(char *arg);
+
 // list/t_temp_lst.c
 void			quote_lstadd_back(t_temp **lst, t_temp *new);
 void			t_temp_lstdelone(t_temp *lst);
 void			t_temp_lst_clear(t_temp **lst);
 t_temp			*ft_quote_add_node(char *str, int is_quote);
 char			*ft_create_new_argv(t_temp *head);
+
 // list/t_env_lst.c
 int				t_env_lstsize(t_env *lst);
 void			t_env_lstclear(t_env **lst);
@@ -165,6 +168,7 @@ char			*ft_make_err_arg(char *arg);
 // execute/utils.c
 void			ft_tolower_env(char *str);
 char			**ft_list_to_arr(t_env *envp);
+void			ft_check_path(char *path, t_data *parsing_data);
 
 // execute/redirection.c
 char			*ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd);
@@ -190,13 +194,13 @@ void			ft_check_oldpwd(t_env *custom_env);
 char			*ft_find_home(t_env *custom_env);
 int				ft_set_home(t_data *parsing_data, t_env *custom_env);
 void			ft_search_key(char *origin_wd, t_env *custom_env);
-void			ft_cd(t_data *parsing_data, t_env *custom_env);
+int				ft_cd(t_data *parsing_data, t_env *custom_env);
 
 // builtin/ft_echo.c
-void			ft_echo(t_data *parsing_data);
+int			ft_echo(t_data *parsing_data);
 
 // builtin/ft_env.c
-void			ft_env(t_env *custom_env);
+int			ft_env(t_env *custom_env);
 
 // builtin/ft_exit.c
 int				ft_is_num(char *str);
@@ -219,23 +223,30 @@ void			ft_print_env(t_env *new_list);
 t_env			*ft_duplicate_list(t_env *custom_env);
 
 // builtin/ft_export.c
-void			ft_export(t_data *parsing_data, t_env *custom_env);
+int			ft_export(t_data *parsing_data, t_env *custom_env);
 
 // builtin/ft_pwd.c
-void			ft_pwd();
+int				ft_pwd();
 
 // builtin/ft_unset.c
-void			ft_unset(t_data *parsing_data, t_env *custom_env);
+int				ft_unset(t_data *parsing_data, t_env *custom_env);
 
-// upd_split
+// upd_split_utils.c
 int				not_charset(char c, char charset);
-char			**upd_split(char const *s, char c);
 void			quote_flag(char quote, int *flag);
+int				word_count(char const *s, char c);
+void			ft_memfree(char **result, int word);
+int				ft_count_str_in_quote(char const *s, char c, int flag[2], int j);
+
+// upd_split.c
+void			excute_ft_split(char **result, char const *s, char c, int i);
+char			**upd_split(char const *s, char c);
+
 
 // signal
 void			sig_handler(int signum);
-// void			sig_handler_quit(int signum);
 void			sig_handler_excute(int signum);
+// void			sig_handler_quit(int signum);
 
 // error
 void			ft_defined_error(char *error_message, char *arg);

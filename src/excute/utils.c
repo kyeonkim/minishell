@@ -28,3 +28,20 @@ void	ft_tolower_env(char *str)
 		str++;
 	}
 }
+
+void	ft_check_path(char *path, t_data *parsing_data)
+{
+	if (access(path, F_OK) == -1)
+	{
+		ft_putstr_fd(parsing_data->argv[0], 2);
+		ft_putstr_fd(": command not found\n", 2);
+		g_exit_state = 127;
+		exit(127);
+	}
+	else if (access(path, X_OK) == -1)
+	{
+		perror(parsing_data->argv[0]);
+		g_exit_state = errno;
+		exit(errno);
+	}
+}
