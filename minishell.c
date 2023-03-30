@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 00:58:24 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 15:55:28 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ int main(int argc, char *argv[], char **env)
 	char	*line;
 	t_data	*parsing_data;
 	int		size;
-	struct	termios termios_setting;
 	t_env	*custom_env;
 
 	custom_env = NULL;
@@ -36,10 +35,9 @@ int main(int argc, char *argv[], char **env)
 	while (1)
 	{
 		signal(SIGINT, sig_handler);
-		termios_setting = ft_set_termios();
+		ft_set_termios();
 		line = ft_get_line(custom_env);
 		parsing_data = ft_parsing_process(line, custom_env);
-		ft_reset_termios(&termios_setting); // needed to be modified in position later
 		free(line);
 		if (parsing_data && parsing_data->argv)
 			parsing_data = ft_path(parsing_data);
@@ -68,28 +66,24 @@ int t_data_lstsize(t_data *lst)
 	return (count);
 }
 
-void ft_wait(int size)
+void ft_wait(void)
 {
 	int status;
 
-	while (size--)
+	wait(&status);
+	if (WIFEXITED(status))
+		g_exit_state = WEXITSTATUS(status);
+	else
 	{
-		// wait(&status);
-		waitpid(-1, &status, 0);
-		if (WIFEXITED(status))
-			g_exit_state = WEXITSTATUS(status);
-		else
+		if (status == 3)
 		{
-			if (status == 3)
-			{
-				printf("Quit: %d\n", status);
-				g_exit_state = 131;
-			}
-			else if (status == 2)
-				g_exit_state = 130;
-			else
-				g_exit_state = status;
+			printf("Quit: %d\n", status);
+			g_exit_state = 131;
 		}
+		else if (status == 2)
+			g_exit_state = 130;
+		else
+			g_exit_state = status;
 	}
 }
 
