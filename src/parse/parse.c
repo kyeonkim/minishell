@@ -6,37 +6,25 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 01:10:55 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 18:58:58 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_data *ft_parse(char *str, t_env *envp)
+t_data *ft_parse(t_data	*p_node, t_env *envp)
 {
-	t_data *new_parsing_node;
 	t_parse *parse_node;
 
-	new_parsing_node = ft_new_parsing_node();
-	if (!new_parsing_node)
-		return (NULL);
-	parse_node = ft_make_parse_node(str);
+	parse_node = ft_make_parse_node(p_node->content);
 	parse_node = ft_quota_env_convert(parse_node, envp);
 	if (!parse_node)
-	{
-		free(new_parsing_node);
 		return (NULL);
-	}
-	if (ft_strchr(str, '<') || ft_strchr(str, '>'))
-		new_parsing_node = ft_process_redirection(new_parsing_node, parse_node);
-	if (!new_parsing_node)
-	{
-		free(new_parsing_node);
-		return (NULL);
-	}
-	new_parsing_node->argv = ft_make_argv(parse_node);
+	if (ft_strchr(p_node->content, '<') || ft_strchr(p_node->content, '>'))
+		p_node = ft_process_redirection(p_node, parse_node);
+	p_node->argv = ft_make_argv(parse_node);
 	t_parse_lstclear(&parse_node);
-	return (new_parsing_node);
+	return (p_node);
 }
 
 t_parse *ft_make_parse_node(char *str)

@@ -3,6 +3,7 @@
 int	ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars)
 {
 	signal(SIGINT, sig_handler_excute);
+	// 리펙토링 예정 - kyeonkim
 	if ((*p_data)->is_heredoc)
 	{
 		ft_wait();

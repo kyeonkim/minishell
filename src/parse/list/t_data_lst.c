@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:32:28 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 15:33:15 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 18:52:52 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,11 @@ void	t_data_lst_delone(t_data *lst)
 		return ;
 	if (lst)
 	{
+		if (lst->content)
+		{
+			free(lst->content);
+			lst->content = NULL;
+		}
 		if (lst->argv)
 			ft_double_free(lst->argv);
 		lst->next = NULL;
@@ -56,7 +61,7 @@ void	t_data_lst_delone(t_data *lst)
 	}
 }
 
-t_data *ft_new_parsing_node(void)
+t_data *ft_new_parsing_node(char *content)
 {
 	t_data *new_parsing_node;
 
@@ -64,5 +69,6 @@ t_data *ft_new_parsing_node(void)
 	if (!new_parsing_node)
 		return (NULL);
 	ft_bzero(new_parsing_node, sizeof(t_data));
+	new_parsing_node->content = content;
 	return (new_parsing_node);
 }

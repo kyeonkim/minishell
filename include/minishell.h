@@ -45,10 +45,11 @@ typedef struct s_rd
 typedef struct s_data
 {
 	char            *path;
+	char			*content;
 	char            **argv;
 	struct s_data   *next;
-	t_rd            *rd;
 	int				is_heredoc;
+	t_rd            *rd;
 } t_data;
 
 typedef struct s_env
@@ -98,7 +99,7 @@ void			ft_wait();
 void			t_data_lstadd_back(t_data **lst, t_data *new);
 void			t_data_lstclear(t_data **lst);
 void			t_data_lst_delone(t_data *lst);
-t_data			*ft_new_parsing_node(void);
+t_data			*ft_new_parsing_node(char *content);
 // list/t_rd_lst.c
 void			t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_rd			*t_rd_lstnew(t_parse *p);
@@ -120,17 +121,18 @@ void			t_env_lstclear(t_env **lst);
 void			t_env_lst_delone(t_env *lst);
 
 // parse/parse.c
-t_data			*ft_parse(char *str, t_env *envp);
+t_data 			*ft_parse(t_data *p_node, t_env *envp);
 t_parse			*ft_make_parse_node(char *str);
 t_parse 		*ft_quota_env_convert(t_parse *parse_node, t_env *envp);
 t_data			*ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node);
-char			**ft_make_argv(t_parse *parse_node);
+t_data			*ft_parsing_pipe(char *line, t_data *p_node);
 
 // parse/make_parse_arg.c
 t_parse			*ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i);
 int				ft_loop_quote(char *str, int i);
 int				ft_loop_redirection(char *str, int i);
 int				ft_loop_start(char *str, int i);
+char			**ft_make_argv(t_parse *parse_node);
 
 // parse/make_parse_type.c
 int				ft_get_parse_node_type(char *str);

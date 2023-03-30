@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 15:55:28 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/30 19:48:23 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,19 +38,20 @@ int main(int argc, char *argv[], char **env)
 		ft_set_termios();
 		line = ft_get_line(custom_env);
 		parsing_data = ft_parsing_process(line, custom_env);
-		free(line);
-		if (parsing_data && parsing_data->argv)
-			parsing_data = ft_path(parsing_data);
+		// parsing_data = ft_check_syntax(parsing_data);
 		if (!parsing_data)
 			continue ;
+		if (parsing_data && parsing_data->argv) // ft_parsing_process 안으로 넣어야함 - kyeonkim
+			parsing_data = ft_path(parsing_data);
 		size = t_data_lstsize(parsing_data);
 		if (size == 1 && ft_check_built_in(parsing_data))
 			ft_excute_built_in(parsing_data, custom_env);
 		else
 			ft_excute(parsing_data, size, custom_env);
 		t_data_lstclear(&parsing_data);
+		free(line);
 	}
-	return (0);
+	exit(0);
 }
 
 int t_data_lstsize(t_data *lst)
@@ -99,36 +100,64 @@ char *ft_get_line(t_env *envp)
 		t_env_lstclear(&envp);
 		ft_exit(NULL);
 	}
+	if (!(*line))
+	{
+		free(line);
+		return (NULL);
+	}
 	if (line)
 		add_history(line);
 	return (line);
 }
 
+t_data	*ft_parsing_pipe(char *line, t_data *p_node)
+{
+	t_data	*new_node;
+	int		start;
+	int		i;
+	
+	i = 0;
+	while (line[i])
+	{
+		while (line[i] && line[i] == ' ')
+			i++;
+		start = i;
+		while (line[i] && line [i] != '|')
+		{
+			if (line[i] == '\'' || line[i] == '\"')
+				i = ft_loop_quote(line, i);
+			i++;
+		}
+		new_node = ft_new_parsing_node(ft_substr(line, start, i - start));
+		if (!new_node)
+			return (NULL);
+		t_data_lstadd_back(&p_node, new_node);
+		if (line[i])
+			i++;
+	}
+	return (p_node);
+}
+
 t_data *ft_parsing_process(char *line, t_env *envp)
 {
-	t_data *parsing_node;
-	t_data *new_parsing_node;
-	char **strs;
-	int i;
+	t_data	*parsing_node;
+	t_data	*p;
 
-	if (!(*line))
+	if (!line)
 		return (NULL);
-	strs = upd_split(line, '|');
-	if (!strs)
-		return (NULL);
+	// 이 부분에서 quote 짝이 맞는지 체크해야함 - kyeonkim
 	parsing_node = NULL;
-	i = 0;
-	while (strs[i])
+	parsing_node = ft_parsing_pipe(line, parsing_node);
+	p = parsing_node;
+	while (p)
 	{
-		new_parsing_node = ft_parse(strs[i], envp);
-		if (!new_parsing_node)
+		p = ft_parse(p, envp);
+		if (!p)
 		{
-			ft_double_free(strs);
+			t_data_lstclear(&parsing_node);
 			return (NULL);
 		}
-		t_data_lstadd_back(&parsing_node, new_parsing_node);
-		i++;
+		p = p->next;
 	}
-	ft_double_free(strs);
 	return (parsing_node);
 }

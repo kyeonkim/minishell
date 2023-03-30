@@ -103,6 +103,7 @@ void	ft_excute(t_data *parsing_data, int size, t_env *envp)
 	{
 		if (size)
 			ft_pipe(filedes);
+		// 이 부분에서 heredoc 실행하여 데이터만 다른 파이프에 넣어둔다. - kyeonkim
 		pid = fork();
 		if (!pid && !size)
 			ft_sub_process_end(parsing_data, e_vars.prev_fd, envp);
