@@ -135,7 +135,7 @@ t_parse			*ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i);
 int				ft_loop_quote(char *str, int i);
 int				ft_loop_redirection(char *str, int i);
 int				ft_loop_start(char *str, int i);
-char			**ft_make_argv(t_parse *parse_node);
+char			**ft_make_argv(t_parse *parse_node, int lst_size);
 
 // parse/make_parse_type.c
 int				ft_get_parse_node_type(char *str);
@@ -256,7 +256,11 @@ void			ft_standard_error(char *argv);
 void			ft_set_termios(void);
 void			ft_reset_termios(void);
 
-
+// 정리 필요 - kyeonkim
+t_parse	*ft_is_redirect_arg(t_parse *p);
+int		ft_syntax_is_flag(t_rd *rd);
+t_data	*ft_check_syntax(t_data *p_data);
+t_data	*ft_check_pipe(char *line, t_data *p_node);
 
 
 // test_print

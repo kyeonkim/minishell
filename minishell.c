@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 23:03:57 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 01:33:08 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,22 @@ void	init(int argc, char **argv, char **env, t_env **custom_env)
 	signal(SIGQUIT, SIG_IGN);
 }
 
+int		ft_syntax_is_flag(t_rd *rd)
+{
+	t_rd	*p;
+
+	p = rd;
+	if (!p)
+		return (1);
+	while (p)
+	{
+		if (!p->argument)
+			return (1);
+		p = p->next;
+	}
+	return (0);
+}
+
 t_data	*ft_check_syntax(t_data *p_data)
 {
 	t_data	*p;
@@ -32,24 +48,16 @@ t_data	*ft_check_syntax(t_data *p_data)
 	p = p_data;
 	while (p)
 	{
-		while (p->rd)
+		flag = ft_syntax_is_flag(p->rd);
+		if (flag == 1 && p->next && !p->argv)
 		{
-			if (!p->rd->argument)
-				flag = 1;
-			p->rd = p->rd->next;
+			ft_putstr_fd("bash: syntax error near unexpected token '|'\n", 2);
+			return (NULL);
 		}
-		if (!p->next)
+		else if (flag == 1 && p->rd)
 		{
-			if (flag == 1 && p->argv)
-			{
-				ft_putstr_fd("syntax error near unexpected token '|'", 2);
-				return (NULL);
-			}
-			else if (flag == 1 && p->rd->type)
-			{
-				ft_putstr_fd("syntax error near unexpected token 'newline'", 2);
-				return (NULL);
-			}
+			ft_putstr_fd("bash: syntax error near unexpected token 'newline'\n", 2);
+			return (NULL);
 		}
 		p = p->next;
 	}
@@ -71,7 +79,7 @@ int main(int argc, char *argv[], char **env)
 		ft_set_termios();
 		line = ft_get_line(custom_env);
 		parsing_data = ft_parsing_process(line, custom_env);
-		// parsing_data = ft_check_syntax(parsing_data);
+		parsing_data = ft_check_syntax(parsing_data);
 		if (!parsing_data)
 			continue ;
 		if (parsing_data && parsing_data->argv) // ft_parsing_process 안으로 넣어야함 - kyeonkim
@@ -159,7 +167,7 @@ t_data	*ft_parsing_pipe(char *line, t_data *p_node, int start)
 				i = ft_loop_quote(line, i);
 			i++;
 		}
-		if (i - start)
+		if (i - start || line [i] == '|')
 		{
 			new_node = ft_new_parsing_node(ft_substr(line, start, i - start));
 			if (!new_node)

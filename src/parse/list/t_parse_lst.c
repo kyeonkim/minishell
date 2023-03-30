@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:34:20 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 15:35:05 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 00:49:49 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,12 @@ int t_parse_lstsize(t_parse *parse_node)
 	while (p)
 	{
 		if (p->type)
-			p = p->next->next;
+		{
+			if (p->next)
+				p = p->next->next;
+			else
+				p = p->next;
+		}
 		else
 		{
 			size++;

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:33:36 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 20:22:20 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 00:43:32 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ t_rd *t_rd_lstnew(t_parse *p)
 		return (NULL);
 	ft_bzero(new_rd_node, sizeof(t_rd));
 	new_rd_node->type = p->type;
-	if (p->next->arg)
+	if (p->next)
 		new_rd_node->argument = ft_strdup(p->next->arg);
 	return (new_rd_node);
 }

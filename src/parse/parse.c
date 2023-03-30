@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 23:05:30 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 01:12:50 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ t_data *ft_parse(t_data	*p_node, t_env *envp)
 	parse_node = ft_quota_env_convert(parse_node, envp);
 	if (ft_strchr(p_node->content, '<') || ft_strchr(p_node->content, '>'))
 		p_node = ft_process_redirection(p_node, parse_node);
-	p_node->argv = ft_make_argv(parse_node);
+	p_node->argv = ft_make_argv(parse_node, t_parse_lstsize(parse_node));
 	t_parse_lstclear(&parse_node);
 	return (p_node);
 }
@@ -70,7 +70,10 @@ t_data *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 				new_parsing_node->is_heredoc = 1;
 			new_rd_node = t_rd_lstnew(p);
 			t_rd_lstadd_back(&new_parsing_node->rd, new_rd_node);
-			p = p->next->next;
+			if (p->next)
+				p = p->next->next;
+			else
+				p = p->next;
 		}
 		else
 			p = p->next;
@@ -78,15 +81,21 @@ t_data *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 	return (new_parsing_node);
 }
 
-char **ft_make_argv(t_parse *parse_node)
+t_parse	*ft_is_redirect_arg(t_parse *p)
+{
+	if (p->next)
+		return (p->next->next);
+	else
+		return (p->next);
+}
+
+char **ft_make_argv(t_parse *parse_node, int lst_size)
 {
 	t_parse *p;
 	char **new_argv;
-	int lst_size;
 
-	lst_size = t_parse_lstsize(parse_node);
 	if (!lst_size)
-		return (0);
+		return (NULL);
 	new_argv = (char **)malloc(sizeof(char *) * (lst_size + 1));
 	if (!new_argv)
 		return (NULL);
@@ -95,7 +104,7 @@ char **ft_make_argv(t_parse *parse_node)
 	while (p)
 	{
 		if (p->type)
-			p = p->next->next;
+			p = ft_is_redirect_arg(p);
 		else
 		{
 			new_argv[lst_size++] = ft_strdup(p->arg);
