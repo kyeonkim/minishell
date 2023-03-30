@@ -45,7 +45,6 @@ int ft_set_home(t_data *parsing_data, t_env *custom_env)
 	if (!ft_find_home(custom_env))
 	{
 		ft_putstr_fd("HOME not set\n", STDERR_FILENO);
-		// g_exit_state = 1;
 		return (1);
 	}
 	else
@@ -105,7 +104,6 @@ int	ft_cd(t_data *parsing_data, t_env *custom_env)
 			ft_putstr_fd(parsing_data->argv[1], STDERR_FILENO);
 			ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
 		}
-		// g_exit_state = 1;
 		return (1);
 	}
 	return (0);
