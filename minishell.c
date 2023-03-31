@@ -67,7 +67,10 @@ void ft_wait(void)
 			g_exit_state = 131;
 		}
 		else if (status == 2)
+		{
+			write(STDOUT_FILENO, "\n", 1);
 			g_exit_state = 130;
+		}
 		else
 			g_exit_state = status;
 	}

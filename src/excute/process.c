@@ -3,10 +3,8 @@
 int	ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars)
 {
 	if ((*p_data)->is_heredoc)
-	{
 		close(e_vars->filedes_here[0]);
-		close(e_vars->filedes_here[1]);
-	}
+	signal(SIGINT, sig_handler_excute);
 	if (e_vars->prev_fd != -1)
 		close(e_vars->prev_fd);
 	if (size)

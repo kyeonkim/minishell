@@ -12,7 +12,6 @@ void	sig_handler(int signum)
 	}
 }
 
-
 void	sig_handler_excute(int signum)
 {
     if (signum == SIGINT)

@@ -29,26 +29,73 @@ char	*ft_heredoc_get_line(char *limit)
 	return (buf);
 }
 
-void	ft_heredoc_parents(t_rd *rd, int *filedes)
+void ft_fork_heredoc(char *limit, int *filedes)
 {
-	char	*buf;
-	char	*limit;
+	char *buf;
 
 	buf = NULL;
-	limit = ft_strjoin(rd->argument, "\n");
-	free(rd->argument);
-	// signal(SIGINT, SIG_DFL);
+	signal(SIGINT, SIG_DFL);
 	buf = ft_heredoc_get_line(limit);
-	pipe(filedes);
 	ft_putstr_fd(buf, filedes[1]);
+	close(filedes[0]);
+	close(filedes[1]);
 	if (buf)
 	{
 		free(buf);
 		buf = NULL;
 	}
+	exit(EXIT_SUCCESS);
 }
 
-void	ft_heredoc_child(int *filedes)
+void ft_waitpid_heredoc(pid_t pid)
+{
+	int status;
+	waitpid(pid, &status, 0);
+	if (WIFEXITED(status))
+		g_exit_state = WEXITSTATUS(status);
+	else
+	{
+		if (status == 3)
+		{
+			printf("Quit: %d\n", status);
+			g_exit_state = 131;
+		}
+		else if (status == 2)
+		{
+			write(STDOUT_FILENO, "\n", 1);
+			g_exit_state = 130;
+		}
+		else
+			g_exit_state = status;
+	}
+}
+
+void ft_heredoc_parents(t_rd *rd, int *filedes)
+{
+	char *limit;
+	pid_t pid;
+
+	while (rd)
+	{
+		if (rd->type == HEREDOC)
+		{
+			limit = ft_strjoin(rd->argument, "\n");
+			free(rd->argument);
+			pipe(filedes);
+			pid = fork();
+			if (!pid)
+				ft_fork_heredoc(limit, filedes);
+			else
+			{
+				ft_waitpid_heredoc(pid);
+				close(filedes[1]);
+			}
+		}
+		rd = rd->next;
+	}
+}
+
+void ft_heredoc_child(int *filedes)
 {
 	dup2(filedes[0], STDIN_FILENO);
 	close(filedes[0]);
@@ -81,12 +128,12 @@ void	ft_redirection(t_data *parsing_data, int *filedes)
 			ft_other_redirection(rd->argument, STDIN_FILENO, O_RDONLY);
 		else if (rd->type == OUT)
 			ft_other_redirection(rd->argument, STDOUT_FILENO, \
-				O_WRONLY | O_TRUNC | O_CREAT);
+								 O_WRONLY | O_TRUNC | O_CREAT);
 		else if (rd->type == HEREDOC)
 			ft_heredoc_child(filedes);
 		else if (rd->type == APPEND)
 			ft_other_redirection(rd->argument, STDOUT_FILENO, \
-				O_WRONLY | O_APPEND | O_CREAT);
+								 O_WRONLY | O_APPEND | O_CREAT);
 		rd = rd->next;
 	}
 }

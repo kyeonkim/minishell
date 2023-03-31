@@ -82,13 +82,6 @@ void ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 	free(str);
 }
 
-void sig_handler_child(int signum)
-{
-	if (signum == SIGINT)
-	{
-		write(1 ,"aaa\n", 4);
-	}
-}
 
 void ft_excute(t_data *parsing_data, int size, t_env *envp)
 {
