@@ -68,7 +68,7 @@ t_temp *ft_quote_add_node(char *str, int is_quote)
 
 	node = (t_temp *)malloc(sizeof(t_temp));
 	if (!node)
-		return (NULL);
+		ft_malloc_exit();
 	node->str = str;
 	node->is_quote = is_quote;
 	node->next = NULL;

@@ -98,7 +98,7 @@ char **ft_make_argv(t_parse *parse_node, int lst_size)
 		return (NULL);
 	new_argv = (char **)malloc(sizeof(char *) * (lst_size + 1));
 	if (!new_argv)
-		return (NULL);
+		ft_malloc_exit();
 	p = parse_node;
 	lst_size = 0;
 	while (p)

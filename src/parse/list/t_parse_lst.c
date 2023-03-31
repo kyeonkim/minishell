@@ -90,7 +90,7 @@ t_parse *t_parse_lstnew(char *arg)
 
 	new_parse_node = (t_parse *)malloc(sizeof(t_parse));
 	if (!new_parse_node)
-		return (NULL);
+		ft_malloc_exit();
 	ft_bzero(new_parse_node, sizeof(t_parse));
 	new_parse_node->arg = arg;
 	return (new_parse_node);

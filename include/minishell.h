@@ -71,6 +71,7 @@ typedef struct s_exec_vars
 {
 	int		prev_fd;
 	int		t_size;
+	int		filedes_here[2];
 } t_exec_vars;
 
 enum e_parse_type
@@ -171,15 +172,16 @@ char			**ft_list_to_arr(t_env *envp);
 void			ft_check_path(char *path, t_data *parsing_data);
 
 // execute/redirection.c
-char			*ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd);
-void			ft_heredoc(t_rd *rd, int std_in_fd, int std_out_fd);
-void			ft_other_redirection(char *argument, int std_fd, int option);
-void			ft_redirection(t_data *parsing_data, int std_in_fd, int std_out_fd);
+char	*ft_heredoc_get_line(char *limit);
+void	ft_heredoc_parents(t_rd *rd, int *filedes);
+void	ft_heredoc_child(int *filedes);
+void	ft_other_redirection(char *argument, int std_fd, int option);
+void	ft_redirection(t_data *parsing_data, int *filedes);
 
 // execute/process.c
-int				ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars);
-void			ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp);
-void			ft_sub_process(t_data *parsing_data, int *filedes, int prev_pipe_fd, t_env *envp);
+int		ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars);
+void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp, int *filedes_here);
+void	ft_sub_process(t_data *parsing_data, int *filedes, t_exec_vars *e_vars, t_env *envp);
 
 // execute/execute.c
 int				ft_check_built_in(t_data *parsing_data);
@@ -246,7 +248,6 @@ char			**upd_split(char const *s, char c);
 // signal
 void			sig_handler(int signum);
 void			sig_handler_excute(int signum);
-// void			sig_handler_quit(int signum);
 
 // error
 void			ft_defined_error(char *error_message, char *arg);

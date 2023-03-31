@@ -82,7 +82,6 @@ int main(int argc, char *argv[], char **env)
 		parsing_data = ft_check_syntax(parsing_data);
 		if (!parsing_data)
 			continue ;
-
 		size = t_data_lstsize(parsing_data);
 		if (size == 1 && ft_check_built_in(parsing_data))
 			ft_excute_built_in(parsing_data, custom_env);
