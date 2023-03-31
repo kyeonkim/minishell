@@ -11,6 +11,8 @@
 # include <signal.h>
 # include <fcntl.h>
 # include <termios.h>
+# include <sys/types.h>
+# include <sys/stat.h>
 # include "../src/libft/libft.h"
 # include "get_next_line.h"
 
@@ -178,7 +180,7 @@ int				ft_check_quote(char *line);
 // execute/utils.c
 void			ft_tolower_env(char *str);
 char			**ft_list_to_arr(t_env *envp);
-void			ft_check_path(char *path, t_data *parsing_data);
+void			ft_check_path(char *path, t_data *parsing_data, t_env *envp);
 
 // execute/redirection.c
 char	*ft_heredoc_get_line(char *limit);
@@ -269,6 +271,9 @@ void			ft_reset_termios(void);
 
 // free.c
 void			ft_double_free(char **argv);
+
+// no location
+int	ft_is_directory(char *path, t_data *parsing_data);
 
 // test_print
 void			test_print_cmd(t_data *parsing_data);

@@ -29,19 +29,40 @@ void	ft_tolower_env(char *str)
 	}
 }
 
-void	ft_check_path(char *path, t_data *parsing_data)
+int	ft_is_directory(char *path, t_data *parsing_data)
 {
-	if (access(path, F_OK) == -1)
+	struct stat	sb;
+
+	stat(path, &sb);
+	if ((sb.st_mode & S_IFMT) == S_IFDIR)
 	{
+		ft_putstr_fd("minishell: ", 2);
 		ft_putstr_fd(parsing_data->argv[0], 2);
-		ft_putstr_fd(": command not found\n", 2);
-		g_exit_state = 127;
+		ft_putstr_fd(": is a directory\n", 2);
+		exit(126);
+	}
+	return (1);
+}
+
+void	ft_check_path(char *path, t_data *parsing_data, t_env *envp)
+{
+	if (!ft_getenv("PATH", envp))
+	{
+		ft_putstr_fd("minishell: ", 2);
+		perror(parsing_data->argv[0]);
 		exit(127);
 	}
-	else if (access(path, X_OK) == -1)
+	if (access(path, F_OK) == -1)
 	{
+		ft_putstr_fd("minishell: ", 2);
+		ft_putstr_fd(parsing_data->argv[0], 2);
+		ft_putstr_fd(": command not found\n", 2);
+		exit(127);
+	}
+	if (access(path, X_OK) == -1)
+	{
+		ft_putstr_fd("minishell: ", 2);
 		perror(parsing_data->argv[0]);
-		g_exit_state = errno;
-		exit(errno);
+		exit(126);
 	}
 }

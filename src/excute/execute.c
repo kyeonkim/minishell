@@ -19,14 +19,18 @@ void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
 	lst_envp = ft_list_to_arr(envp);
 	if (!parsing_data->argv)
 		exit(EXIT_SUCCESS);
-	ft_check_path(path, parsing_data);
 	if (execve(path, parsing_data->argv, lst_envp) == -1)
 	{
-		perror(NULL);
-		exit(errno);
+		if (ft_is_directory(path, parsing_data))
+		{
+			if (errno != 13)
+				ft_check_path(path, parsing_data, envp);
+		}
+		ft_putstr_fd("minishell: ", 2);
+		perror(parsing_data->argv[0]);
+		exit(EXIT_FAILURE);
 	}
 }
-
 // 대소문자 구분 X : ft_echo, ft_pwd, ft_env
 int ft_check_built_in(t_data *parsing_data)
 {

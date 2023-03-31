@@ -110,8 +110,9 @@ void	ft_other_redirection(char *argument, int std_fd, int option)
 	fd = open(argument, option, 0644);
 	if (fd == -1)
 	{
+		ft_putstr_fd("minishell: ", 2);
 		perror(argument);
-		exit(errno);
+		exit(EXIT_FAILURE);
 	}
 	dup2(fd, std_fd);
 	close(fd);
