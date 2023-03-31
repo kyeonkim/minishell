@@ -92,7 +92,6 @@ typedef struct s_parse
 // minishell.c
 char			*ft_get_line(t_env *envp);
 t_data			*ft_parsing_process(char *line, t_env *envp);
-int				t_data_lstsize(t_data *lst);
 void			ft_wait();
 
 // list/t_data_lst.c
@@ -100,6 +99,8 @@ void			t_data_lstadd_back(t_data **lst, t_data *new);
 void			t_data_lstclear(t_data **lst);
 void			t_data_lst_delone(t_data *lst);
 t_data			*ft_new_parsing_node(char *content);
+int				t_data_lstsize(t_data *lst);
+
 // list/t_rd_lst.c
 void			t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_rd			*t_rd_lstnew(t_parse *p);
@@ -160,10 +161,15 @@ t_data			*ft_path(t_data *parsing_data);
 
 // parse/parse_utils.c
 int				ft_env_dollar_count(char *str);
-int				ft_check_env_dollar(t_temp *p, char *ft_env);
-void			ft_double_free(char **argv);
 int				ft_validate_arg(char *arg);
-char			*ft_make_err_arg(char *arg);
+t_parse			*ft_is_redirect_arg(t_parse *p);
+int				ft_syntax_is_flag(t_rd *rd);
+
+// parse/parse_check.c
+int				ft_check_env_dollar(t_temp *p, char *ft_env);
+t_data			*ft_check_syntax(t_data *p_data);
+t_data			*ft_check_pipe(char *line, t_data *p_node);
+int				ft_check_quote(char *line);
 
 // execute/utils.c
 void			ft_tolower_env(char *str);
@@ -252,16 +258,14 @@ void			sig_handler_excute(int signum);
 void			ft_defined_error(char *error_message, char *arg);
 void			ft_standard_error(char *argv);
 
+char			*ft_make_err_arg(char *arg);
+
 // setting_terminal.c
 void			ft_set_termios(void);
 void			ft_reset_termios(void);
 
-// 정리 필요 - kyeonkim
-t_parse	*ft_is_redirect_arg(t_parse *p);
-int		ft_syntax_is_flag(t_rd *rd);
-t_data	*ft_check_syntax(t_data *p_data);
-t_data	*ft_check_pipe(char *line, t_data *p_node);
-
+// free.c
+void			ft_double_free(char **argv);
 
 // test_print
 void    test_print_cmd(t_data *parsing_data);

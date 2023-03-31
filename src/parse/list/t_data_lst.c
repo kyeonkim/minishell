@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:32:28 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 18:52:52 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 14:52:02 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,17 @@ t_data *ft_new_parsing_node(char *content)
 	ft_bzero(new_parsing_node, sizeof(t_data));
 	new_parsing_node->content = content;
 	return (new_parsing_node);
+}
+
+int t_data_lstsize(t_data *lst)
+{
+	int count;
+
+	count = 0;
+	while (lst)
+	{
+		count++;
+		lst = lst->next;
+	}
+	return (count);
 }

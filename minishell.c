@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 01:55:48 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 15:18:57 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,47 +21,6 @@ void	init(int argc, char **argv, char **env, t_env **custom_env)
 	while (*env)
 		env_lstadd_back(custom_env, env_lstnew(*env++));
 	signal(SIGQUIT, SIG_IGN);
-}
-
-int		ft_syntax_is_flag(t_rd *rd)
-{
-	t_rd	*p;
-
-	p = rd;
-	if (!p)
-		return (1);
-	while (p)
-	{
-		if (!p->argument)
-			return (1);
-		p = p->next;
-	}
-	return (0);
-}
-
-t_data	*ft_check_syntax(t_data *p_data)
-{
-	t_data	*p;
-	int		flag;
-
-	flag = 0;
-	p = p_data;
-	while (p)
-	{
-		flag = ft_syntax_is_flag(p->rd);
-		if (flag == 1 && p->next && !p->argv)
-		{
-			ft_putstr_fd("bash: syntax error near unexpected token '|'\n", 2);
-			return (NULL);
-		}
-		else if (flag == 1 && p->rd)
-		{
-			ft_putstr_fd("bash: syntax error near unexpected token 'newline'\n", 2);
-			return (NULL);
-		}
-		p = p->next;
-	}
-	return (p_data);
 }
 
 int main(int argc, char *argv[], char **env)
@@ -92,19 +51,6 @@ int main(int argc, char *argv[], char **env)
 		free(line);
 	}
 	exit(0);
-}
-
-int t_data_lstsize(t_data *lst)
-{
-	int count;
-
-	count = 0;
-	while (lst)
-	{
-		count++;
-		lst = lst->next;
-	}
-	return (count);
 }
 
 void ft_wait(void)
@@ -150,83 +96,6 @@ char *ft_get_line(t_env *envp)
 	return (line);
 }
 
-t_data	*ft_parsing_pipe(char *line, t_data *p_node, int start)
-{
-	t_data	*new_node;
-	int		i;
-	
-	i = 0;
-	while (line[i])
-	{
-		i = ft_loop_start(line, i);
-		start = i;
-		while (line[i] && line [i] != '|')
-		{
-			if (line[i] == '\'' || line[i] == '\"')
-				i = ft_loop_quote(line, i);
-			i++;
-		}
-		if (i - start || line [i] == '|')
-		{
-			new_node = ft_new_parsing_node(ft_substr(line, start, i - start));
-			if (!new_node)
-				return (NULL);
-			t_data_lstadd_back(&p_node, new_node);
-		}
-		if (line[i])
-			i++;
-	}
-	return (p_node);
-}
-
-t_data	*ft_check_pipe(char *line, t_data *p_node)
-{
-	t_data	*new_node;
-	int		i;
-	
-	i = 0;
-	while (line[i])
-	{
-		if (line[i] == '|')
-		{
-			i++;
-			while (line[i] && line[i] == ' ')
-				i++;
-			if (!line[i])
-			{
-				new_node = ft_new_parsing_node(NULL);
-				if (!new_node)
-					return (NULL);
-				t_data_lstadd_back(&p_node, new_node);
-			}
-		}
-		if (line[i])
-			i++;
-	}
-	return (p_node);
-}
-
-int		ft_check_quote(char *line)
-{
-	int		i;
-
-	i = 0;
-	while (line[i])
-	{
-		if (line[i] == '\'' || line[i] == '\"')
-		{
-			i = ft_loop_quote(line, i);
-			if (!line[i])
-			{
-				ft_putstr_fd("bash: syntax error near unexpected token\n", 2);
-				return (1);
-			}
-		}
-		i++;
-	}
-	return (0);
-}
-
 t_data *ft_parsing_process(char *line, t_env *envp)
 {
 	t_data	*parsing_node;
@@ -234,7 +103,6 @@ t_data *ft_parsing_process(char *line, t_env *envp)
 
 	if (!line)
 		return (NULL);
-	// 이 부분에서 quote 짝이 맞는지 체크해야함 - kyeonkim
 	if (ft_check_quote(line))
 		return (NULL);
 	parsing_node = NULL;
