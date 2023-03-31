@@ -7,7 +7,7 @@ char	**ft_list_to_arr(t_env *envp)
 
 	temp_arr = (char **)malloc(sizeof(char *) * (t_env_lstsize(envp) + 1));
 	if (!temp_arr)
-		return (NULL);
+		ft_malloc_exit();
 	i = 0;
 	while (envp)
 	{

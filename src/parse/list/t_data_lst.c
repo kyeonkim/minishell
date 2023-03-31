@@ -67,7 +67,7 @@ t_data *ft_new_parsing_node(char *content)
 
 	new_parsing_node = (t_data *)malloc(sizeof(t_data));
 	if (!new_parsing_node)
-		return (NULL);
+		ft_malloc_exit();
 	ft_bzero(new_parsing_node, sizeof(t_data));
 	new_parsing_node->content = content;
 	return (new_parsing_node);

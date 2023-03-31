@@ -33,7 +33,7 @@ t_rd *t_rd_lstnew(t_parse *p)
 
 	new_rd_node = (t_rd *)malloc(sizeof(t_rd));
 	if (!new_rd_node)
-		return (NULL);
+		ft_malloc_exit();
 	ft_bzero(new_rd_node, sizeof(t_rd));
 	new_rd_node->type = p->type;
 	if (p->next)

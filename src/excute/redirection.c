@@ -1,6 +1,6 @@
 #include "minishell.h"
 
-char	*ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd)
+char	*ft_heredoc_get_line(char *limit)
 {
 	char	*line;
 	char	*buf;
@@ -10,8 +10,8 @@ char	*ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd)
 	buf = NULL;
 	while (1)
 	{
-		ft_putstr_fd("here_doc> ", std_out_fd);
-		line = get_next_line(std_in_fd);
+		ft_putstr_fd("here_doc> ", STDOUT_FILENO);
+		line = get_next_line(STDIN_FILENO);
 		if (!line || !ft_strcmp(line, (char *)limit))
 			break ;
 		if (!buf)
@@ -29,29 +29,80 @@ char	*ft_heredoc_get_line(char *limit, int std_in_fd, int std_out_fd)
 	return (buf);
 }
 
-void	ft_heredoc(t_rd *rd, int std_in_fd, int std_out_fd)
+void ft_fork_heredoc(char *limit, int *filedes)
 {
-	char	*buf;
-	int		filedes[2];
-	char	*limit;
+	char *buf;
 
 	buf = NULL;
-	limit = ft_strjoin(rd->argument, "\n");
-	free(rd->argument);
 	signal(SIGINT, SIG_DFL);
-	buf = ft_heredoc_get_line(limit, std_in_fd, std_out_fd);
-	pipe(filedes);
+	buf = ft_heredoc_get_line(limit);
 	ft_putstr_fd(buf, filedes[1]);
-	dup2(filedes[0], STDIN_FILENO);
+	close(filedes[0]);
+	close(filedes[1]);
 	if (buf)
 	{
 		free(buf);
 		buf = NULL;
 	}
+	exit(EXIT_SUCCESS);
+}
+
+void ft_waitpid_heredoc(pid_t pid)
+{
+	int status;
+	waitpid(pid, &status, 0);
+	if (WIFEXITED(status))
+		g_exit_state = WEXITSTATUS(status);
+	else
+	{
+		if (status == 3)
+		{
+			printf("Quit: %d\n", status);
+			g_exit_state = 131;
+		}
+		else if (status == 2)
+		{
+			write(STDOUT_FILENO, "\n", 1);
+			g_exit_state = 130;
+		}
+		else
+			g_exit_state = status;
+	}
+}
+
+void ft_heredoc_parents(t_rd *rd, int *filedes)
+{
+	char *limit;
+	pid_t pid;
+
+	while (rd)
+	{
+		if (rd->type == HEREDOC)
+		{
+			limit = ft_strjoin(rd->argument, "\n");
+			free(rd->argument);
+			pipe(filedes);
+			pid = fork();
+			if (!pid)
+				ft_fork_heredoc(limit, filedes);
+			else
+			{
+				ft_waitpid_heredoc(pid);
+				close(filedes[1]);
+			}
+		}
+		rd = rd->next;
+	}
+}
+
+void ft_heredoc_child(int *filedes)
+{
+	dup2(filedes[0], STDIN_FILENO);
 	close(filedes[0]);
 	close(filedes[1]);
 }
 
+// error 처리 필요 --- kyeonkim
 void	ft_other_redirection(char *argument, int std_fd, int option)
 {
 	int	fd;
@@ -66,7 +117,7 @@ void	ft_other_redirection(char *argument, int std_fd, int option)
 	close(fd);
 }
 
-void	ft_redirection(t_data *parsing_data, int std_in_fd, int std_out_fd)
+void	ft_redirection(t_data *parsing_data, int *filedes)
 {
 	t_rd	*rd;
 
@@ -77,12 +128,12 @@ void	ft_redirection(t_data *parsing_data, int std_in_fd, int std_out_fd)
 			ft_other_redirection(rd->argument, STDIN_FILENO, O_RDONLY);
 		else if (rd->type == OUT)
 			ft_other_redirection(rd->argument, STDOUT_FILENO, \
-				O_WRONLY | O_TRUNC | O_CREAT);
+								 O_WRONLY | O_TRUNC | O_CREAT);
 		else if (rd->type == HEREDOC)
-			ft_heredoc(rd, std_in_fd, std_out_fd);
+			ft_heredoc_child(filedes);
 		else if (rd->type == APPEND)
 			ft_other_redirection(rd->argument, STDOUT_FILENO, \
-				O_WRONLY | O_APPEND | O_CREAT);
+								 O_WRONLY | O_APPEND | O_CREAT);
 		rd = rd->next;
 	}
 }

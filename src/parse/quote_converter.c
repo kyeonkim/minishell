@@ -73,7 +73,7 @@ char *ft_trim_env(char const *s, unsigned int start, size_t len)
 	else
 		str = (char *)malloc(sizeof(char) * (ft_strlen((char *)s) - start + 1));
 	if (!str)
-		return (NULL);
+		ft_malloc_exit();
 	i = 0;
 	while (i < len && s[start])
 		str[i++] = s[start++];

@@ -66,7 +66,7 @@ t_env *env_lstnew(char *content)
 
 	new_node = (t_env *)malloc(sizeof(t_env));
 	if (!new_node)
-		return (NULL);
+		ft_malloc_exit();
 	temp = ft_strchr(content, '=');
 	new_node->content = ft_strdup(content);
 	new_node->key = ft_substr(content, 0, temp - content);

@@ -2,16 +2,9 @@
 
 int	ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars)
 {
-	signal(SIGINT, sig_handler_excute);
-	// 리펙토링 예정 - kyeonkim
 	if ((*p_data)->is_heredoc)
-	{
-		ft_wait();
-		if (g_exit_state == 130)
-			e_vars->t_size = 0;
-		else
-			e_vars->t_size--;
-	}
+		close(e_vars->filedes_here[0]);
+	signal(SIGINT, sig_handler_excute);
 	if (e_vars->prev_fd != -1)
 		close(e_vars->prev_fd);
 	if (size)
@@ -23,19 +16,14 @@ int	ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars
 	return (e_vars->t_size);
 }
 
-void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp)
+void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp, int *filedes_here)
 {
-	int	std_in_fd;
-	int	std_out_fd;
-
-	std_in_fd = dup(STDIN_FILENO);
-	std_out_fd = dup(STDOUT_FILENO);
 	if (prev_pipe_fd != -1)
 	{
 		dup2(prev_pipe_fd, STDIN_FILENO);
 		close(prev_pipe_fd);
 	}
-	ft_redirection(parsing_data, std_in_fd, std_out_fd);
+	ft_redirection(parsing_data, filedes_here);
 	if (ft_check_built_in(parsing_data))
 	{
 		ft_excute_built_in(parsing_data, envp);
@@ -45,20 +33,15 @@ void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp)
 		ft_execve(parsing_data->path, parsing_data, envp);
 }
 
-void	ft_sub_process(t_data *parsing_data, int *filedes, int prev_pipe_fd, t_env *envp)
+void	ft_sub_process(t_data *parsing_data, int *filedes, t_exec_vars *e_vars, t_env *envp)
 {
-	int	std_in_fd;
-	int	std_out_fd;
-
-	std_in_fd = dup(STDIN_FILENO);
-	std_out_fd = dup(STDOUT_FILENO);
-	if (prev_pipe_fd != -1)
+	if (e_vars->prev_fd != -1)
 	{
-		dup2(prev_pipe_fd, STDIN_FILENO);
-		close(prev_pipe_fd);
+		dup2(e_vars->prev_fd, STDIN_FILENO);
+		close(e_vars->prev_fd);
 	}
 	dup2(filedes[1], STDOUT_FILENO);
-	ft_redirection(parsing_data, std_in_fd, std_out_fd);
+	ft_redirection(parsing_data, e_vars->filedes_here);
 	close(filedes[0]);
 	close(filedes[1]);
 	if (ft_check_built_in(parsing_data))

@@ -29,10 +29,11 @@ void	excute_ft_split(char **result, char const *s, char c, int i)
 			j = ft_count_str_in_quote(s, c, flag, i);
 			result[word] = (char *)malloc(sizeof(char) * (j + 1));
 			if (!result[word])
-			{
-				ft_memfree(result, --word);
-				return;
-			}
+				ft_malloc_exit();
+			// {
+			// 	ft_memfree(result, --word);
+			// 	return;
+			// }
 			ft_strlcpy(result[word++], s + i, j - i + 1);
 			i = j;
 		}
@@ -47,7 +48,7 @@ char **upd_split(char const *s, char c)
 	word = word_count(s, c);
 	result = (char **)malloc(sizeof(char *) * (word + 1));
 	if (!result)
-		return (NULL);
+		ft_malloc_exit();
 	result[word] = NULL;
 	if (!word)
 		return (result);

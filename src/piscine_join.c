@@ -31,8 +31,8 @@ char	*upd_malloc(int size, char **strs)
 	if (size <= 0)
 		strs_len = 1;
 	str_cat = (char *)malloc(sizeof(char) * (strs_len + 1));
-	if (str_cat == 0)
-		return (0);
+	if (!str_cat)
+		ft_malloc_exit();
 	return (str_cat);
 }
 

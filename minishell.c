@@ -41,7 +41,6 @@ int main(int argc, char *argv[], char **env)
 		parsing_data = ft_check_syntax(parsing_data);
 		if (!parsing_data)
 			continue ;
-
 		size = t_data_lstsize(parsing_data);
 		if (size == 1 && ft_check_built_in(parsing_data))
 			ft_excute_built_in(parsing_data, custom_env);
@@ -68,7 +67,10 @@ void ft_wait(void)
 			g_exit_state = 131;
 		}
 		else if (status == 2)
+		{
+			write(STDOUT_FILENO, "\n", 1);
 			g_exit_state = 130;
+		}
 		else
 			g_exit_state = status;
 	}

@@ -29,6 +29,8 @@ t_temp *ft_find_env(t_temp *head, t_env *envp)
 			{
 				total_size = ft_total_size(p, envp);
 				str = (char *)malloc(sizeof(char) * (total_size + 1));
+				if (!str)
+					ft_malloc_exit();
 				p->str = ft_env_convert_process(p, str, NULL, envp);
 				count--;
 			}
