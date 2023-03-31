@@ -6,15 +6,15 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 14:43:49 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 16:31:20 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_data *ft_parse(t_data	*p_node, t_env *envp)
+t_data	*ft_parse(t_data	*p_node, t_env *envp)
 {
-	t_parse *parse_node;
+	t_parse	*parse_node;
 
 	parse_node = ft_make_parse_node(p_node->content);
 	parse_node = ft_quota_env_convert(parse_node, envp);
@@ -25,9 +25,9 @@ t_data *ft_parse(t_data	*p_node, t_env *envp)
 	return (p_node);
 }
 
-t_parse *ft_make_parse_node(char *str)
+t_parse	*ft_make_parse_node(char *str)
 {
-	t_parse *parse_node;
+	t_parse	*parse_node;
 
 	parse_node = NULL;
 	if (!str)
@@ -37,10 +37,10 @@ t_parse *ft_make_parse_node(char *str)
 	return (parse_node);
 }
 
-t_parse *ft_quota_env_convert(t_parse *parse_node, t_env *envp)
+t_parse	*ft_quota_env_convert(t_parse *parse_node, t_env *envp)
 {
-	t_parse *p;
-	t_temp *head;
+	t_parse	*p;
+	t_temp	*head;
 
 	head = NULL;
 	p = parse_node;
@@ -56,10 +56,10 @@ t_parse *ft_quota_env_convert(t_parse *parse_node, t_env *envp)
 	return (parse_node);
 }
 
-t_data *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
+t_data	*ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 {
-	t_parse *p;
-	t_rd *new_rd_node;
+	t_parse	*p;
+	t_rd	*new_rd_node;
 
 	p = parse_node;
 	while (p)
@@ -85,7 +85,7 @@ t_data	*ft_parsing_pipe(char *line, t_data *p_node, int start)
 {
 	t_data	*new_node;
 	int		i;
-	
+
 	i = 0;
 	while (line[i])
 	{

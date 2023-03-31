@@ -6,19 +6,34 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:21:37 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 19:43:29 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 15:52:07 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_data	*ft_path(t_data *parsing_data)
+char	*ft_getenv(char *key, t_env *envp)
+{
+	t_env	*p;
+	
+	p = envp;
+	while (p)
+	{
+		if (!ft_strcmp(key, p->key))
+			return (p->value);
+		p = p->next;
+	}
+	
+	return (NULL);
+}
+
+t_data	*ft_path(t_data *parsing_data, t_env *envp)
 {
 	char	*get_env_path;
 	char	**env_path;
 	t_data	*p;
 
-	get_env_path = getenv("PATH");
+	get_env_path = ft_getenv("PATH", envp);
 	env_path = upd_split(get_env_path, ':');
 	if (!env_path)
 	{

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 15:18:57 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 15:57:31 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	init(int argc, char **argv, char **env, t_env **custom_env)
 	signal(SIGQUIT, SIG_IGN);
 }
 
-int main(int argc, char *argv[], char **env)
+int	main(int argc, char *argv[], char **env)
 {
 	char	*line;
 	t_data	*parsing_data;
@@ -52,9 +52,9 @@ int main(int argc, char *argv[], char **env)
 	exit(0);
 }
 
-void ft_wait(void)
+void	ft_wait(void)
 {
-	int status;
+	int	status;
 
 	wait(&status);
 	if (WIFEXITED(status))
@@ -76,9 +76,9 @@ void ft_wait(void)
 	}
 }
 
-char *ft_get_line(t_env *envp)
+char	*ft_get_line(t_env *envp)
 {
-	char *line;
+	char	*line;
 
 	line = readline("minishell> ");
 	if (!line)
@@ -98,7 +98,7 @@ char *ft_get_line(t_env *envp)
 	return (line);
 }
 
-t_data *ft_parsing_process(char *line, t_env *envp)
+t_data	*ft_parsing_process(char *line, t_env *envp)
 {
 	t_data	*parsing_node;
 	t_data	*p;
@@ -121,7 +121,6 @@ t_data *ft_parsing_process(char *line, t_env *envp)
 		}
 		p = p->next;
 	}
-	if (parsing_node && parsing_node->argv)
-		parsing_node = ft_path(parsing_node);
+	parsing_node = ft_path(parsing_node, envp);
 	return (parsing_node);
 }
