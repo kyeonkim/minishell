@@ -202,12 +202,17 @@ void			ft_excute(t_data *parsing_data, int size, t_env *envp);
 
 // builtin/ft_cd.c
 void			ft_check_oldpwd(t_env *custom_env);
-char			*ft_find_home(t_env *custom_env);
-int				ft_set_home(t_data *parsing_data, t_env *custom_env);
+char			*ft_add_str(char *content, char *value);
 void			ft_search_key(char *origin_wd, t_env *custom_env);
 int				ft_cd(t_data *parsing_data, t_env *custom_env);
 
+// builtin/ft_cd_home.c
+char			*ft_find_home(t_env *custom_env);
+void			ft_add_home(t_data *parsing_data, t_env *custom_env);
+int				ft_set_home(t_data *parsing_data, t_env *custom_env);
+
 // builtin/ft_echo.c
+int			ft_validate_option(char *argv);
 int			ft_echo(t_data *parsing_data);
 
 // builtin/ft_env.c
@@ -260,7 +265,6 @@ void			sig_handler_excute(int signum);
 // error
 void			ft_defined_error(char *error_message, char *arg);
 void			ft_standard_error(char *argv);
-
 char			*ft_make_err_arg(char *arg);
 
 // setting_terminal.c
