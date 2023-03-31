@@ -72,7 +72,7 @@ void ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 	if (!ft_strcmp(parsing_data->argv[0], "export"))
 		g_exit_state = ft_export(parsing_data, custom_env);
 	else if (!ft_strcmp(str, "env"))
-		g_exit_state = ft_env(custom_env);
+		g_exit_state = ft_env(custom_env, parsing_data->argv);
 	else if (!ft_strcmp(str, "echo"))
 		g_exit_state = ft_echo(parsing_data);
 	else if (!ft_strcmp(parsing_data->argv[0], "cd"))

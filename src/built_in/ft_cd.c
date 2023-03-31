@@ -80,10 +80,10 @@ int	ft_cd(t_data *parsing_data, t_env *custom_env)
 	else
 	{
 		if (!ft_strcmp(parsing_data->argv[1], "$HOME"))
-			ft_putstr_fd("bash: cd: HOME not set\n", STDERR_FILENO);
+			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
 		else
 		{
-			ft_putstr_fd("bash: cd: ", STDERR_FILENO);
+			ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
 			ft_putstr_fd(parsing_data->argv[1], STDERR_FILENO);
 			ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
 		}

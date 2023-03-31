@@ -12,7 +12,7 @@ int ft_export(t_data *parsing_data, t_env *custom_env)
 	{
 		if (ft_valid_data(parsing_data->argv[i]))
 		{
-			ft_putstr_fd("bash: export: ", STDERR_FILENO);
+			ft_putstr_fd("minishell: export: ", STDERR_FILENO);
 			ft_putstr_fd(parsing_data->argv[i], STDERR_FILENO);
 			ft_putstr_fd(": not a valid identifier\n", STDERR_FILENO);
 			return (1);

@@ -218,7 +218,7 @@ int			ft_validate_option(char *argv);
 int			ft_echo(t_data *parsing_data);
 
 // builtin/ft_env.c
-int			ft_env(t_env *custom_env);
+int				ft_env(t_env *custom_env, char **argv);
 
 // builtin/ft_exit.c
 int				ft_is_num(char *str);
