@@ -47,30 +47,28 @@ void ft_fork_heredoc(char *limit, int *filedes)
 	exit(EXIT_SUCCESS);
 }
 
-void ft_waitpid_heredoc(pid_t pid)
+int	ft_waitpid_heredoc(pid_t pid)
 {
-	int status;
+	int	status;
+
 	waitpid(pid, &status, 0);
 	if (WIFEXITED(status))
 		g_exit_state = WEXITSTATUS(status);
 	else
 	{
-		if (status == 3)
-		{
-			printf("Quit: %d\n", status);
-			g_exit_state = 131;
-		}
-		else if (status == 2)
+		if (status == 2)
 		{
 			write(STDOUT_FILENO, "\n", 1);
 			g_exit_state = 130;
+			return (1);
 		}
 		else
 			g_exit_state = status;
 	}
+	return (0);
 }
 
-void ft_heredoc_parents(t_rd *rd, int *filedes)
+int	ft_heredoc_parents(t_rd *rd, int *filedes)
 {
 	char *limit;
 	pid_t pid;
@@ -87,12 +85,14 @@ void ft_heredoc_parents(t_rd *rd, int *filedes)
 				ft_fork_heredoc(limit, filedes);
 			else
 			{
-				ft_waitpid_heredoc(pid);
+				if (ft_waitpid_heredoc(pid))
+					return (1);
 				close(filedes[1]);
 			}
 		}
 		rd = rd->next;
 	}
+	return (0);
 }
 
 void ft_heredoc_child(int *filedes)

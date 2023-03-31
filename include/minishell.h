@@ -180,7 +180,7 @@ void			ft_check_path(char *path, t_data *parsing_data);
 
 // execute/redirection.c
 char	*ft_heredoc_get_line(char *limit);
-void	ft_heredoc_parents(t_rd *rd, int *filedes);
+int		ft_heredoc_parents(t_rd *rd, int *filedes);
 void	ft_heredoc_child(int *filedes);
 void	ft_other_redirection(char *argument, int std_fd, int option);
 void	ft_redirection(t_data *parsing_data, int *filedes);

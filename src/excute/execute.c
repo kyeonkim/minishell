@@ -12,7 +12,7 @@ void ft_pipe(int *filedes)
 
 void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
 {
-	char **lst_envp;
+	char	**lst_envp;
 
 	ft_reset_termios();
 	signal(SIGQUIT, SIG_DFL);
@@ -82,8 +82,17 @@ void ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 	free(str);
 }
 
+void	close_fd_heredoc(t_exec_vars *e_vars, int *filedes, int size)
+{
+	if (size)
+	{
+		close(filedes[0]);
+		close(filedes[1]);
+	}
+	close(e_vars->filedes_here[0]);
+}
 
-void ft_excute(t_data *parsing_data, int size, t_env *envp)
+void	ft_excute(t_data *parsing_data, int size, t_env *envp)
 {
 	pid_t		pid;
 	int			filedes[2];
@@ -95,9 +104,8 @@ void ft_excute(t_data *parsing_data, int size, t_env *envp)
 	{
 		if (size)
 			ft_pipe(filedes);
-		// 이 부분에서 heredoc 실행하여 데이터만 다른 파이프에 넣어둔다. - kyeonkim
-		if (parsing_data->is_heredoc)
-			ft_heredoc_parents(parsing_data->rd, e_vars.filedes_here);
+		if (ft_heredoc_parents(parsing_data->rd, e_vars.filedes_here))
+			return (close_fd_heredoc(&e_vars, filedes, size));
 		pid = fork();
 		if (!pid && !size)
 			ft_sub_process_end(parsing_data, e_vars.prev_fd, envp, e_vars.filedes_here);
