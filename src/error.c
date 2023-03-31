@@ -26,3 +26,28 @@ void ft_standard_error(char *argv)
 {
 	perror(argv);
 }
+
+char *ft_make_err_arg(char *arg)
+{
+	int type;
+	int start;
+	size_t len;
+	int i;
+
+	len = 2;
+	i = 0;
+	if (arg[i] == '<')
+		type = IN;
+	else if (arg[i] == '>')
+		type = OUT;
+	else
+		return ("newline");
+	i++;
+	if ((arg[i] == '<' && type == IN) || (arg[i] == '>' && type == OUT))
+		start = 2;
+	else
+		start = 1;
+	if (type == IN)
+		len = 3;
+	return (ft_substr(arg, start, len));
+}

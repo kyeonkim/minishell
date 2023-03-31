@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 01:12:50 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 14:43:49 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,36 +81,31 @@ t_data *ft_process_redirection(t_data *new_parsing_node, t_parse *parse_node)
 	return (new_parsing_node);
 }
 
-t_parse	*ft_is_redirect_arg(t_parse *p)
+t_data	*ft_parsing_pipe(char *line, t_data *p_node, int start)
 {
-	if (p->next)
-		return (p->next->next);
-	else
-		return (p->next);
-}
-
-char **ft_make_argv(t_parse *parse_node, int lst_size)
-{
-	t_parse *p;
-	char **new_argv;
-
-	if (!lst_size)
-		return (NULL);
-	new_argv = (char **)malloc(sizeof(char *) * (lst_size + 1));
-	if (!new_argv)
-		ft_malloc_exit();
-	p = parse_node;
-	lst_size = 0;
-	while (p)
+	t_data	*new_node;
+	int		i;
+	
+	i = 0;
+	while (line[i])
 	{
-		if (p->type)
-			p = ft_is_redirect_arg(p);
-		else
+		i = ft_loop_start(line, i);
+		start = i;
+		while (line[i] && line [i] != '|')
 		{
-			new_argv[lst_size++] = ft_strdup(p->arg);
-			p = p->next;
+			if (line[i] == '\'' || line[i] == '\"')
+				i = ft_loop_quote(line, i);
+			i++;
 		}
+		if (i - start || line [i] == '|')
+		{
+			new_node = ft_new_parsing_node(ft_substr(line, start, i - start));
+			if (!new_node)
+				return (NULL);
+			t_data_lstadd_back(&p_node, new_node);
+		}
+		if (line[i])
+			i++;
 	}
-	new_argv[lst_size] = NULL;
-	return (new_argv);
+	return (p_node);
 }

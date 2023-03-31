@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:15:52 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/30 22:49:13 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 14:42:18 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,30 @@ int ft_loop_quote(char *str, int i)
 	while (str[i] && str[i] != quote_type)
 		i++;
 	return (i);
+}
+
+char **ft_make_argv(t_parse *parse_node, int lst_size)
+{
+	t_parse *p;
+	char **new_argv;
+
+	if (!lst_size)
+		return (NULL);
+	new_argv = (char **)malloc(sizeof(char *) * (lst_size + 1));
+	if (!new_argv)
+		return (NULL);
+	p = parse_node;
+	lst_size = 0;
+	while (p)
+	{
+		if (p->type)
+			p = ft_is_redirect_arg(p);
+		else
+		{
+			new_argv[lst_size++] = ft_strdup(p->arg);
+			p = p->next;
+		}
+	}
+	new_argv[lst_size] = NULL;
+	return (new_argv);
 }
