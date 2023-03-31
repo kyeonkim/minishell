@@ -274,6 +274,7 @@ void			ft_double_free(char **argv);
 
 // no location
 int	ft_is_directory(char *path, t_data *parsing_data);
+int	ft_is_space(char c);
 
 // test_print
 void			test_print_cmd(t_data *parsing_data);

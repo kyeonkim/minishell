@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   make_parse_arg.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:15:52 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 14:42:18 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 23:03:53 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ t_parse *ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
 
 	while (str[i])
 	{
-		while (str[i] && str[i] != ' ' && str[i] != '<' && str[i] != '>')
+		while (str[i] && str[i] != ' ' && str[i] != '\t' && \
+				 str[i] != '<' && str[i] != '>')
 		{
 			if (str[i] == '\'' || str[i] == '\"')
 				i = ft_loop_quote(str, i);
@@ -39,9 +40,17 @@ t_parse *ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
 	return (parse_node);
 }
 
+int	ft_is_space(char c)
+{
+	if (c == '\t' || c == ' ')
+		return (1);
+	else
+		return (0);
+}
+
 int ft_loop_start(char *str, int i)
 {
-	while (str[i] && str[i] == ' ')
+	while (str[i] && ft_is_space(str[i]))
 		i++;
 	return (i);
 }

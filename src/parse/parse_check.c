@@ -59,7 +59,7 @@ t_data	*ft_check_pipe(char *line, t_data *p_node)
 		if (line[i] == '|')
 		{
 			i++;
-			while (line[i] && line[i] == ' ')
+			while (line[i] && ft_is_space(line[i]))
 				i++;
 			if (!line[i])
 			{
