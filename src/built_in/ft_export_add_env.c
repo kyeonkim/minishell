@@ -45,14 +45,17 @@ void env_lstadd_back(t_env **lst, t_env *new)
 	}
 	else if (!new)
 		return;
-	while ((*lst)->next)
+	while (*lst)
 	{
 		if (!ft_strcmp((*lst)->key, new->key))
 		{
-			ft_change_value(lst, new);
+			if (ft_strchr(new->content, '='))
+				ft_change_value(lst, new);
 			*lst = temp;
-			return;
+			return ;
 		}
+		if (!(*lst)->next)
+			break ;
 		*lst = (*lst)->next;
 	}
 	(*lst)->next = new;

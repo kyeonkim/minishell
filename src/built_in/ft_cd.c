@@ -26,38 +26,6 @@ void ft_check_oldpwd(t_env *custom_env)
 	}
 }
 
-char	*ft_find_home(t_env *custom_env)
-{
-	t_env *temp;
-
-	temp = custom_env;
-	while (temp)
-	{
-		if (!ft_strcmp(temp->key, "HOME"))
-			return (temp->value);
-		temp = temp->next;
-	}
-	return (NULL);
-}
-
-int ft_set_home(t_data *parsing_data, t_env *custom_env)
-{
-	if (!ft_find_home(custom_env))
-	{
-		ft_putstr_fd("HOME not set\n", STDERR_FILENO);
-		return (1);
-	}
-	else
-	{
-		ft_double_free(parsing_data->argv);
-		parsing_data->argv = (char **)malloc(sizeof(char *) * 3);
-		parsing_data->argv[0] = ft_strdup("cd");
-		parsing_data->argv[1] = ft_strdup(ft_find_home(custom_env));
-		parsing_data->argv[2] = NULL;
-	}
-	return (0);
-}
-
 char	*ft_add_str(char *content, char *value)
 {
 	char	*temp_content;
@@ -102,7 +70,7 @@ int	ft_cd(t_data *parsing_data, t_env *custom_env)
 
 	ft_check_oldpwd(custom_env);
 	origin_wd = getcwd(NULL, 0);
-	if ((parsing_data->argv[1] && !ft_strcmp(parsing_data->argv[1], "~")) || !parsing_data->argv[1])
+	if ((parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "~", 1)) || !parsing_data->argv[1])
 	{
 		if (ft_set_home(parsing_data, custom_env))
 			return (ft_set_home(parsing_data, custom_env)); 

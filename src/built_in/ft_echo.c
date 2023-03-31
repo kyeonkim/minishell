@@ -4,11 +4,12 @@ int	ft_validate_option(char *argv)
 {
 	int	flag;
 
-	flag = 0;
+	flag = 1;
+	argv++;
 	while (*argv)
 	{
 		if (*argv != 'n')
-			flag = 1;
+			flag = 0;
 		argv++;
 	}
 	return (flag);
@@ -21,7 +22,8 @@ int	ft_echo(t_data *parsing_data)
 	i = 1;
 	while (parsing_data->argv[i])
 	{
-		if (parsing_data->argv[i] && !ft_strncmp(parsing_data->argv[i], "-n", 2) && ft_validate_option(parsing_data->argv[i]))
+		if (parsing_data->argv[i] && !ft_strncmp(parsing_data->argv[i], "-n", 2) \
+		&& ft_validate_option(parsing_data->argv[i]))
 			i++;
 		else
 			break ;
