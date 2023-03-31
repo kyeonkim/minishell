@@ -105,6 +105,8 @@ int				t_data_lstsize(t_data *lst);
 // list/t_rd_lst.c
 void			t_rd_lstadd_back(t_rd **lst, t_rd *new);
 t_rd			*t_rd_lstnew(t_parse *p);
+void			t_rd_lst_delone(t_rd *lst);
+void			t_rd_lstclear(t_rd **lst);
 
 // list/t_parse_lst.c
 void			t_parse_lst_delone(t_parse *lst);

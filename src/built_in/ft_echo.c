@@ -1,12 +1,31 @@
 #include "minishell.h"
 
+int	ft_validate_option(char *argv)
+{
+	int	flag;
+
+	flag = 0;
+	while (*argv)
+	{
+		if (*argv != 'n')
+			flag = 1;
+		argv++;
+	}
+	return (flag);
+}
+
 int	ft_echo(t_data *parsing_data)
 {
 	int	i;
 
 	i = 1;
-	if (parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "-n", 2))
-		i = 2;
+	while (parsing_data->argv[i])
+	{
+		if (parsing_data->argv[i] && !ft_strncmp(parsing_data->argv[i], "-n", 2) && ft_validate_option(parsing_data->argv[i]))
+			i++;
+		else
+			break ;
+	}
 	while (parsing_data->argv[i])
 	{
 		if (!ft_strcmp(parsing_data->argv[i], "$?"))

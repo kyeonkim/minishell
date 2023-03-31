@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   t_data_lst.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:32:28 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 14:52:02 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 19:50:00 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	t_data_lstclear(t_data **lst)
 		return ;
 	while (*lst)
 	{
+		t_rd_lstclear(&(*lst)->rd);
 		temp = (*lst)->next;
 		t_data_lst_delone(*lst);
 		*lst = temp;
@@ -49,12 +50,11 @@ void	t_data_lst_delone(t_data *lst)
 	if (lst)
 	{
 		if (lst->content)
-		{
 			free(lst->content);
-			lst->content = NULL;
-		}
 		if (lst->argv)
 			ft_double_free(lst->argv);
+		if (lst->path)
+			free(lst->path);
 		lst->next = NULL;
 		free(lst);
 		lst = NULL;

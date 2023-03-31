@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   make_path.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:21:37 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 15:52:07 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 18:14:45 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,9 @@ char	*ft_find_path(char **env_path, char *cmd)
 		if (!access(path, F_OK))
 			return (path);
 		free(path);
-		path = cmd;
+		path = NULL;
 		i++;
 	}
+	path = ft_strdup(cmd);
 	return (path);
 }

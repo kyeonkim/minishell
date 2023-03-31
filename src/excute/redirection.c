@@ -29,11 +29,13 @@ char	*ft_heredoc_get_line(char *limit)
 	return (buf);
 }
 
-void ft_fork_heredoc(char *limit, int *filedes)
+void ft_fork_heredoc(t_rd *rd, int *filedes)
 {
+	char *limit;
 	char *buf;
 
 	buf = NULL;
+	limit = ft_strjoin(rd->argument, "\n");
 	signal(SIGINT, SIG_DFL);
 	buf = ft_heredoc_get_line(limit);
 	ft_putstr_fd(buf, filedes[1]);
@@ -44,6 +46,7 @@ void ft_fork_heredoc(char *limit, int *filedes)
 		free(buf);
 		buf = NULL;
 	}
+	free(limit);
 	exit(EXIT_SUCCESS);
 }
 
@@ -70,19 +73,16 @@ int	ft_waitpid_heredoc(pid_t pid)
 
 int	ft_heredoc_parents(t_rd *rd, int *filedes)
 {
-	char *limit;
 	pid_t pid;
 
 	while (rd)
 	{
 		if (rd->type == HEREDOC)
 		{
-			limit = ft_strjoin(rd->argument, "\n");
-			free(rd->argument);
 			pipe(filedes);
 			pid = fork();
 			if (!pid)
-				ft_fork_heredoc(limit, filedes);
+				ft_fork_heredoc(rd, filedes);
 			else
 			{
 				if (ft_waitpid_heredoc(pid))

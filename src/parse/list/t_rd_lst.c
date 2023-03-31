@@ -3,14 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   t_rd_lst.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:33:36 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 00:43:32 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 18:30:28 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+void	t_rd_lst_delone(t_rd *lst)
+{
+	if (!lst)
+		return ;
+	if (lst)
+	{
+		if (lst->argument)
+			free(lst->argument);
+		lst->next = NULL;
+		free(lst);
+		lst = NULL;
+	}
+}
+
+void	t_rd_lstclear(t_rd **lst)
+{
+	t_rd	*temp;
+
+	if (!(*lst))
+		return ;
+	while (*lst)
+	{
+		temp = (*lst)->next;
+		t_rd_lst_delone(*lst);
+		*lst = temp;
+	}
+	*lst = NULL;
+}
 
 void t_rd_lstadd_back(t_rd **lst, t_rd *new)
 {

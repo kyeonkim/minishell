@@ -64,7 +64,7 @@ void	ft_print_env(t_env *new_list)
 			printf("\n");
 		temp = new_list;
 		new_list = new_list->next;
-		free(temp);
+        ft_free_env(temp);
 	}
 }
 
