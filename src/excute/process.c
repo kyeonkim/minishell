@@ -1,9 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   process.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/03/31 16:56:52 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/03/31 17:04:25 by kyeonkim         ###   ########seoul.kr  */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
 int	ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars)
 {
 	signal(SIGINT, sig_handler_excute);
-	// 리펙토링 예정 - kyeonkim
 	if ((*p_data)->is_heredoc)
 	{
 		ft_wait();

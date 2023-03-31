@@ -249,7 +249,6 @@ int				ft_count_str_in_quote(char const *s, char c, int flag[2], int j);
 void			excute_ft_split(char **result, char const *s, char c, int i);
 char			**upd_split(char const *s, char c);
 
-
 // signal
 void			sig_handler(int signum);
 void			sig_handler_excute(int signum);
@@ -269,11 +268,11 @@ void			ft_reset_termios(void);
 void			ft_double_free(char **argv);
 
 // test_print
-void    test_print_cmd(t_data *parsing_data);
-void    test_print_redirection(t_data *parsing_data);
-void    test_print_loop_str(char **str);
-void    test_print_t_temp(t_temp *head);
-void    test_print_parse_node(t_parse *parse_node);
+void			test_print_cmd(t_data *parsing_data);
+void			test_print_redirection(t_data *parsing_data);
+void			test_print_loop_str(char **str);
+void			test_print_t_temp(t_temp *head);
+void			test_print_parse_node(t_parse *parse_node);
 
 #endif
 

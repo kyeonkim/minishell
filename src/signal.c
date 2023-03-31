@@ -1,24 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   signal.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/03/31 15:59:19 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/03/31 16:01:04 by kyeonkim         ###   ########seoul.kr  */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
 void	sig_handler(int signum)
 {
-    if (signum == SIGINT)
-    {
-      g_exit_state = 1;
-		  write(STDOUT_FILENO, "\n", 1);
-      rl_on_new_line();
-      rl_replace_line("", 1);
-      rl_redisplay();
-    }
+	if (signum == SIGINT)
+	{
+		g_exit_state = 1;
+		write(STDOUT_FILENO, "\n", 1);
+		rl_on_new_line();
+		rl_replace_line("", 1);
+		rl_redisplay();
+	}
 }
 
 void	sig_handler_excute(int signum)
 {
-    if (signum == SIGINT)
-    {
-      g_exit_state = 1;
-      write(STDOUT_FILENO, "\n", 1);
-      rl_on_new_line();
-      rl_replace_line("", 1);
-    }
+	if (signum == SIGINT)
+	{
+		g_exit_state = 1;
+		write(STDOUT_FILENO, "\n", 1);
+		rl_on_new_line();
+		rl_replace_line("", 1);
+	}
 }

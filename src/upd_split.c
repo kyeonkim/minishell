@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   upd_split.c                                         :+:      :+:    :+:   */
+/*   upd_split.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/22 21:25:02 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/14 19:30:06 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/03/31 15:58:28 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	excute_ft_split(char **result, char const *s, char c, int i)
 {
-	int j;
-	int word;
-	int flag[2];
+	int		j;
+	int		word;
+	int		flag[2];
 
 	word = 0;
 	ft_bzero(flag, sizeof(int) * 2);
@@ -31,7 +31,7 @@ void	excute_ft_split(char **result, char const *s, char c, int i)
 			if (!result[word])
 			{
 				ft_memfree(result, --word);
-				return;
+				return ;
 			}
 			ft_strlcpy(result[word++], s + i, j - i + 1);
 			i = j;
@@ -39,10 +39,10 @@ void	excute_ft_split(char **result, char const *s, char c, int i)
 	}
 }
 
-char **upd_split(char const *s, char c)
+char	**upd_split(char const *s, char c)
 {
-	char **result;
-	int word;
+	char	**result;
+	int		word;
 
 	word = word_count(s, c);
 	result = (char **)malloc(sizeof(char *) * (word + 1));

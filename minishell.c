@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 15:52:13 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 15:57:31 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	init(int argc, char **argv, char **env, t_env **custom_env)
 	signal(SIGQUIT, SIG_IGN);
 }
 
-int main(int argc, char *argv[], char **env)
+int	main(int argc, char *argv[], char **env)
 {
 	char	*line;
 	t_data	*parsing_data;
@@ -41,7 +41,6 @@ int main(int argc, char *argv[], char **env)
 		parsing_data = ft_check_syntax(parsing_data);
 		if (!parsing_data)
 			continue ;
-
 		size = t_data_lstsize(parsing_data);
 		if (size == 1 && ft_check_built_in(parsing_data))
 			ft_excute_built_in(parsing_data, custom_env);
@@ -53,9 +52,9 @@ int main(int argc, char *argv[], char **env)
 	exit(0);
 }
 
-void ft_wait(void)
+void	ft_wait(void)
 {
-	int status;
+	int	status;
 
 	wait(&status);
 	if (WIFEXITED(status))
@@ -74,9 +73,9 @@ void ft_wait(void)
 	}
 }
 
-char *ft_get_line(t_env *envp)
+char	*ft_get_line(t_env *envp)
 {
-	char *line;
+	char	*line;
 
 	line = readline("minishell> ");
 	if (!line)
@@ -96,7 +95,7 @@ char *ft_get_line(t_env *envp)
 	return (line);
 }
 
-t_data *ft_parsing_process(char *line, t_env *envp)
+t_data	*ft_parsing_process(char *line, t_env *envp)
 {
 	t_data	*parsing_node;
 	t_data	*p;

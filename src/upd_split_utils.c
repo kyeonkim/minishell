@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   upd_split_utils.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/03/31 15:58:45 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/03/31 16:01:34 by kyeonkim         ###   ########seoul.kr  */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
-int not_charset(char c, char charset)
+int	not_charset(char c, char charset)
 {
 	if (c == charset)
 		return (0);
@@ -9,7 +21,7 @@ int not_charset(char c, char charset)
 	return (1);
 }
 
-void quote_flag(char quote, int *flag)
+void	quote_flag(char quote, int *flag)
 {
 	if (!flag[SINGLE] && quote == '\"' && !flag[DOUBLE])
 		flag[DOUBLE] = 1;
@@ -21,11 +33,11 @@ void quote_flag(char quote, int *flag)
 		flag[SINGLE] = 0;
 }
 
-int word_count(char const *s, char c)
+int	word_count(char const *s, char c)
 {
-	int i;
-	int wordcount;
-	int flag[2];
+	int	i;
+	int	wordcount;
+	int	flag[2];
 
 	if (!s)
 		return (0);
@@ -36,7 +48,8 @@ int word_count(char const *s, char c)
 	{
 		if (s[i] == '\'' || s[i] == '\"')
 			quote_flag(s[i], flag);
-		if (!flag[0] && !flag[1] && (not_charset(s[i], c) && !not_charset(s[i + 1], c)))
+		if (!flag[0] && !flag[1] && (not_charset(s[i], c) && \
+				!not_charset(s[i + 1], c)))
 			wordcount++;
 		i++;
 	}
@@ -45,7 +58,7 @@ int word_count(char const *s, char c)
 	return (wordcount);
 }
 
-void ft_memfree(char **result, int word)
+void	ft_memfree(char **result, int word)
 {
 	while (word >= 0)
 	{
