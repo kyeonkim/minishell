@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 15:18:57 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/03/31 15:52:13 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,6 @@ t_data *ft_parsing_process(char *line, t_env *envp)
 		}
 		p = p->next;
 	}
-	if (parsing_node && parsing_node->argv)
-		parsing_node = ft_path(parsing_node);
+	parsing_node = ft_path(parsing_node, envp);
 	return (parsing_node);
 }

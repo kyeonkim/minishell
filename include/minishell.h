@@ -157,7 +157,8 @@ char			*ft_env_convert(t_temp *p, char *ft_env, t_env *envp);
 
 // parse/make_path.c
 char			*ft_find_path(char **env_path, char *cmd);
-t_data			*ft_path(t_data *parsing_data);
+t_data			*ft_path(t_data *parsing_data, t_env *envp);
+char			*ft_getenv(char *key, t_env *envp);
 
 // parse/parse_utils.c
 int				ft_env_dollar_count(char *str);
