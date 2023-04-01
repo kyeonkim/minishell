@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/11/17 14:42:00 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/10 15:32:44 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 17:35:10 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ size_t	ft_strlcpy(char *dest, const char *src, size_t size)
 		dest[i] = src[i];
 		i++;
 	}
-	// if ((i + 1) <= size && dest[i] != '\0')
 	if ((i + 1) <= size)
 		dest[i] = '\0';
 	i = 0;
