@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:18:59 by daewoole          #+#    #+#             */
-/*   Updated: 2023/04/01 17:08:14 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 23:07:28 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ void	ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 	else if (!ft_strcmp(str, "env"))
 		g_exit_state = ft_env(custom_env, parsing_data->argv);
 	else if (!ft_strcmp(str, "echo"))
-		g_exit_state = ft_echo(parsing_data);
+		g_exit_state = ft_echo(parsing_data, 1);
 	else if (!ft_strcmp(parsing_data->argv[0], "cd"))
 		g_exit_state = ft_cd(parsing_data, custom_env);
 	else if (!ft_strcmp(parsing_data->argv[0], "exit"))

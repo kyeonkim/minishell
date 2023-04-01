@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:22:21 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:24:39 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 21:42:26 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,9 @@ int	ft_env_dollar_count(char *str)
 
 int	ft_validate_arg(char *arg)
 {
-	if (ft_strchr(arg, '<') || ft_strchr(arg, '>'))
+	if (ft_strchr(arg, '\'') || ft_strchr(arg, '\"'))
+		return (1);
+	else if (ft_strchr(arg, '<') || ft_strchr(arg, '>'))
 		return (0);
 	return (1);
 }
@@ -48,8 +50,6 @@ int	ft_syntax_is_flag(t_rd *rd)
 	t_rd	*p;
 
 	p = rd;
-	if (!p)
-		return (1);
 	while (p)
 	{
 		if (!p->argument)

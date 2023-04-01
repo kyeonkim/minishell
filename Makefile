@@ -1,9 +1,9 @@
 NAME = minishell
 LIBFT = ./src/libft/libft.a
 CC = gcc
-CFLAGS = -g -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror
 LIBFT_DIR = ./src/libft
-SRCS = minishell.c $(wildcard src/parse/list/*.c) $(wildcard src/*.c) $(wildcard src/built_in/*.c)\
+SRCS = minishell.c minishell_utils.c $(wildcard src/parse/list/*.c) $(wildcard src/*.c) $(wildcard src/built_in/*.c)\
 	   $(wildcard src/excute/*.c) $(wildcard src/gnl/*.c) $(wildcard src/parse/*.c)
 
 OBJS = $(SRCS:.c=.o)

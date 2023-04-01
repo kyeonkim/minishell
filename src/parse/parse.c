@@ -3,20 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 16:31:20 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 23:11:09 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_data	*ft_parse(t_data	*p_node, t_env *envp)
+t_data	*ft_parse(t_data *p_node, t_env *envp)
 {
 	t_parse	*parse_node;
 
 	parse_node = ft_make_parse_node(p_node->content);
+	if (parse_node && parse_node->is_syntax)
+	{
+		t_data_lstclear(&p_node);
+		t_parse_lstclear(&parse_node);
+		return (NULL);
+	}
 	parse_node = ft_quota_env_convert(parse_node, envp);
 	if (ft_strchr(p_node->content, '<') || ft_strchr(p_node->content, '>'))
 		p_node = ft_process_redirection(p_node, parse_node);

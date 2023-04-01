@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/31 16:06:50 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:26:55 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 23:10:07 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,22 +15,11 @@
 void	ft_defined_error(char *error_message, char *arg)
 {
 	write(STDERR_FILENO, error_message, ft_strlen(error_message));
-	if (arg)
-	{
-		write(STDERR_FILENO, "\'", 1);
-		write(STDERR_FILENO, arg, ft_strlen(arg));
-		write(STDERR_FILENO, "\'", 1);
-		write(STDERR_FILENO, "\n", 1);
-		if (ft_strcmp(arg, "newline"))
-			free(arg);
-	}
-	else
-		write(STDERR_FILENO, "\'newline\'\n", ft_strlen("\'newline\'\n"));
-}
-
-void	ft_standard_error(char *argv)
-{
-	perror(argv);
+	write(STDERR_FILENO, "\'", 1);
+	write(STDERR_FILENO, arg, ft_strlen(arg));
+	write(STDERR_FILENO, "\'", 1);
+	write(STDERR_FILENO, "\n", 1);
+	free(arg);
 }
 
 char	*ft_make_err_arg(char *arg)
@@ -44,10 +33,8 @@ char	*ft_make_err_arg(char *arg)
 	i = 0;
 	if (arg[i] == '<')
 		type = IN;
-	else if (arg[i] == '>')
-		type = OUT;
 	else
-		return ("newline");
+		type = OUT;
 	i++;
 	if ((arg[i] == '<' && type == IN) || (arg[i] == '>' && type == OUT))
 		start = 2;

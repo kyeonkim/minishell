@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:18:35 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:21:12 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 22:54:12 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,30 +34,33 @@ int	ft_check_env_dollar(t_temp *p, char *ft_env)
 	return (0);
 }
 
+t_data	*ft_print_syntax(t_data *p_data, char *str)
+{
+	ft_putstr_fd("minishell: ", 2);
+	ft_putstr_fd("syntax error near unexpected token \'", 2);
+	ft_putstr_fd(str, 2);
+	ft_putstr_fd("\'\n", 2);
+	t_data_lstclear(&p_data);
+	return (NULL);
+}
+
 t_data	*ft_check_syntax(t_data *p_data)
 {
 	t_data	*p;
 	int		flag;
 
+	if (g_exit_state == 258)
 	flag = 0;
 	p = p_data;
 	while (p)
 	{
 		flag = ft_syntax_is_flag(p->rd);
-		if (flag == 1 && p->next && !p->argv && g_exit_state != 258)
-		{
-			ft_putstr_fd("minishell: ", 2);
-			ft_putstr_fd("syntax error near unexpected token '|'\n", 2);
-			t_data_lstclear(&p_data);
-			return (NULL);
-		}
-		else if (flag == 1 && p->rd)
-		{
-			ft_putstr_fd("minishell: ", 2);
-			ft_putstr_fd("syntax error near unexpected token 'newline'\n", 2);
-			t_data_lstclear(&p_data);
-			return (NULL);
-		}
+		if (!p->next && !p->argv && !p->rd)
+			return (ft_print_syntax(p_data, "|"));
+		if (p->next && flag == 1 && p->rd)
+			return (ft_print_syntax(p_data, "|"));
+		if (flag == 1 && p->rd)
+			return (ft_print_syntax(p_data, "newline"));
 		p = p->next;
 	}
 	return (p_data);

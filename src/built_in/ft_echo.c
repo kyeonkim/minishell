@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:25:05 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:29:14 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 23:05:35 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,20 @@ int	ft_validate_option(char *argv)
 	return (flag);
 }
 
-int	ft_echo(t_data *parsing_data)
+int	ft_check_null(char *argv)
 {
-	int	i;
+	if (!argv)
+	{
+		printf("\n");
+		return (1);
+	}
+	return (0);
+}
 
-	i = 1;
+int	ft_echo(t_data *parsing_data, int i)
+{
+	if (ft_check_null(parsing_data->argv[1]))
+		return (0);
 	while (parsing_data->argv[i])
 	{
 		if (parsing_data->argv[i] && !ft_strncmp(parsing_data->argv[i], \

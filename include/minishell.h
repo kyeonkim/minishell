@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:49:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 17:04:53 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 23:06:55 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,9 +101,11 @@ typedef struct s_parse
 {
 	char			*arg;
 	int				type;
+	int				is_syntax;
 	struct s_parse	*next;
 }	t_parse;
-// minishell.c
+// minishell_utils.c
+int		ft_builtin_for_parents(char *argv);
 void	init(int argc, char **argv, char **env, t_env **custom_env);
 char	*ft_get_line(t_env *envp);
 t_data	*ft_parsing_process(char *line, t_env *envp);
@@ -176,6 +178,7 @@ int		ft_check_env_dollar(t_temp *p, char *ft_env);
 t_data	*ft_check_syntax(t_data *p_data);
 t_data	*ft_check_pipe(char *line, t_data *p_node);
 int		ft_check_quote(char *line);
+t_data	*ft_print_syntax(t_data *p_data, char *str);
 // execute/utils.c
 void	ft_tolower_env(char *str);
 char	**ft_list_to_arr(t_env *envp);
@@ -214,7 +217,8 @@ void	ft_add_home(t_data *parsing_data, t_env *custom_env);
 int		ft_set_home(t_data *parsing_data, t_env *custom_env);
 // builtin/ft_echo.c
 int		ft_validate_option(char *argv);
-int		ft_echo(t_data *parsing_data);
+int		ft_check_null(char *argv);
+int		ft_echo(t_data *parsing_data, int i);
 // builtin/ft_env.c
 int		ft_env(t_env *custom_env, char **argv);
 // builtin/ft_exit.c

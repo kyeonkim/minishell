@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:17:43 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:22:26 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 22:45:58 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ t_parse	*ft_insert_parse_type(t_parse *parse_node)
 			ft_defined_error("syntax error near unexpected token ", \
 				ft_make_err_arg(p->arg));
 			g_exit_state = 258;
-			t_parse_lstclear(&parse_node);
-			return (NULL);
+			parse_node->is_syntax = 1;
+			return (parse_node);
 		}
 		p = p->next;
 	}

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:15:52 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:24:48 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 21:47:33 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ char	**ft_make_argv(t_parse *parse_node, int lst_size)
 		return (NULL);
 	new_argv = (char **)malloc(sizeof(char *) * (lst_size + 1));
 	if (!new_argv)
-		return (NULL);
+		ft_malloc_exit();
 	p = parse_node;
 	lst_size = 0;
 	while (p)
