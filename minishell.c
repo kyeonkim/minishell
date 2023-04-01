@@ -39,6 +39,7 @@ int	main(int argc, char *argv[], char **env)
 		line = ft_get_line(custom_env);
 		parsing_data = ft_parsing_process(line, custom_env);
 		parsing_data = ft_check_syntax(parsing_data);
+		free(line);
 		if (!parsing_data)
 			continue ;
 		size = t_data_lstsize(parsing_data);
@@ -47,7 +48,6 @@ int	main(int argc, char *argv[], char **env)
 		else
 			ft_excute(parsing_data, size, custom_env);
 		t_data_lstclear(&parsing_data);
-		free(line);
 	}
 	exit(0);
 }
@@ -80,7 +80,7 @@ char	*ft_get_line(t_env *envp)
 {
 	char	*line;
 
-	line = readline("minishell> ");
+	line = readline("minishell$ ");
 	if (!line)
 	{
 		ft_putstr_fd("\x1b[1A", STDOUT_FILENO);

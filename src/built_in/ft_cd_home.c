@@ -1,0 +1,48 @@
+#include "minishell.h"
+
+char	*ft_find_home(t_env *custom_env)
+{
+	t_env *temp;
+
+	temp = custom_env;
+	while (temp)
+	{
+		if (!ft_strcmp(temp->key, "HOME"))
+			return (temp->value);
+		temp = temp->next;
+	}
+	return (NULL);
+}
+
+void	ft_add_home(t_data *parsing_data, t_env *custom_env)
+{
+	char	*origin_path;
+
+	if (parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "~", 1))
+	{
+		origin_path = ft_substr(parsing_data->argv[1], 1, ft_strlen(parsing_data->argv[1]) - 1);
+		free(parsing_data->argv[1]);
+		parsing_data->argv[1] = ft_strjoin(ft_find_home(custom_env), origin_path);
+		free(origin_path);
+	}
+	else
+	{
+		ft_double_free(parsing_data->argv);
+		parsing_data->argv = (char **)malloc(sizeof(char *) * 3);
+		parsing_data->argv[0] = ft_strdup("cd");
+		parsing_data->argv[1] = ft_strdup(ft_find_home(custom_env));
+		parsing_data->argv[2] = NULL;
+	}	
+}
+
+int ft_set_home(t_data *parsing_data, t_env *custom_env)
+{
+	if (!ft_find_home(custom_env))
+	{
+		ft_putstr_fd("HOME not set\n", STDERR_FILENO);
+		return (1);
+	}
+	else
+		ft_add_home(parsing_data, custom_env);
+	return (0);
+}

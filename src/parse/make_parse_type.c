@@ -24,8 +24,9 @@ t_parse *ft_insert_parse_type(t_parse *parse_node)
 		p->type = type;
 		if (!type && !ft_validate_arg(p->arg))
 		{
-			ft_defined_error("bash: syntax error near unexpected token ", ft_make_err_arg(p->arg));
+			ft_defined_error("minishell: syntax error near unexpected token ", ft_make_err_arg(p->arg));
 			g_exit_state = 258;
+			t_parse_lstclear(&parse_node);
 			return (NULL);
 		}
 		p = p->next;

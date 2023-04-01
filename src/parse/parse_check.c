@@ -33,14 +33,16 @@ t_data	*ft_check_syntax(t_data *p_data)
 	while (p)
 	{
 		flag = ft_syntax_is_flag(p->rd);
-		if (flag == 1 && p->next && !p->argv)
+		if (flag == 1 && p->next && !p->argv && g_exit_state != 258)
 		{
-			ft_putstr_fd("bash: syntax error near unexpected token '|'\n", 2);
+			ft_putstr_fd("minishell: syntax error near unexpected token '|'\n", 2);
+			t_data_lstclear(&p_data);
 			return (NULL);
 		}
 		else if (flag == 1 && p->rd)
 		{
-			ft_putstr_fd("bash: syntax error near unexpected token 'newline'\n", 2);
+			ft_putstr_fd("minishell: syntax error near unexpected token 'newline'\n", 2);
+			t_data_lstclear(&p_data);
 			return (NULL);
 		}
 		p = p->next;
