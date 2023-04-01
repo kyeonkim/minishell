@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_export_add_env.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/04/01 15:25:27 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/04/01 15:49:00 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
-int ft_valid_data(char *str)
+int	ft_valid_data(char *str)
 {
-	if (ft_isdigit(*str)) // 첫 번째 문자가 숫자인지 검사
+	if (ft_isdigit(*str))
 		return (1);
 	while (*str && *str != '=')
 	{
@@ -13,7 +25,7 @@ int ft_valid_data(char *str)
 	return (0);
 }
 
-void ft_free_env(t_env *env)
+void	ft_free_env(t_env *env)
 {
 	free(env->content);
 	free(env->key);
@@ -24,7 +36,7 @@ void ft_free_env(t_env *env)
 	free(env);
 }
 
-void ft_change_value(t_env **lst, t_env *new)
+void	ft_change_value(t_env **lst, t_env *new)
 {
 	free((*lst)->value);
 	free((*lst)->content);
@@ -33,18 +45,18 @@ void ft_change_value(t_env **lst, t_env *new)
 	ft_free_env(new);
 }
 
-void env_lstadd_back(t_env **lst, t_env *new)
+void	env_lstadd_back(t_env **lst, t_env *new)
 {
-	t_env *temp;
+	t_env	*temp;
 
 	temp = *lst;
 	if (!(*lst) && new)
 	{
 		*lst = new;
-		return;
+		return ;
 	}
 	else if (!new)
-		return;
+		return ;
 	while (*lst)
 	{
 		if (!ft_strcmp((*lst)->key, new->key))
@@ -62,10 +74,10 @@ void env_lstadd_back(t_env **lst, t_env *new)
 	*lst = temp;
 }
 
-t_env *env_lstnew(char *content)
+t_env	*env_lstnew(char *content)
 {
-	t_env *new_node;
-	char *temp;
+	t_env	*new_node;
+	char	*temp;
 
 	new_node = (t_env *)malloc(sizeof(t_env));
 	if (!new_node)
@@ -73,7 +85,8 @@ t_env *env_lstnew(char *content)
 	temp = ft_strchr(content, '=');
 	new_node->content = ft_strdup(content);
 	new_node->key = ft_substr(content, 0, temp - content);
-	new_node->value = ft_substr(content, temp - content + 1, ft_strlen(content) - (temp - content));
+	new_node->value = ft_substr(content, temp - content + 1, \
+	ft_strlen(content) - (temp - content));
 	new_node->next = NULL;
 	return (new_node);
 }

@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_cd_home.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/04/01 15:19:35 by daewoole          #+#    #+#             */
+/*   Updated: 2023/04/01 15:49:20 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
 char	*ft_find_home(t_env *custom_env)
 {
-	t_env *temp;
+	t_env	*temp;
 
 	temp = custom_env;
 	while (temp)
@@ -20,9 +32,11 @@ void	ft_add_home(t_data *parsing_data, t_env *custom_env)
 
 	if (parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "~", 1))
 	{
-		origin_path = ft_substr(parsing_data->argv[1], 1, ft_strlen(parsing_data->argv[1]) - 1);
+		origin_path = ft_substr(parsing_data->argv[1], 1, \
+		ft_strlen(parsing_data->argv[1]) - 1);
 		free(parsing_data->argv[1]);
-		parsing_data->argv[1] = ft_strjoin(ft_find_home(custom_env), origin_path);
+		parsing_data->argv[1] = ft_strjoin(ft_find_home(custom_env), \
+		origin_path);
 		free(origin_path);
 	}
 	else
@@ -35,7 +49,7 @@ void	ft_add_home(t_data *parsing_data, t_env *custom_env)
 	}	
 }
 
-int ft_set_home(t_data *parsing_data, t_env *custom_env)
+int	ft_set_home(t_data *parsing_data, t_env *custom_env)
 {
 	if (!ft_find_home(custom_env))
 	{

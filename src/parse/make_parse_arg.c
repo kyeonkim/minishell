@@ -6,20 +6,20 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:15:52 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 23:03:53 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 15:24:48 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_parse *ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
+t_parse	*ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
 {
-	t_parse *new_parse_node;
+	t_parse	*new_parse_node;
 
 	while (str[i])
 	{
 		while (str[i] && str[i] != ' ' && str[i] != '\t' && \
-				 str[i] != '<' && str[i] != '>')
+				str[i] != '<' && str[i] != '>')
 		{
 			if (str[i] == '\'' || str[i] == '\"')
 				i = ft_loop_quote(str, i);
@@ -40,22 +40,14 @@ t_parse *ft_make_parse_arg(t_parse *parse_node, char *str, int start, int i)
 	return (parse_node);
 }
 
-int	ft_is_space(char c)
-{
-	if (c == '\t' || c == ' ')
-		return (1);
-	else
-		return (0);
-}
-
-int ft_loop_start(char *str, int i)
+int	ft_loop_start(char *str, int i)
 {
 	while (str[i] && ft_is_space(str[i]))
 		i++;
 	return (i);
 }
 
-int ft_loop_redirection(char *str, int i)
+int	ft_loop_redirection(char *str, int i)
 {
 	i += 1;
 	while (str[i] && (str[i] == '<' || str[i] == '>'))
@@ -63,9 +55,9 @@ int ft_loop_redirection(char *str, int i)
 	return (i);
 }
 
-int ft_loop_quote(char *str, int i)
+int	ft_loop_quote(char *str, int i)
 {
-	char quote_type;
+	char	quote_type;
 
 	quote_type = '\'';
 	if (str[i] == '\"')
@@ -76,10 +68,10 @@ int ft_loop_quote(char *str, int i)
 	return (i);
 }
 
-char **ft_make_argv(t_parse *parse_node, int lst_size)
+char	**ft_make_argv(t_parse *parse_node, int lst_size)
 {
-	t_parse *p;
-	char **new_argv;
+	t_parse	*p;
+	char	**new_argv;
 
 	if (!lst_size)
 		return (NULL);

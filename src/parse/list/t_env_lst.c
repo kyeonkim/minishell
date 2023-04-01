@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   t_env_lst.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 18:29:17 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 18:41:24 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 15:33:24 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,10 @@ void	t_env_lst_delone(t_env *lst)
 	{
 		if (lst->content)
 			free(lst->content);
-        if (lst->key)
-            free(lst->key);
-        if (lst->value)
-            free(lst->value);
+		if (lst->key)
+			free(lst->key);
+		if (lst->value)
+			free(lst->value);
 		lst->next = NULL;
 		free(lst);
 		lst = NULL;

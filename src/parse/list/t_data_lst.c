@@ -6,15 +6,15 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:32:28 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 19:50:00 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 15:33:44 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void t_data_lstadd_back(t_data **lst, t_data *new)
+void	t_data_lstadd_back(t_data **lst, t_data *new)
 {
-	t_data *head;
+	t_data	*head;
 
 	if (!(*lst))
 		*lst = new;
@@ -61,9 +61,9 @@ void	t_data_lst_delone(t_data *lst)
 	}
 }
 
-t_data *ft_new_parsing_node(char *content)
+t_data	*ft_new_parsing_node(char *content)
 {
-	t_data *new_parsing_node;
+	t_data	*new_parsing_node;
 
 	new_parsing_node = (t_data *)malloc(sizeof(t_data));
 	if (!new_parsing_node)
@@ -73,9 +73,9 @@ t_data *ft_new_parsing_node(char *content)
 	return (new_parsing_node);
 }
 
-int t_data_lstsize(t_data *lst)
+int	t_data_lstsize(t_data *lst)
 {
-	int count;
+	int	count;
 
 	count = 0;
 	while (lst)

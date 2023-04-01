@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:21:37 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 18:14:45 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 15:27:32 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 char	*ft_getenv(char *key, t_env *envp)
 {
 	t_env	*p;
-	
+
 	p = envp;
 	while (p)
 	{
@@ -23,7 +23,6 @@ char	*ft_getenv(char *key, t_env *envp)
 			return (p->value);
 		p = p->next;
 	}
-	
 	return (NULL);
 }
 

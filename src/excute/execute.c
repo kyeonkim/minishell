@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   execute.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/04/01 15:18:59 by daewoole          #+#    #+#             */
+/*   Updated: 2023/04/01 17:08:14 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
-void ft_pipe(int *filedes)
+void	ft_pipe(int *filedes)
 {
 	if (pipe(filedes) == -1)
 	{
@@ -31,11 +43,11 @@ void	ft_execve(char *path, t_data *parsing_data, t_env *envp)
 		exit(EXIT_FAILURE);
 	}
 }
-// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
-int ft_check_built_in(t_data *parsing_data)
+
+int	ft_check_built_in(t_data *parsing_data)
 {
-	char *str;
-	int is_built_in;
+	char	*str;
+	int		is_built_in;
 
 	if (!parsing_data->argv)
 		return (0);
@@ -60,13 +72,12 @@ int ft_check_built_in(t_data *parsing_data)
 	return (is_built_in);
 }
 
-// 대소문자 구분 X : ft_echo, ft_pwd, ft_env
-void ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
+void	ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 {
-	char *str;
+	char	*str;
 
 	if (!parsing_data->argv)
-		return;
+		return ;
 	str = ft_strdup(parsing_data->argv[0]);
 	ft_tolower_env(str);
 	if (!ft_strcmp(parsing_data->argv[0], "export"))
@@ -86,17 +97,7 @@ void ft_excute_built_in(t_data *parsing_data, t_env *custom_env)
 	free(str);
 }
 
-void	close_fd_heredoc(t_exec_vars *e_vars, int *filedes, int size)
-{
-	if (size)
-	{
-		close(filedes[0]);
-		close(filedes[1]);
-	}
-	close(e_vars->filedes_here[0]);
-}
-
-void	ft_excute(t_data *parsing_data, int size, t_env *envp)
+void	ft_excute(t_data *p_data, int size, t_env *envp)
 {
 	pid_t		pid;
 	int			filedes[2];
@@ -108,17 +109,15 @@ void	ft_excute(t_data *parsing_data, int size, t_env *envp)
 	{
 		if (size)
 			ft_pipe(filedes);
-		if (ft_heredoc_parents(parsing_data->rd, e_vars.filedes_here))
+		if (ft_heredoc_parents(p_data->rd, e_vars.filedes_here))
 			return (close_fd_heredoc(&e_vars, filedes, size));
 		pid = fork();
 		if (!pid && !size)
-			ft_sub_process_end(parsing_data, e_vars.prev_fd, envp, e_vars.filedes_here);
+			ft_sub_end(p_data, e_vars.prev_fd, envp, e_vars.filedes_here);
 		else if (!pid)
-			ft_sub_process(parsing_data, filedes, &e_vars, envp);
+			ft_sub(p_data, filedes, &e_vars, envp);
 		else
-			e_vars.t_size = ft_main_process(&parsing_data, filedes, size, &e_vars);
+			ft_main_process(&p_data, filedes, size, &e_vars);
 	}
-	e_vars.t_size++;
-	while (--e_vars.t_size)
-		ft_wait();
+	ft_wait_process(e_vars.t_size, pid);
 }

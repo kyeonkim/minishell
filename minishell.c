@@ -3,25 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 15:57:31 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 17:10:20 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
 int	g_exit_state;
-
-void	init(int argc, char **argv, char **env, t_env **custom_env)
-{
-	(void)argc;
-	(void)argv;
-	while (*env)
-		env_lstadd_back(custom_env, env_lstnew(*env++));
-	signal(SIGQUIT, SIG_IGN);
-}
 
 int	main(int argc, char *argv[], char **env)
 {
@@ -52,28 +43,22 @@ int	main(int argc, char *argv[], char **env)
 	exit(0);
 }
 
-void	ft_wait(void)
+void	init(int argc, char **argv, char **env, t_env **custom_env)
 {
-	int	status;
+	(void)argc;
+	(void)argv;
+	while (*env)
+		env_lstadd_back(custom_env, env_lstnew(*env++));
+	signal(SIGQUIT, SIG_IGN);
+}
 
-	wait(&status);
-	if (WIFEXITED(status))
-		g_exit_state = WEXITSTATUS(status);
-	else
-	{
-		if (status == 3)
-		{
-			printf("Quit: %d\n", status);
-			g_exit_state = 131;
-		}
-		else if (status == 2)
-		{
-			write(STDOUT_FILENO, "\n", 1);
-			g_exit_state = 130;
-		}
-		else
-			g_exit_state = status;
-	}
+void	ft_wait_process(int size, pid_t pid)
+{
+	int	flag;
+
+	flag = 0;
+	while (size--)
+		ft_wait(pid, &flag);
 }
 
 char	*ft_get_line(t_env *envp)

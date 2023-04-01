@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   env_converter.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:19:46 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 16:40:38 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 15:29:13 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-t_temp *ft_find_env(t_temp *head, t_env *envp)
+t_temp	*ft_find_env(t_temp *head, t_env *envp)
 {
-	t_temp *p;
-	int total_size;
-	char *str;
-	int	count;
+	t_temp	*p;
+	int		total_size;
+	char	*str;
+	int		count;
 
 	p = head;
 	while (p)
@@ -31,7 +31,7 @@ t_temp *ft_find_env(t_temp *head, t_env *envp)
 				str = (char *)malloc(sizeof(char) * (total_size + 1));
 				if (!str)
 					ft_malloc_exit();
-				p->str = ft_env_convert_process(p, str, NULL, envp);
+				p->str = ft_env_converter(p, str, NULL, envp);
 				count--;
 			}
 		}
@@ -40,11 +40,11 @@ t_temp *ft_find_env(t_temp *head, t_env *envp)
 	return (head);
 }
 
-int ft_total_size(t_temp *p, t_env *envp)
+int	ft_total_size(t_temp *p, t_env *envp)
 {
-	int size;
-	int end;
-	char *ft_env;
+	int		size;
+	int		end;
+	char	*ft_env;
 
 	size = 0;
 	end = 0;
@@ -66,11 +66,11 @@ int ft_total_size(t_temp *p, t_env *envp)
 	return (size);
 }
 
-char *ft_env_convert_process(t_temp *p, char *af_s, char *ft_env, t_env *envp)
+char	*ft_env_converter(t_temp *p, char *af_s, char *ft_env, t_env *envp)
 {
-	int size;
-	int end;
-	int i;
+	int	size;
+	int	end;
+	int	i;
 
 	size = -1;
 	while (p->str[++size] != '$')
@@ -95,7 +95,7 @@ char *ft_env_convert_process(t_temp *p, char *af_s, char *ft_env, t_env *envp)
 	return (af_s);
 }
 
-int ft_check_env(char c)
+int	ft_check_env(char c)
 {
 	if (ft_isalnum(c) || c == '_')
 		return (1);
@@ -103,9 +103,9 @@ int ft_check_env(char c)
 		return (0);
 }
 
-char *ft_env_convert(t_temp *p, char *ft_env, t_env *envp)
+char	*ft_env_convert(t_temp *p, char *ft_env, t_env *envp)
 {
-	t_env *head;
+	t_env	*head;
 
 	if (ft_check_env_dollar(p, ft_env))
 		return (ft_env);

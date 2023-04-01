@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 10:37:33 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/29 15:49:55 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 16:21:47 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ char	*ft_strdup(char *src)
 	src_len = ft_strlen(src);
 	dest = malloc(sizeof(char) * (src_len + 1));
 	if (!dest)
-		return (NULL);
+		return (0);
 	while (*src)
 		*dest++ = *src++;
 	*dest = '\0';

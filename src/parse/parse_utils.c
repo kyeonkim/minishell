@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:22:21 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 15:17:55 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 15:24:39 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int		ft_env_dollar_count(char *str)
+int	ft_env_dollar_count(char *str)
 {
 	int		i;
 	int		count;
@@ -28,7 +28,7 @@ int		ft_env_dollar_count(char *str)
 	return (count);
 }
 
-int ft_validate_arg(char *arg)
+int	ft_validate_arg(char *arg)
 {
 	if (ft_strchr(arg, '<') || ft_strchr(arg, '>'))
 		return (0);
@@ -43,7 +43,7 @@ t_parse	*ft_is_redirect_arg(t_parse *p)
 		return (p->next);
 }
 
-int		ft_syntax_is_flag(t_rd *rd)
+int	ft_syntax_is_flag(t_rd *rd)
 {
 	t_rd	*p;
 
@@ -57,4 +57,12 @@ int		ft_syntax_is_flag(t_rd *rd)
 		p = p->next;
 	}
 	return (0);
+}
+
+int	ft_is_space(char c)
+{
+	if (c == '\t' || c == ' ')
+		return (1);
+	else
+		return (0);
 }

@@ -3,64 +3,63 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/31 16:56:52 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 17:25:31 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 16:30:34 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	ft_main_process(t_data **p_data, int *filedes, int size, t_exec_vars *e_vars)
+void	ft_main_process(t_data **p_data, int *fd, int size, t_exec_vars *e_var)
 {
 	if ((*p_data)->is_heredoc)
-		close(e_vars->filedes_here[0]);
+		close(e_var->filedes_here[0]);
 	signal(SIGINT, sig_handler_excute);
-	if (e_vars->prev_fd != -1)
-		close(e_vars->prev_fd);
+	if (e_var->prev_fd != -1)
+		close(e_var->prev_fd);
 	if (size)
 	{
-		close(filedes[1]);
-		e_vars->prev_fd = filedes[0];
+		close(fd[1]);
+		e_var->prev_fd = fd[0];
 		*p_data = (*p_data)->next;
 	}
-	return (e_vars->t_size);
 }
 
-void	ft_sub_process_end(t_data *parsing_data, int prev_pipe_fd, t_env *envp, int *filedes_here)
+void	ft_sub_end(t_data *p_data, int prev_fd, t_env *envp, int *fdes_here)
 {
-	if (prev_pipe_fd != -1)
+	if (prev_fd != -1)
 	{
-		dup2(prev_pipe_fd, STDIN_FILENO);
-		close(prev_pipe_fd);
+		dup2(prev_fd, STDIN_FILENO);
+		close(prev_fd);
 	}
-	ft_redirection(parsing_data, filedes_here);
-	if (ft_check_built_in(parsing_data))
+	ft_redirection(p_data, fdes_here);
+	if (ft_check_built_in(p_data))
 	{
-		ft_excute_built_in(parsing_data, envp);
+		ft_excute_built_in(p_data, envp);
 		exit(EXIT_FAILURE);
 	}
 	else
-		ft_execve(parsing_data->path, parsing_data, envp);
+		ft_execve(p_data->path, p_data, envp);
 }
 
-void	ft_sub_process(t_data *parsing_data, int *filedes, t_exec_vars *e_vars, t_env *envp)
+void	ft_sub(t_data *p_data, int *fdes, t_exec_vars *e_vars, t_env *envp)
 {
 	if (e_vars->prev_fd != -1)
 	{
 		dup2(e_vars->prev_fd, STDIN_FILENO);
 		close(e_vars->prev_fd);
 	}
-	dup2(filedes[1], STDOUT_FILENO);
-	ft_redirection(parsing_data, e_vars->filedes_here);
-	close(filedes[0]);
-	close(filedes[1]);
-	if (ft_check_built_in(parsing_data))
+	dup2(fdes[1], STDOUT_FILENO);
+	ft_redirection(p_data, e_vars->filedes_here);
+	close(fdes[0]);
+	close(fdes[1]);
+	if (ft_check_built_in(p_data))
 	{
-		ft_excute_built_in(parsing_data, envp);
+		ft_excute_built_in(p_data, envp);
 		exit(EXIT_FAILURE);
 	}
 	else
-		ft_execve(parsing_data->path, parsing_data, envp);
+		ft_execve(p_data->path, p_data, envp);
 }

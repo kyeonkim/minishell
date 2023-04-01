@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:33:36 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 18:30:28 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/01 15:32:41 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,9 @@ void	t_rd_lstclear(t_rd **lst)
 	*lst = NULL;
 }
 
-void t_rd_lstadd_back(t_rd **lst, t_rd *new)
+void	t_rd_lstadd_back(t_rd **lst, t_rd *new)
 {
-	t_rd *head;
+	t_rd	*head;
 
 	if (!(*lst))
 		*lst = new;
@@ -56,9 +56,9 @@ void t_rd_lstadd_back(t_rd **lst, t_rd *new)
 	}
 }
 
-t_rd *t_rd_lstnew(t_parse *p)
+t_rd	*t_rd_lstnew(t_parse *p)
 {
-	t_rd *new_rd_node;
+	t_rd	*new_rd_node;
 
 	new_rd_node = (t_rd *)malloc(sizeof(t_rd));
 	if (!new_rd_node)

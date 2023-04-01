@@ -3,20 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/31 16:06:50 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 16:07:14 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 15:26:55 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-/*
-error message defined by user
-- command not found
-- syntax error
-*/
 void	ft_defined_error(char *error_message, char *arg)
 {
 	write(STDERR_FILENO, error_message, ft_strlen(error_message));

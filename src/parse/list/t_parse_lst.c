@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   t_parse_lst.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:34:20 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 00:49:49 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 15:32:30 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void t_parse_lst_delone(t_parse *lst)
+void	t_parse_lst_delone(t_parse *lst)
 {
 	if (!lst)
-		return;
+		return ;
 	if (lst)
 	{
 		if (lst->arg)
@@ -29,12 +29,12 @@ void t_parse_lst_delone(t_parse *lst)
 	}
 }
 
-void t_parse_lstclear(t_parse **lst)
+void	t_parse_lstclear(t_parse **lst)
 {
-	t_parse *temp;
+	t_parse	*temp;
 
 	if (!(*lst))
-		return;
+		return ;
 	while (*lst)
 	{
 		temp = (*lst)->next;
@@ -44,10 +44,10 @@ void t_parse_lstclear(t_parse **lst)
 	*lst = NULL;
 }
 
-int t_parse_lstsize(t_parse *parse_node)
+int	t_parse_lstsize(t_parse *parse_node)
 {
-	t_parse *p;
-	int size;
+	t_parse	*p;
+	int		size;
 
 	p = parse_node;
 	size = 0;
@@ -69,9 +69,9 @@ int t_parse_lstsize(t_parse *parse_node)
 	return (size);
 }
 
-void t_parse_lstadd_back(t_parse **lst, t_parse *new)
+void	t_parse_lstadd_back(t_parse **lst, t_parse *new)
 {
-	t_parse *head;
+	t_parse	*head;
 
 	if (!(*lst))
 		*lst = new;
@@ -84,9 +84,9 @@ void t_parse_lstadd_back(t_parse **lst, t_parse *new)
 	}
 }
 
-t_parse *t_parse_lstnew(char *arg)
+t_parse	*t_parse_lstnew(char *arg)
 {
-	t_parse *new_parse_node;
+	t_parse	*new_parse_node;
 
 	new_parse_node = (t_parse *)malloc(sizeof(t_parse));
 	if (!new_parse_node)

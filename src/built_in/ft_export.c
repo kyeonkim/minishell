@@ -1,7 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_export.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/04/01 15:25:40 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/04/01 15:47:12 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
-// 환경 변수 명에는 숫자, 문자, _ 를 제외하고 포함될 수 없다.
-int ft_export(t_data *parsing_data, t_env *custom_env)
+int	ft_export(t_data *parsing_data, t_env *custom_env)
 {
 	int		i;
 	t_env	*new_node;

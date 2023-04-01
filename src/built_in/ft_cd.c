@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_cd.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/04/01 15:20:31 by daewoole          #+#    #+#             */
+/*   Updated: 2023/04/01 15:24:50 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
-void ft_check_oldpwd(t_env *custom_env)
+void	ft_check_oldpwd(t_env *custom_env)
 {
 	t_env	*temp;
 	char	*temp_str;
@@ -36,7 +48,7 @@ char	*ft_add_str(char *content, char *value)
 	return (content);
 }
 
-void ft_search_key(char *origin_wd, t_env *custom_env)
+void	ft_search_key(char *origin_wd, t_env *custom_env)
 {
 	t_env	*temp;
 
@@ -46,7 +58,7 @@ void ft_search_key(char *origin_wd, t_env *custom_env)
 		if (!ft_strcmp(temp->key, "PWD"))
 		{
 			free(temp->value);
-			temp->value = getcwd(NULL, 0); // getcwd함수의 buffer인자에 null을 넣을 경우 malloc으로 메모리 할당 후 문자열 반환
+			temp->value = getcwd(NULL, 0);
 			free(temp->content);
 			temp->content = ft_strjoin(temp->key, "=");
 			temp->content = ft_add_str(temp->content, temp->value);
@@ -64,16 +76,24 @@ void ft_search_key(char *origin_wd, t_env *custom_env)
 	}
 }
 
+void	ft_print_error_cd(char *argv)
+{
+	ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
+	ft_putstr_fd(argv, STDERR_FILENO);
+	ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
+}
+
 int	ft_cd(t_data *parsing_data, t_env *custom_env)
 {
-	char *origin_wd;
+	char	*origin_wd;
 
 	ft_check_oldpwd(custom_env);
 	origin_wd = getcwd(NULL, 0);
-	if ((parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "~", 1)) || !parsing_data->argv[1])
+	if ((parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "~", 1)) \
+	|| !parsing_data->argv[1])
 	{
 		if (ft_set_home(parsing_data, custom_env))
-			return (ft_set_home(parsing_data, custom_env)); 
+			return (ft_set_home(parsing_data, custom_env));
 	}
 	if (!chdir(parsing_data->argv[1]))
 		ft_search_key(origin_wd, custom_env);
@@ -82,11 +102,7 @@ int	ft_cd(t_data *parsing_data, t_env *custom_env)
 		if (!ft_strcmp(parsing_data->argv[1], "$HOME"))
 			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
 		else
-		{
-			ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
-			ft_putstr_fd(parsing_data->argv[1], STDERR_FILENO);
-			ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
-		}
+			ft_print_error_cd(parsing_data->argv[1]);
 		free(origin_wd);
 		return (1);
 	}

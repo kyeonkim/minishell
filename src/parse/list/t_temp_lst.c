@@ -3,37 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   t_temp_lst.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:35:20 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/29 15:36:15 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/01 15:31:16 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void quote_lstadd_back(t_temp **lst, t_temp *new)
+void	quote_lstadd_back(t_temp **lst, t_temp *new)
 {
-	t_temp *temp;
+	t_temp	*temp;
 
 	temp = *lst;
 	if (!(*lst) && new)
 	{
 		*lst = new;
-		return;
+		return ;
 	}
 	else if (!new)
-		return;
+		return ;
 	while ((*lst)->next)
 		*lst = (*lst)->next;
 	(*lst)->next = new;
 	*lst = temp;
 }
 
-void t_temp_lstdelone(t_temp *lst)
+void	t_temp_lstdelone(t_temp *lst)
 {
 	if (!lst)
-		return;
+		return ;
 	if (lst)
 	{
 		if (lst->str)
@@ -47,12 +47,12 @@ void t_temp_lstdelone(t_temp *lst)
 	}
 }
 
-void t_temp_lst_clear(t_temp **lst)
+void	t_temp_lst_clear(t_temp **lst)
 {
-	t_temp *temp;
+	t_temp	*temp;
 
 	if (!(*lst))
-		return;
+		return ;
 	while (*lst)
 	{
 		temp = (*lst)->next;
@@ -62,9 +62,9 @@ void t_temp_lst_clear(t_temp **lst)
 	*lst = NULL;
 }
 
-t_temp *ft_quote_add_node(char *str, int is_quote)
+t_temp	*ft_quote_add_node(char *str, int is_quote)
 {
-	t_temp *node;
+	t_temp	*node;
 
 	node = (t_temp *)malloc(sizeof(t_temp));
 	if (!node)
@@ -75,11 +75,11 @@ t_temp *ft_quote_add_node(char *str, int is_quote)
 	return (node);
 }
 
-char *ft_create_new_argv(t_temp *head)
+char	*ft_create_new_argv(t_temp *head)
 {
-	char *new_argv;
-	t_temp *p;
-	char *temp;
+	char	*new_argv;
+	t_temp	*p;
+	char	*temp;
 
 	p = head;
 	new_argv = NULL;
