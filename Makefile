@@ -1,8 +1,8 @@
 NAME = minishell
-LIBFT = ./src/libft/libft.a
+LIBFT = ./libft/libft.a
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror
-LIBFT_DIR = ./src/libft
+CFLAGS = -Wall -Wextra -Werror -fsanitize=address
+LIBFT_DIR = ./libft
 SRCS = minishell.c minishell_utils.c $(wildcard src/parse/list/*.c) $(wildcard src/*.c) $(wildcard src/built_in/*.c)\
 	   $(wildcard src/excute/*.c) $(wildcard src/gnl/*.c) $(wildcard src/parse/*.c)
 

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse_check.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:18:35 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 22:54:12 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 23:54:39 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	ft_check_env_dollar(t_temp *p, char *ft_env)
+int	ft_check_env_dollar(char *ft_env)
 {
 	int		i;
 
@@ -22,12 +22,7 @@ int	ft_check_env_dollar(t_temp *p, char *ft_env)
 		if (ft_env[i] == '$')
 		{
 			if (!ft_env[i + 1])
-			{
-				if (p->is_quote == 1)
-					return (1);
-				if (!p->next)
-					return (1);
-			}
+				return (1);
 		}
 		i++;
 	}

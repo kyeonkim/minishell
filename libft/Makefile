@@ -26,7 +26,7 @@ INC = libft.h
 
 CC = gcc
 
-CFLAGS = -c -Wall -Wextra -Werror
+CFLAGS = -c -Wall -Wextra -Werror -fsanitize=address
 
 $(NAME) : $(OBJS)
 	$(AR) $@ $^

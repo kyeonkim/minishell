@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env_converter.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:19:46 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:29:13 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/04 00:02:15 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,11 @@ t_temp	*ft_find_env(t_temp *head, t_env *envp)
 			count = ft_env_dollar_count(p->str);
 			while (count)
 			{
-				total_size = ft_total_size(p, envp);
+				total_size = ft_total_size(p->str, envp);
 				str = (char *)malloc(sizeof(char) * (total_size + 1));
 				if (!str)
 					ft_malloc_exit();
-				p->str = ft_env_converter(p, str, NULL, envp);
+				p->str = ft_env_converter(p->str, str, NULL, envp);
 				count--;
 			}
 		}
@@ -40,7 +40,7 @@ t_temp	*ft_find_env(t_temp *head, t_env *envp)
 	return (head);
 }
 
-int	ft_total_size(t_temp *p, t_env *envp)
+int	ft_total_size(char *str, t_env *envp)
 {
 	int		size;
 	int		end;
@@ -49,48 +49,48 @@ int	ft_total_size(t_temp *p, t_env *envp)
 	size = 0;
 	end = 0;
 	ft_env = NULL;
-	while (p->str[size] != '$')
+	while (str[size] != '$')
 		size++;
 	end = 1;
-	while (p->str[size + end] && ft_check_env(p->str[size + end]))
+	while (str[size + end] && ft_check_env(str[size + end]))
 		end++;
-	if (p->str[size + end] == '?' && end == 1)
+	if (str[size + end] == '?' && end == 1)
 		end++;
-	ft_env = ft_substr(p->str, size, end);
+	ft_env = ft_substr(str, size, end);
 	size += end;
-	while (p->str[size])
+	while (str[size])
 		size++;
-	ft_env = ft_env_convert(p, ft_env, envp);
+	ft_env = ft_env_convert(ft_env, envp);
 	size += ft_strlen(ft_env) - end;
 	free(ft_env);
 	return (size);
 }
 
-char	*ft_env_converter(t_temp *p, char *af_s, char *ft_env, t_env *envp)
+char	*ft_env_converter(char *str, char *af_s, char *ft_env, t_env *envp)
 {
 	int	size;
 	int	end;
 	int	i;
 
 	size = -1;
-	while (p->str[++size] != '$')
-		af_s[size] = p->str[size];
+	while (str[++size] != '$')
+		af_s[size] = str[size];
 	end = 1;
-	while (p->str[size + end] && ft_check_env(p->str[size + end]))
+	while (str[size + end] && ft_check_env(str[size + end]))
 		end++;
-	if (p->str[size + end] == '?' && end == 1)
+	if (str[size + end] == '?' && end == 1)
 		end++;
-	ft_env = ft_substr(p->str, size, end);
-	ft_env = ft_env_convert(p, ft_env, envp);
+	ft_env = ft_substr(str, size, end);
+	ft_env = ft_env_convert(ft_env, envp);
 	i = -1;
 	while (ft_env[++i])
 		af_s[size + i] = ft_env[i];
 	size -= 1;
-	while (p->str[++size + end])
-		af_s[size + i] = p->str[size + end];
+	while (str[++size + end])
+		af_s[size + i] = str[size + end];
 	af_s[size + i] = 0;
-	free(p->str);
-	p->str = NULL;
+	free(str);
+	str = NULL;
 	free(ft_env);
 	return (af_s);
 }
@@ -103,11 +103,11 @@ int	ft_check_env(char c)
 		return (0);
 }
 
-char	*ft_env_convert(t_temp *p, char *ft_env, t_env *envp)
+char	*ft_env_convert(char *ft_env, t_env *envp)
 {
 	t_env	*head;
 
-	if (ft_check_env_dollar(p, ft_env))
+	if (ft_check_env_dollar(ft_env))
 		return (ft_env);
 	head = envp;
 	while (head)

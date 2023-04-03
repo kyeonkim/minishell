@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 10:33:42 by daewoole          #+#    #+#             */
-/*   Updated: 2023/03/29 15:51:36 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 00:01:28 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include "../src/libft/libft.h"
+# include "../libft/libft.h"
 
 typedef struct s_node {
 	int				fd;

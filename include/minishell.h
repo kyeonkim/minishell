@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:49:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/03 22:20:54 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/04 00:01:01 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 # include <termios.h>
 # include <sys/types.h>
 # include <sys/stat.h>
-# include "../src/libft/libft.h"
+# include "../libft/libft.h"
 # include "get_next_line.h"
 
 # define SINGLE 0
@@ -159,10 +159,10 @@ char	*ft_trim_env(char const *s, unsigned int start, size_t len);
 int		ft_is_quote(char c);
 //	parse/env_converter.c
 t_temp	*ft_find_env(t_temp *head, t_env *envp);
-int		ft_total_size(t_temp *p, t_env *envp);
-char	*ft_env_converter(t_temp *p, char *af_s, char *ft_env, t_env *envp);
+int		ft_total_size(char *p, t_env *envp);
+char	*ft_env_converter(char *str, char *af_s, char *ft_env, t_env *envp);
 int		ft_check_env(char c);
-char	*ft_env_convert(t_temp *p, char *ft_env, t_env *envp);
+char	*ft_env_convert(char *ft_env, t_env *envp);
 // parse/make_path.c
 char	*ft_find_path(char **env_path, char *cmd);
 t_data	*ft_path(t_data *parsing_data, t_env *envp);
@@ -174,7 +174,7 @@ t_parse	*ft_is_redirect_arg(t_parse *p);
 int		ft_syntax_is_flag(t_rd *rd);
 int		ft_is_space(char c);
 // parse/parse_check.c
-int		ft_check_env_dollar(t_temp *p, char *ft_env);
+int		ft_check_env_dollar(char *ft_env);
 t_data	*ft_check_syntax(t_data *p_data);
 t_data	*ft_check_pipe(char *line, t_data *p_node);
 int		ft_check_quote(char *line);
