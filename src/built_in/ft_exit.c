@@ -86,8 +86,7 @@ void	ft_exit(t_data *parsing_data)
 		else
 		{
 			printf("exit \n");
-			g_exit_state = errno;
-			exit(errno);
+			exit(EXIT_SUCCESS);
 		}
 	}
 }
