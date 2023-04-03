@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/31 16:56:52 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/03 14:09:33 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 15:27:29 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	ft_sub_end(t_data *p_data, int prev_fd, t_env *envp, int *fdes_here)
 	if (ft_check_built_in(p_data))
 	{
 		ft_excute_built_in(p_data, envp);
-		exit(EXIT_SUCCESS);
+		exit(g_exit_state);
 	}
 	else
 		ft_execve(p_data->path, p_data, envp);
@@ -58,7 +58,7 @@ void	ft_sub(t_data *p_data, int *fdes, t_exec_vars *e_vars, t_env *envp)
 	if (ft_check_built_in(p_data))
 	{
 		ft_excute_built_in(p_data, envp);
-		exit(EXIT_SUCCESS);
+		exit(g_exit_state);
 	}
 	else
 		ft_execve(p_data->path, p_data, envp);
