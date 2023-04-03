@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:25:19 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:49:08 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 19:08:56 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,13 @@ void	ft_exit_error(int flag)
 {
 	if (flag == NUMERIC_REQUIRED)
 	{
-		write(STDERR_FILENO, "exit\n", ft_strlen("exit\n"));
-		write(STDERR_FILENO, "numeric argument required\n", \
-		ft_strlen("numeric argument required\n"));
+		ft_putstr_fd("exit\nnumeric argument required\n", STDERR_FILENO);
 		g_exit_state = 255;
 		exit(255);
 	}
 	else if (flag == TOO_MANY_ARGUMENTS)
 	{
-		write(STDERR_FILENO, "exit\n", ft_strlen("exit\n"));
-		write(STDERR_FILENO, "too many arguments\n", \
-		ft_strlen("too many arguments\n"));
+		ft_putstr_fd("exit\ntoo many arguments\n", STDERR_FILENO);
 		g_exit_state = 1;
 	}
 }
@@ -77,16 +73,14 @@ void	ft_exit(t_data *parsing_data)
 		ft_exit_error(flag);
 	else
 	{
+		printf("exit \n");
 		if (parsing_data && parsing_data->argv[1])
 		{
-			printf("exit \n");
-			g_exit_state = (unsigned char)ft_atoi(parsing_data->argv[1]);
-			exit(ft_atoi(parsing_data->argv[1]));
+			flag = ft_atoi(parsing_data->argv[1]);
+			g_exit_state = (unsigned char)flag;
 		}
 		else
-		{
-			printf("exit \n");
-			exit(EXIT_SUCCESS);
-		}
+			flag = EXIT_SUCCESS;
+		exit(flag);
 	}
 }

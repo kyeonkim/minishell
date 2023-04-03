@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:49:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/03 14:51:23 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 22:20:54 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -188,11 +188,11 @@ void	ft_wait(pid_t pid, int *flag);
 // execute/redirection.c
 void	ft_other_redirection(char *argument, int std_fd, int option);
 void	ft_redirection(t_data *parsing_data, int *filedes);
-int		ft_heredoc_parents(t_rd *rd, int *filedes);
+int		ft_heredoc_parents(t_rd *rd, int *filedes, t_env *envp);
 // excute/heredoc.c
 char	*ft_heredoc_get_line(char *limit);
 void	ft_heredoc_child(int *filedes);
-void	ft_fork_heredoc(t_rd *rd, int *filedes);
+void	ft_fork_heredoc(t_rd *rd, int *filedes, t_env *envp);
 int		ft_waitpid_heredoc(pid_t pid);
 void	close_fd_heredoc(t_exec_vars *e_vars, int *filedes, int size);
 // execute/process.c

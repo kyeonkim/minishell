@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:26:03 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/03 14:42:54 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 21:03:56 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	ft_redirection(t_data *parsing_data, int *filedes)
 	}
 }
 
-int	ft_heredoc_parents(t_rd *rd, int *filedes)
+int	ft_heredoc_parents(t_rd *rd, int *filedes, t_env *envp)
 {
 	pid_t	pid;
 
@@ -59,7 +59,7 @@ int	ft_heredoc_parents(t_rd *rd, int *filedes)
 			pipe(filedes);
 			pid = fork();
 			if (!pid)
-				ft_fork_heredoc(rd, filedes);
+				ft_fork_heredoc(rd, filedes, envp);
 			else
 			{
 				signal(SIGINT, sig_handler_excute);

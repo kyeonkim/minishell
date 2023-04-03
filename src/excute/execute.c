@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:18:59 by daewoole          #+#    #+#             */
-/*   Updated: 2023/04/01 23:07:28 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 20:36:14 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ void	ft_excute(t_data *p_data, int size, t_env *envp)
 	{
 		if (size)
 			ft_pipe(filedes);
-		if (ft_heredoc_parents(p_data->rd, e_vars.filedes_here))
+		if (ft_heredoc_parents(p_data->rd, e_vars.filedes_here, envp))
 			return (close_fd_heredoc(&e_vars, filedes, size));
 		pid = fork();
 		if (!pid && !size)
