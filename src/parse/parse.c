@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 23:11:09 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/04 02:22:33 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,8 @@ t_data	*ft_parse(t_data *p_node, t_env *envp)
 		t_parse_lstclear(&parse_node);
 		return (NULL);
 	}
+	p_node = ft_process_redirection(p_node, parse_node);
 	parse_node = ft_quota_env_convert(parse_node, envp);
-	if (ft_strchr(p_node->content, '<') || ft_strchr(p_node->content, '>'))
-		p_node = ft_process_redirection(p_node, parse_node);
 	p_node->argv = ft_make_argv(parse_node, t_parse_lstsize(parse_node));
 	t_parse_lstclear(&parse_node);
 	return (p_node);
@@ -41,6 +40,18 @@ t_parse	*ft_make_parse_node(char *str)
 	parse_node = ft_make_parse_arg(parse_node, str, 0, 0);
 	parse_node = ft_insert_parse_type(parse_node);
 	return (parse_node);
+}
+
+char	*ft_remove_quote(char *str)
+{
+	t_temp	*head;
+
+	head = NULL;
+	head = ft_divied_quote(str, head);
+	free(str);
+	str = ft_create_new_argv(head);
+	t_temp_lst_clear(&head);
+	return (str);
 }
 
 t_parse	*ft_quota_env_convert(t_parse *parse_node, t_env *envp)

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:36:36 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/04 00:06:42 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 02:27:52 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,9 +77,12 @@ void	ft_fork_heredoc(t_rd *rd, int *filedes, t_env *envp)
 	limit = ft_strjoin(rd->argument, "\n");
 	signal(SIGINT, SIG_DFL);
 	buf = ft_heredoc_get_line(limit);
-	buf = ft_handling_env(buf, envp);
 	if (buf)
+	{
+		if (!rd->is_quote)
+			buf = ft_handling_env(buf, envp);
 		ft_putstr_fd(buf, filedes[1]);
+	}
 	close(filedes[0]);
 	close(filedes[1]);
 	free(buf);

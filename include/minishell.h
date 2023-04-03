@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:49:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/04 00:01:01 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 02:29:28 by kyeonkim         ###   ########seoul.kr  */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ typedef struct s_rd
 {
 	int			type;
 	char		*argument;
+	int			is_quote;
 	struct s_rd	*next;
 }	t_rd;
 
@@ -266,5 +267,6 @@ void	ft_set_termios(void);
 void	ft_reset_termios(void);
 // free.c
 void	ft_double_free(char **argv);
-
+// Add
+char	*ft_remove_quote(char *str);
 #endif
