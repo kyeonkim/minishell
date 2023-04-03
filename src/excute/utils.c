@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:26:09 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 17:17:56 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 14:52:12 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,10 +97,7 @@ void	ft_wait(pid_t pid, int *flag)
 				printf("Quit: %d\n", status);
 			}
 			else if (status == 2 && !(*flag))
-			{
 				*flag = 1;
-				printf("\n");
-			}
 			g_exit_state = status + 128;
 		}
 	}

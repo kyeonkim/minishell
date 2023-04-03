@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:36:36 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 15:47:45 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 14:51:51 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,7 @@ int	ft_waitpid_heredoc(pid_t pid)
 	{
 		if (status == 2)
 		{
-			write(STDOUT_FILENO, "\n", 1);
-			g_exit_state = 130;
+			g_exit_state = 1;
 			return (1);
 		}
 		else
@@ -81,7 +80,7 @@ char	*ft_heredoc_get_line(char *limit)
 	buf = NULL;
 	while (1)
 	{
-		ft_putstr_fd("here_doc> ", STDOUT_FILENO);
+		ft_putstr_fd("> ", STDOUT_FILENO);
 		line = get_next_line(STDIN_FILENO);
 		if (!line || !ft_strcmp(line, (char *)limit))
 			break ;

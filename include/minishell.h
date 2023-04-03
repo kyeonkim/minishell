@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:49:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 23:06:55 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 14:51:23 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ typedef struct s_parse
 	struct s_parse	*next;
 }	t_parse;
 // minishell_utils.c
-int		ft_builtin_for_parents(char *argv);
+int		ft_builtin_for_parents(char **argv);
 void	init(int argc, char **argv, char **env, t_env **custom_env);
 char	*ft_get_line(t_env *envp);
 t_data	*ft_parsing_process(char *line, t_env *envp);

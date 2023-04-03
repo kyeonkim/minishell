@@ -6,24 +6,26 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 22:55:38 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 22:55:47 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 14:32:37 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	ft_builtin_for_parents(char *argv)
+int	ft_builtin_for_parents(char **argv)
 {
 	int	flag;
 
 	flag = 0;
-	if (!ft_strcmp(argv, "export"))
+	if (!argv)
+		return (flag);
+	if (!ft_strcmp(argv[0], "export"))
 		flag = 1;
-	else if (!ft_strcmp(argv, "cd"))
+	else if (!ft_strcmp(argv[0], "cd"))
 		flag = 1;
-	else if (!ft_strcmp(argv, "exit"))
+	else if (!ft_strcmp(argv[0], "exit"))
 		flag = 1;
-	else if (!ft_strcmp(argv, "unset"))
+	else if (!ft_strcmp(argv[0], "unset"))
 		flag = 1;
 	return (flag);
 }

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 11:36:23 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/01 22:55:54 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/03 14:51:15 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	main(int argc, char *argv[], char **env)
 		if (!parsing_data)
 			continue ;
 		size = t_data_lstsize(parsing_data);
-		if (size == 1 && ft_builtin_for_parents(parsing_data->argv[0]))
+		if (size == 1 && ft_builtin_for_parents(parsing_data->argv))
 			ft_excute_built_in(parsing_data, custom_env);
 		else
 			ft_excute(parsing_data, size, custom_env);
