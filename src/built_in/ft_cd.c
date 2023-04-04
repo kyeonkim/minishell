@@ -99,7 +99,7 @@ int	ft_cd(t_data *parsing_data, t_env *custom_env)
 	if ((parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "~", 1)) \
 	|| !parsing_data->argv[1])
 	{
-		ret_val = ft_set_home(parsing_data, custom_env);
+		ret_val = ft_set_home(parsing_data, custom_env, origin_wd);
 		if (ret_val)
 			return (ret_val);
 	}

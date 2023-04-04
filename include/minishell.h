@@ -217,7 +217,7 @@ int		ft_cd(t_data *parsing_data, t_env *custom_env);
 char	*ft_find_home(t_env *custom_env);
 int		ft_print_error_cd(char *argv);
 void	ft_add_home(t_data *parsing_data, t_env *custom_env);
-int		ft_set_home(t_data *parsing_data, t_env *custom_env);
+int		ft_set_home(t_data *parsing_data, t_env *custom_env, char *origin_wd);
 // builtin/ft_echo.c
 int		ft_validate_option(char *argv);
 int		ft_check_null(char *argv);
