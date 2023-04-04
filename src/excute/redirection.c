@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:26:03 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/03 21:03:56 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/04 13:13:19 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,24 @@ int	ft_heredoc_parents(t_rd *rd, int *filedes, t_env *envp)
 		rd = rd->next;
 	}
 	return (0);
+}
+
+char	*ft_handling_env(char *buf, t_env *custom_env)
+{
+	int		count;
+	int		total_size;
+	char	*new_buf;
+
+	if (!buf)
+		return (NULL);
+	count = ft_env_dollar_count(buf);
+	while (count--)
+	{
+		total_size = ft_total_size(buf, custom_env);
+		new_buf = (char *)malloc(sizeof(char) * (total_size + 1));
+		if (!new_buf)
+			ft_malloc_exit();
+		buf = ft_env_converter(buf, new_buf, NULL, custom_env);
+	}
+	return (buf);
 }

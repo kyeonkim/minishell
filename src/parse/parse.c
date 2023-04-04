@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/23 17:54:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/04 02:22:33 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 13:13:08 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,18 +40,6 @@ t_parse	*ft_make_parse_node(char *str)
 	parse_node = ft_make_parse_arg(parse_node, str, 0, 0);
 	parse_node = ft_insert_parse_type(parse_node);
 	return (parse_node);
-}
-
-char	*ft_remove_quote(char *str)
-{
-	t_temp	*head;
-
-	head = NULL;
-	head = ft_divied_quote(str, head);
-	free(str);
-	str = ft_create_new_argv(head);
-	t_temp_lst_clear(&head);
-	return (str);
 }
 
 t_parse	*ft_quota_env_convert(t_parse *parse_node, t_env *envp)

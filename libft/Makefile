@@ -24,9 +24,9 @@ RM = rm -f
 
 INC = libft.h
 
-CC = gcc
+CC = cc
 
-CFLAGS = -c -Wall -Wextra -Werror -fsanitize=address
+CFLAGS = -c -Wall -Wextra -Werror
 
 $(NAME) : $(OBJS)
 	$(AR) $@ $^

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:36:36 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/04 02:27:52 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 13:12:09 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,26 +47,6 @@ int	ft_waitpid_heredoc(pid_t pid)
 			g_exit_state = status;
 	}
 	return (0);
-}
-
-char	*ft_handling_env(char *buf, t_env *custom_env)
-{
-	int		count;
-	int		total_size;
-	char	*new_buf;
-	
-	if (!buf)
-		return (NULL);
-	count = ft_env_dollar_count(buf);
-	while (count--)
-	{
-		total_size = ft_total_size(buf, custom_env);
-		new_buf = (char *)malloc(sizeof(char) * (total_size + 1));
-		if (!new_buf)
-			ft_malloc_exit();
-		buf = ft_env_converter(buf, new_buf, NULL, custom_env);
-	}
-	return (buf);
 }
 
 void	ft_fork_heredoc(t_rd *rd, int *filedes, t_env *envp)

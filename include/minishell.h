@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:49:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/04 02:29:28 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 13:12:45 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -190,6 +190,7 @@ void	ft_wait(pid_t pid, int *flag);
 void	ft_other_redirection(char *argument, int std_fd, int option);
 void	ft_redirection(t_data *parsing_data, int *filedes);
 int		ft_heredoc_parents(t_rd *rd, int *filedes, t_env *envp);
+char	*ft_handling_env(char *buf, t_env *custom_env);
 // excute/heredoc.c
 char	*ft_heredoc_get_line(char *limit);
 void	ft_heredoc_child(int *filedes);

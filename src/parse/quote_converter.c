@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   quote_converter.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/29 15:18:36 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/03/31 16:08:35 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 13:09:05 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,4 +90,16 @@ int	ft_is_quote(char c)
 	else
 		is_quote = DOUBLE;
 	return (is_quote);
+}
+
+char	*ft_remove_quote(char *str)
+{
+	t_temp	*head;
+
+	head = NULL;
+	head = ft_divied_quote(str, head);
+	free(str);
+	str = ft_create_new_argv(head);
+	t_temp_lst_clear(&head);
+	return (str);
 }
