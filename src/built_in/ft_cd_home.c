@@ -49,11 +49,13 @@ void	ft_add_home(t_data *parsing_data, t_env *custom_env)
 	}	
 }
 
-int	ft_set_home(t_data *parsing_data, t_env *custom_env)
+int	ft_set_home(t_data *parsing_data, t_env *custom_env, char *origin_wd)
 {
 	if (!ft_find_home(custom_env))
 	{
 		ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
+		if (origin_wd)
+			free(origin_wd);
 		return (1);
 	}
 	else
