@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:49:51 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/04 13:12:45 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/04 20:58:11 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -211,10 +211,11 @@ void	ft_excute(t_data *parsing_data, int size, t_env *envp);
 void	ft_check_oldpwd(t_env *custom_env);
 char	*ft_add_str(char *content, char *value);
 void	ft_search_key(char *origin_wd, t_env *custom_env);
-void	ft_print_error_cd(char *argv);
+void	ft_not_moving(char *origin_wd, char *argv);
 int		ft_cd(t_data *parsing_data, t_env *custom_env);
 // builtin/ft_cd_home.c
 char	*ft_find_home(t_env *custom_env);
+int		ft_print_error_cd(char *argv);
 void	ft_add_home(t_data *parsing_data, t_env *custom_env);
 int		ft_set_home(t_data *parsing_data, t_env *custom_env);
 // builtin/ft_echo.c

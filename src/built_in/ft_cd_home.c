@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:19:35 by daewoole          #+#    #+#             */
-/*   Updated: 2023/04/01 15:49:20 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/04 21:00:25 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,10 +53,28 @@ int	ft_set_home(t_data *parsing_data, t_env *custom_env)
 {
 	if (!ft_find_home(custom_env))
 	{
-		ft_putstr_fd("HOME not set\n", STDERR_FILENO);
+		ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
 		return (1);
 	}
 	else
 		ft_add_home(parsing_data, custom_env);
+	return (0);
+}
+
+int	ft_print_error_cd(char *argv)
+{
+	if (!argv)
+	{
+		ft_putstr_fd("cd: error retrieving current directory: getcwd: cannot", \
+		STDERR_FILENO);
+		ft_putstr_fd(" access parent directories: No such file or directory\n", \
+		STDERR_FILENO);
+	}
+	else
+	{
+		ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
+		ft_putstr_fd(argv, STDERR_FILENO);
+		ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
+	}
 	return (0);
 }

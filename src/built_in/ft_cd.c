@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:20:31 by daewoole          #+#    #+#             */
-/*   Updated: 2023/04/01 20:10:06 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/04/04 20:58:55 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	ft_search_key(char *origin_wd, t_env *custom_env)
 			temp->content = ft_strjoin(temp->key, "=");
 			temp->content = ft_add_str(temp->content, temp->value);
 		}
-		else if (!ft_strcmp(temp->key, "OLDPWD"))
+		else if (!ft_strcmp(temp->key, "OLDPWD") && origin_wd)
 		{
 			if (temp->value)
 				free(temp->value);
@@ -76,34 +76,38 @@ void	ft_search_key(char *origin_wd, t_env *custom_env)
 	}
 }
 
-void	ft_print_error_cd(char *argv)
+void	ft_not_moving(char *origin_wd, char *argv)
 {
-	ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
-	ft_putstr_fd(argv, STDERR_FILENO);
-	ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
+	if (!ft_strcmp(argv, "$HOME"))
+		ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
+	else
+		ft_print_error_cd(argv);
+	if (origin_wd)
+		free(origin_wd);
 }
 
 int	ft_cd(t_data *parsing_data, t_env *custom_env)
 {
 	char	*origin_wd;
+	int		ret_val;
 
 	ft_check_oldpwd(custom_env);
 	origin_wd = getcwd(NULL, 0);
+	if (!origin_wd && parsing_data->argv[1] && \
+	!ft_strcmp(parsing_data->argv[1], "."))
+		return (ft_print_error_cd(NULL));
 	if ((parsing_data->argv[1] && !ft_strncmp(parsing_data->argv[1], "~", 1)) \
 	|| !parsing_data->argv[1])
 	{
-		if (ft_set_home(parsing_data, custom_env))
-			return (ft_set_home(parsing_data, custom_env));
+		ret_val = ft_set_home(parsing_data, custom_env);
+		if (ret_val)
+			return (ret_val);
 	}
 	if (!chdir(parsing_data->argv[1]))
 		ft_search_key(origin_wd, custom_env);
 	else
 	{
-		if (!ft_strcmp(parsing_data->argv[1], "$HOME"))
-			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
-		else
-			ft_print_error_cd(parsing_data->argv[1]);
-		free(origin_wd);
+		ft_not_moving(origin_wd, parsing_data->argv[1]);
 		return (1);
 	}
 	return (0);

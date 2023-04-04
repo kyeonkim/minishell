@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_check.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.kr>     +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/04/01 15:18:35 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/04/03 23:54:39 by kyeonkim         ###   ########seoul.kr  */
+/*   Updated: 2023/04/04 20:38:17 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ t_data	*ft_check_syntax(t_data *p_data)
 	{
 		flag = ft_syntax_is_flag(p->rd);
 		if (!p->next && !p->argv && !p->rd)
+			return (ft_print_syntax(p_data, "|"));
+		if (!p->argv && !p->rd)
 			return (ft_print_syntax(p_data, "|"));
 		if (p->next && flag == 1 && p->rd)
 			return (ft_print_syntax(p_data, "|"));
